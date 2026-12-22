@@ -255,6 +255,8 @@
             .hero-zoom, .badge-pulse { animation: none; }
             .animate-fade-up, .animate-fade-left { animation: none; opacity: 1; }
         }
+        /* Menú compacto en pantallas medianas (1024-1279 px) */
+        @media (min-width:1024px) and (max-width:1279px){nav[class*="lg:flex"]{letter-spacing:.03em}nav[class*="lg:flex"]>a,nav[class*="lg:flex"]>div>a{padding-left:.5rem;padding-right:.5rem;white-space:nowrap}#topbar-book-text{display:none}}
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-eal-gold selection:text-white flex flex-col min-h-screen">
@@ -274,7 +276,7 @@
 
             <div class="relative group">
                 <a href="index.html#productos" class="text-eal-gold bg-white/5 px-3 py-2 rounded-lg transition hover:bg-white/5 hover:text-eal-gold flex items-center gap-1.5">
-                    <span data-i18n="nav.products">NUESTROS PRODUCTOS</span>
+                    <span data-i18n="nav.products">PLANES</span>
                     <i class="fa-solid fa-chevron-down text-[9px] text-eal-gold"></i>
                 </a>
                 <div class="dropdown-menu hidden absolute left-0 mt-1 w-64 bg-eal-navy border border-eal-gold/40 rounded-xl shadow-2xl overflow-hidden z-50 py-2">
@@ -286,6 +288,8 @@
                     <a href="seguro-de-viaje-panama.html" class="block px-4 py-2.5 text-xs font-bold text-white hover:bg-eal-gold hover:text-eal-navy transition" data-i18n="prod.travel">Seguro de Viaje</a>
                 </div>
             </div>
+
+            <a href="aplica-a-tu-seguro-panama.html" class="text-slate-200 px-3 py-2 rounded-lg transition hover:bg-white/5 hover:text-eal-gold" data-i18n="nav.apply">APLICA A TU SEGURO</a>
 
             <a href="sobre-nosotros-corredor-de-seguros-panama.html" class="text-slate-200 px-3 py-2 rounded-lg transition hover:bg-white/5 hover:text-eal-gold" data-i18n="nav.about">SOBRE NOSOTROS</a>
 
@@ -299,6 +303,7 @@
                     <a href="redes-de-proveedores-seguros-panama.html" class="block px-4 py-2.5 text-xs font-bold text-white hover:bg-eal-gold hover:text-eal-navy transition" data-i18n="cs.providers">Redes de proveedores</a>
                     <a href="condiciones-generales-seguros-panama.html" class="block px-4 py-2.5 text-xs font-bold text-white hover:bg-eal-gold hover:text-eal-navy transition" data-i18n="cs.conditions">Condiciones generales</a>
                     <a href="paga-tu-poliza-seguros-panama.html" class="block px-4 py-2.5 text-xs font-bold text-white hover:bg-eal-gold hover:text-eal-navy transition" data-i18n="cs.pay">Paga tu póliza</a>
+                    <a href="resena.html" class="block px-4 py-2.5 text-xs font-bold text-white hover:bg-eal-gold hover:text-eal-navy transition" data-i18n="cs.review">Déjanos tu reseña</a>
                 </div>
             </div>
 
@@ -406,7 +411,7 @@
                             <div class="min-w-0 normal-case tracking-normal">
                                 <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wide truncate">VUMI</span>
                                 <span class="block text-white font-bold text-xs whitespace-nowrap"><i class="fa-solid fa-phone text-eal-gold text-[9px] mr-1"></i><a href="tel:+5078339569" class="hover:text-eal-gold">833-9569</a></span>
-                                
+                                <a href="https://wa.me/573004927332" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>+57 300 492 7332</a>
                             </div>
                         </div>
                         <div class="bg-white/5 border border-white/10 p-2.5 rounded-xl flex items-center gap-3 hover:border-eal-gold/50 transition">
@@ -469,8 +474,8 @@
     <a href="index.html" class="block text-white font-semibold text-sm hover:text-eal-gold transition" data-i18n="nav.home">INICIO</a>
 
     <div class="border-b border-white/10 pb-3">
-        <button onclick="toggleMobileSubmenu('mobProducts', 'iconProducts')" class="w-full flex items-center justify-between text-eal-gold font-bold text-xs uppercase tracking-wider py-1 focus:outline-none cursor-pointer">
-            <span data-i18n="nav.products">NUESTROS PRODUCTOS</span>
+        <button onclick="toggleMobileSubmenu('mobProducts', 'iconProducts')" class="w-full flex items-center justify-between text-eal-gold font-semibold text-sm uppercase py-1 focus:outline-none cursor-pointer">
+            <span data-i18n="nav.products">PLANES</span>
             <i id="iconProducts" class="fa-solid fa-chevron-down text-[10px] text-eal-gold transition-transform duration-300 rotate-180"></i>
         </button>
         <div id="mobProducts" class="pl-3 mt-2 space-y-2 border-l-2 border-eal-gold/40">
@@ -483,10 +488,11 @@
         </div>
     </div>
 
+    <a href="aplica-a-tu-seguro-panama.html" class="block text-white font-semibold text-sm hover:text-eal-gold transition" data-i18n="nav.apply">APLICA A TU SEGURO</a>
     <a href="sobre-nosotros-corredor-de-seguros-panama.html" class="block text-white font-semibold text-sm hover:text-eal-gold transition" data-i18n="nav.about">SOBRE NOSOTROS</a>
 
     <div class="border-b border-white/10 pb-3">
-        <button onclick="toggleMobileSubmenu('mobCS', 'iconCS')" class="w-full flex items-center justify-between text-white font-bold text-xs uppercase tracking-wider py-1 focus:outline-none cursor-pointer">
+        <button onclick="toggleMobileSubmenu('mobCS', 'iconCS')" class="w-full flex items-center justify-between text-white font-semibold text-sm uppercase py-1 focus:outline-none cursor-pointer">
             <span data-i18n="nav.customerService">Atención al cliente</span>
             <i id="iconCS" class="fa-solid fa-chevron-down text-[10px] text-eal-gold transition-transform duration-300"></i>
         </button>
@@ -495,11 +501,12 @@
             <a href="redes-de-proveedores-seguros-panama.html" class="block text-slate-200 hover:text-eal-gold text-xs py-1" data-i18n="cs.providers">Redes de proveedores</a>
             <a href="condiciones-generales-seguros-panama.html" class="block text-slate-200 hover:text-eal-gold text-xs py-1" data-i18n="cs.conditions">Condiciones generales</a>
             <a href="paga-tu-poliza-seguros-panama.html" class="block text-slate-200 hover:text-eal-gold text-xs py-1" data-i18n="cs.pay">Paga tu póliza</a>
+            <a href="resena.html" class="block text-slate-200 hover:text-eal-gold text-xs py-1" data-i18n="cs.review">Déjanos tu reseña</a>
         </div>
     </div>
 
     <div class="border-b border-white/10 pb-3">
-        <button onclick="toggleMobileSubmenu('mobSupport', 'iconSupport')" class="w-full flex items-center justify-between text-white font-bold text-xs uppercase tracking-wider py-1 focus:outline-none cursor-pointer">
+        <button onclick="toggleMobileSubmenu('mobSupport', 'iconSupport')" class="w-full flex items-center justify-between text-white font-semibold text-sm uppercase py-1 focus:outline-none cursor-pointer">
             <span data-i18n="nav.support">Líneas de Asistencia</span>
             <i id="iconSupport" class="fa-solid fa-chevron-down text-[10px] text-eal-gold transition-transform duration-300"></i>
         </button>
@@ -515,7 +522,7 @@
             <div class="py-1"><strong class="text-white">Pan American Life:</strong> <a href="tel:+5072088000" class="hover:text-eal-gold">208-8000</a> &nbsp;<a href="https://wa.me/50768434729" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>6843-4729</a></div>
             <div class="py-1"><strong class="text-white">SURA:</strong> <a href="tel:+5078007872" class="hover:text-eal-gold">800-7872</a> &nbsp;<a href="https://wa.me/50763287872" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>6328-7872</a></div>
             <div class="py-1"><strong class="text-white">UniVivir:</strong> <a href="tel:+5073803700" class="hover:text-eal-gold">380-3700</a> <span class="text-eal-gold">|</span> <a href="tel:+5073900555" class="hover:text-eal-gold">390-0555</a></div>
-            <div class="py-1"><strong class="text-white">VUMI:</strong> <a href="tel:+5078339569" class="hover:text-eal-gold">833-9569</a></div>
+            <div class="py-1"><strong class="text-white">VUMI:</strong> <a href="tel:+5078339569" class="hover:text-eal-gold">833-9569</a> &nbsp;<a href="https://wa.me/573004927332" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>+57 300 492 7332</a></div>
             <div class="py-1"><strong class="text-white">WorldWide Medical:</strong> <a href="tel:+5073668300" class="hover:text-eal-gold">366-8300</a> &nbsp;<a href="https://wa.me/50766170446" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>6617-0446</a></div>
             <div class="py-1"><strong class="text-eal-gold">EAL Corredor de Seguros:</strong> <a href="tel:+50767920669" class="hover:text-eal-gold">6792-0669</a> <span class="text-eal-gold">|</span> <a href="tel:+50769008065" class="hover:text-eal-gold">6900-8065</a> &nbsp;<a href="https://wa.me/50767920669" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>6792-0669</a></div>
         </div>
@@ -545,17 +552,14 @@
 
                     <h1 class="animate-fade-up delay-2 text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-serif">
                         <span class="block" data-i18n="p.2">Seguro de</span>
-                        <span class="block text-eal-gold italic font-normal" data-i18n="p.3">Hogar y Contenido.</span>
+                        <span class="block text-eal-gold italic font-normal" data-i18n="p.3">Hogar y Contenido</span>
                         <span class="sr-only" data-i18n="seo.h1">en Panamá</span>
                     </h1>
 
-                    <p class="animate-fade-up delay-3 text-slate-200 text-base sm:text-lg font-medium leading-relaxed max-w-lg" data-i18n="p.4">
-                        Dale a tu hogar la protección que se merece.
-                    </p>
 
                     <div class="animate-fade-up delay-4 pt-2">
                         <a href="#cotizar" class="bg-eal-gold hover:bg-eal-goldHover text-eal-navy px-8 py-4 rounded-xl font-extrabold text-xs tracking-wide uppercase shadow-2xl transition-all hover:scale-105 inline-flex items-center gap-2">
-                            <span data-i18n="p.5">Cotizar Póliza Online</span> <i class="fa-solid fa-arrow-down"></i>
+                            <span data-i18n="p.5">Solicitar Cotización</span> <i class="fa-solid fa-arrow-down"></i>
                         </a>
                     </div>
                 </div>
@@ -667,6 +671,110 @@
         </div>
     </section>
 
+    <!-- SECTION: VIDEOS DE SALUD -->
+    <style>
+    .vd{background:#002157;color:#fff;padding:64px 0;position:relative;overflow:hidden}
+    .vd::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 400px at 85% -10%,rgba(198,163,83,.18),transparent 60%);pointer-events:none}
+    .vd-wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative}
+    .vd-kick{color:#C6A353;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .vd-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.15;margin:0 0 28px}
+    .vd-title em{color:#C6A353}
+    .vd-sub{color:#cbd5e1;max-width:640px;font-size:16px;line-height:1.6;margin-bottom:30px}
+    .vd-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+    .vd-grid.one{grid-template-columns:minmax(0,960px);justify-content:center}
+    .vd-player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0b2a63;box-shadow:0 25px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+    .vd-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .vd-cover{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#0b2a63 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+    .vd-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,33,87,.05),rgba(0,33,87,.65))}
+    .vd-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0b2a63,#123a80 60%,#1d4ea3);color:rgba(255,255,255,.18);font-size:90px}
+    .vd-play{position:relative;z-index:2;width:84px;height:84px;border-radius:50%;background:#C6A353;color:#002157;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 0 0 12px rgba(198,163,83,.25);transition:transform .2s}
+    .vd-cover:hover .vd-play{transform:scale(1.08)}
+    .vd-cap{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;text-align:left;color:#fff;font-weight:800;font-size:clamp(16px,1.8vw,22px);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+    .vd-list{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow-y:auto;padding-right:4px}
+    .vd-list::-webkit-scrollbar{width:6px}.vd-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:6px}
+    .vd-item{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px;color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+    .vd-item:hover{background:rgba(255,255,255,.12)}
+    .vd-item.on{background:rgba(198,163,83,.16);border-color:#C6A353}
+    .vd-th{position:relative;flex:0 0 120px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#0b2a63,#1d4ea3) center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+    .vd-th i{color:#fff;font-size:16px;width:34px;height:34px;border-radius:50%;background:rgba(0,33,87,.65);display:flex;align-items:center;justify-content:center}
+    .vd-th small{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.7);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px}
+    .vd-item b{font-size:14px;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .vd-cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .vd-cta a{display:inline-flex;align-items:center;gap:10px;background:#C6A353;color:#002157 !important;opacity:1 !important;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;border-radius:12px;text-decoration:none}
+    .vd-cta a:hover{background:#A98A42}
+    .vd-cta > span{color:#cbd5e1;font-size:14px}
+    @media (max-width:1023px){
+      .vd-grid{grid-template-columns:1fr}
+      .vd-list{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;padding:0 0 8px;scroll-snap-type:x mandatory}
+      .vd-item{flex:0 0 78%;max-width:300px;flex-direction:column;align-items:stretch;scroll-snap-align:start}
+      .vd-th{flex:none;width:100%}
+    }
+    @media (max-width:640px){.vd-cap{display:none}.vd-item{flex-basis:60%}.vd-item b{font-size:13px}.vd{padding:48px 0}.vd-wrap{padding:0 18px}.vd-play{width:64px;height:64px;font-size:22px}}
+    </style>
+    <section id="videos" class="vd scroll-mt-24" aria-labelledby="vdTitle">
+        <div class="vd-wrap">
+            <h2 class="vd-title" id="vdTitle" data-i18n="vd.title">Conoce el seguro de hogar y contenido</h2>
+            <div class="vd-grid">
+                <div class="vd-player" id="vdPlayer"></div>
+                <div class="vd-list" id="vdList" role="list"></div>
+            </div>
+        </div>
+    </section>
+    <script>
+    (function () {
+        const V = [{"url": "https://www.youtube.com/watch?v=GwS_1z99jvc", "es": "Seguro de hogar y contenido", "en": "Home and contents insurance", "dur": ""}];
+        const lang = () => { try { return localStorage.getItem('eal_preferred_lang') === 'en' ? 'en' : 'es'; } catch (e) { return 'es'; } };
+        const ytId = u => { if (!u) return ''; const m = u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ''); };
+        const thumb = id => id ? 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)' : '';
+        const player = document.getElementById('vdPlayer'), list = document.getElementById('vdList');
+        let cur = 0;
+        function cover(i) {
+            const v = V[i], id = ytId(v.url), L = lang();
+            player.innerHTML = '';
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'vd-cover'; b.setAttribute('aria-label', v[L]);
+            if (id) b.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg), ' + thumb(id);
+            else b.innerHTML = '<span class="vd-ph"><i class="fa-brands fa-youtube"></i></span>';
+            b.insertAdjacentHTML('beforeend', '<span class="vd-play"><i class="fa-solid fa-play"></i></span><span class="vd-cap"></span>');
+            b.querySelector('.vd-cap').textContent = v[L];
+            b.onclick = () => play(i);
+            player.appendChild(b);
+        }
+        function play(i) {
+            const id = ytId(V[i].url);
+            if (!id) { player.querySelector('.vd-cap').textContent = lang() === 'en' ? 'Sample video — add the YouTube link' : 'Video de ejemplo — falta el link de YouTube'; return; }
+            player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1' + (location.protocol.startsWith('http') ? '&origin=' + encodeURIComponent(location.origin) : '') + '" referrerpolicy="strict-origin-when-cross-origin" title="' + V[i][lang()].replace(/"/g, '&quot;') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        }
+        function select(i, autoplay) {
+            cur = i;
+            [...list.children].forEach((el, k) => el.classList.toggle('on', k === i));
+            autoplay ? play(i) : cover(i);
+        }
+        function render() {
+            const L = lang();
+            list.innerHTML = '';
+            V.forEach((v, i) => {
+                const id = ytId(v.url);
+                const b = document.createElement('button');
+                b.type = 'button'; b.className = 'vd-item' + (i === cur ? ' on' : ''); b.setAttribute('role', 'listitem');
+                b.innerHTML = '<span class="vd-th"><i class="fa-solid fa-play"></i>' + (v.dur ? '<small></small>' : '') + '</span><b></b>';
+                if (id) b.querySelector('.vd-th').style.backgroundImage = thumb(id);
+                if (v.dur) b.querySelector('small').textContent = v.dur;
+                b.querySelector('b').textContent = v[L];
+                b.onclick = () => select(i, true);
+                list.appendChild(b);
+            });
+            if (!player.querySelector('iframe')) cover(cur);
+        }
+        if (V.length < 2) { list.style.display = 'none'; document.querySelector('.vd-grid').classList.add('one'); document.getElementById('vdTitle').style.textAlign = 'center'; }
+        render();
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof window.applyLanguage === 'function') { const o = window.applyLanguage; window.applyLanguage = function (l) { const r = o.apply(this, arguments); render(); return r; }; }
+            render();
+        });
+    })();
+    </script>
+
     <!-- COBERTURAS DE TU PÓLIZA -->
     <section class="py-12 bg-white border-y border-slate-200">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -771,7 +879,7 @@
     <!-- FORMULARIO DE COTIZACIÓN ONLINE -->
     <section id="cotizar" class="py-16 bg-eal-navy text-white relative">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <h2 class="text-3xl font-serif font-bold text-white mb-8 text-center sm:text-left" data-i18n="form.mainTitle">Cotiza tu seguro online</h2>
+            <h2 class="text-3xl font-serif font-bold text-white mb-8 text-center sm:text-left" data-i18n="form.mainTitle">Solicita tu cotización</h2>
 
             <div class="bg-white/10 border border-eal-gold/30 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -851,7 +959,8 @@
                 <nav aria-label="Enlaces del sitio" class="grid grid-cols-2 lg:grid-cols-1 gap-6">
                     <ul class="space-y-2 text-xs font-bold uppercase tracking-wider">
                         <li><a href="index.html" class="text-eal-gold hover:text-white transition" data-i18n="nav.home">INICIO</a></li>
-                        <li><a href="index.html#productos" class="text-eal-gold hover:text-white transition" data-i18n="nav.products">NUESTROS PRODUCTOS</a></li>
+                        <li><a href="index.html#productos" class="text-eal-gold hover:text-white transition" data-i18n="nav.products">PLANES</a></li>
+                        <li><a href="aplica-a-tu-seguro-panama.html" class="text-eal-gold hover:text-white transition" data-i18n="nav.apply">APLICA A TU SEGURO</a></li>
                         <li><a href="sobre-nosotros-corredor-de-seguros-panama.html" class="text-eal-gold hover:text-white transition" data-i18n="nav.about">SOBRE NOSOTROS</a></li>
                     </ul>
                     <div>
@@ -861,6 +970,7 @@
                             <li><a href="redes-de-proveedores-seguros-panama.html" class="hover:text-eal-gold transition" data-i18n="cs.providers">Redes de proveedores</a></li>
                             <li><a href="condiciones-generales-seguros-panama.html" class="hover:text-eal-gold transition" data-i18n="cs.conditions">Condiciones generales</a></li>
                             <li><a href="paga-tu-poliza-seguros-panama.html" class="hover:text-eal-gold transition" data-i18n="cs.pay">Paga tu póliza</a></li>
+                            <li><a href="resena.html" class="hover:text-eal-gold transition" data-i18n="cs.review">Déjanos tu reseña</a></li>
                         </ul>
                     </div>
                 </nav>
@@ -908,8 +1018,8 @@
         const i18n = {
             "es": {
                 "topbar.book": "RESERVAR REUNIÓN",
-                "nav.subtitle": "Corredor de Seguros", "seo.h1": "en Panamá", "pay.go": "Pagar en línea", "pay.title": "Paga tu póliza en línea", "cs.pay": "Paga tu póliza", "support.title": "Contacta a tu aseguradora", "support.legend": "Teléfono / WhatsApp", "cov.title": "Coberturas de tu póliza:", "cov.1": "Incendio", "cov.2": "Terremoto", "cov.3": "Daños por agua", "cov.4": "Robo", "cov.5": "Inundación", "nav.home": "INICIO",
-                "nav.products": "NUESTROS PRODUCTOS",
+                "nav.subtitle": "Corredor de Seguros", "nav.apply": "APLICA A TU SEGURO", "vd.title": "Conoce el seguro de hogar y contenido", "seo.h1": "en Panamá", "pay.go": "Pagar en línea", "pay.title": "Paga tu póliza en línea", "cs.pay": "Paga tu póliza", "support.title": "Contacta a tu aseguradora", "support.legend": "Teléfono / WhatsApp", "cov.title": "Coberturas de tu póliza:", "cov.1": "Incendio", "cov.2": "Terremoto", "cov.3": "Daños por agua", "cov.4": "Robo", "cov.5": "Inundación", "cs.review": "Déjanos tu reseña", "nav.home": "INICIO",
+                "nav.products": "PLANES",
                 "nav.about": "SOBRE NOSOTROS",
                 "nav.customerService": "Atención al cliente",
                 "nav.support": "Líneas de Asistencia",
@@ -925,7 +1035,7 @@
                 "plans.fastQuote": "Cotización inmediata",
                 "benefits.badge": "Ventajas Exclusivas EAL",
                 "faq.title": "Preguntas frecuentes",
-                "form.mainTitle": "Cotiza tu seguro online",
+                "form.mainTitle": "Solicita tu cotización",
                 "form.title": "Habla con un agente",
                 "form.name": "Nombre",
                 "form.phone": "Celular",
@@ -942,9 +1052,9 @@
                 "footer.copy": "© 2026 EAL Corredor de Seguros. Todos los derechos reservados.",
                 "p.1": "Protección Patrimonial en Panamá",
                 "p.2": "Seguro de",
-                "p.3": "Hogar y Contenido.",
+                "p.3": "Hogar y Contenido",
                 "p.4": "Dale a tu hogar la protección que se merece.",
-                "p.5": "Cotizar Póliza Online",
+                "p.5": "Solicitar Cotización",
                 "p.6": "Protege tus pertenencias",
                 "p.7": "desde $50 al año",
                 "p.8": ". Ideal tanto para propietarios como para personas que viven alquiladas.",
@@ -976,7 +1086,7 @@
                 "p.34": "Pagas lo mismo y cuentas con alguien de tu lado cuando más lo necesitas.",
                 "p.35": "Gestión de Reclamos",
                 "p.36": "Acompañamiento personal de principio a fin con tu aseguradora.",
-                "p.37": "Beneficios de tu póliza y ventajas adicionales de asegurar con EAL",
+                "p.37": "Beneficios de tu póliza",
                 "p.38": "¿Cuánto cuesta un Seguro de Hogar y Contenido?",
                 "p.39": "<strong>Seguro de Contenido:</strong> si aseguras tus pertenencias por $10,000, el costo anual es aproximadamente <strong>$50</strong>.<br><br><strong>Seguro de Hogar:</strong> si aseguras la estructura de tu vivienda por $200,000, el costo anual es aproximadamente <strong>$200</strong>.",
                 "p.40": "¿Cómo funcionan los reclamos?",
@@ -992,8 +1102,8 @@
             },
             "en": {
                 "topbar.book": "BOOK A MEETING",
-                "nav.subtitle": "Insurance Broker", "seo.h1": "in Panama", "pay.go": "Pay online", "pay.title": "Pay your policy online", "cs.pay": "Pay your policy", "support.title": "Contact your insurance company", "support.legend": "Phone / WhatsApp", "cov.title": "Your policy coverage:", "cov.1": "Fire", "cov.2": "Earthquake", "cov.3": "Water Damage", "cov.4": "Theft", "cov.5": "Flooding", "nav.home": "HOME",
-                "nav.products": "PRODUCTS",
+                "nav.subtitle": "Insurance Broker", "nav.apply": "APPLY FOR INSURANCE", "vd.title": "Learn About Home and Contents Insurance", "seo.h1": "in Panama", "pay.go": "Pay online", "pay.title": "Pay your policy online", "cs.pay": "Pay your policy", "support.title": "Contact your insurance company", "support.legend": "Phone / WhatsApp", "cov.title": "Your policy coverage:", "cov.1": "Fire", "cov.2": "Earthquake", "cov.3": "Water Damage", "cov.4": "Theft", "cov.5": "Flooding", "cs.review": "Leave a Review", "nav.home": "HOME",
+                "nav.products": "PLANS",
                 "nav.about": "ABOUT US",
                 "nav.customerService": "Customer Service",
                 "nav.support": "Assistance Lines",
@@ -1009,7 +1119,7 @@
                 "plans.fastQuote": "Immediate quote",
                 "benefits.badge": "Exclusive EAL Advantages",
                 "faq.title": "Frequently Asked Questions",
-                "form.mainTitle": "Quote your insurance online",
+                "form.mainTitle": "Request your insurance quote",
                 "form.title": "Talk to an agent",
                 "form.name": "Name",
                 "form.phone": "Mobile",
@@ -1026,9 +1136,9 @@
                 "footer.copy": "© 2026 EAL Insurance Broker. All rights reserved.",
                 "p.1": "Property Protection in Panama",
                 "p.2": "Home &",
-                "p.3": "Renters Insurance.",
+                "p.3": "Renters Insurance",
                 "p.4": "Give your home the protection it deserves.",
-                "p.5": "Get Online Quote",
+                "p.5": "Request a Quote",
                 "p.6": "Protect your belongings",
                 "p.7": "from $50 a year",
                 "p.8": ". Ideal for both homeowners and renters.",
@@ -1060,7 +1170,7 @@
                 "p.34": "You pay the same and have someone on your side when you need it most.",
                 "p.35": "Claims Management",
                 "p.36": "Personal guidance from start to finish with your insurer.",
-                "p.37": "Benefits included in your policy, plus the added advantages of choosing EAL.",
+                "p.37": "Benefits included in your policy",
                 "p.38": "How much does Home & Contents insurance cost?",
                 "p.39": "<strong>Contents Insurance:</strong> if you insure your belongings for $10,000, the annual cost is approximately <strong>$50</strong>.<br><br><strong>Home Insurance:</strong> if you insure your home's structure for $200,000, the annual cost is approximately <strong>$200</strong>.",
                 "p.40": "How do claims work?",

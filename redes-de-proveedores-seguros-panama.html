@@ -23,12 +23,12 @@
     <meta property="og:title" content="Redes de Proveedores de Seguros en Panamá | EAL Seguros">
     <meta property="og:description" content="Encuentra la red de talleres, hospitales, clínicas y veterinarias afiliados a tu aseguradora en Panamá: redes de auto, salud y mascotas.">
     <meta property="og:url" content="https://www.ealseguros.com/redes-de-proveedores-seguros-panama.html">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1638618164682-12b986ec2a75?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Redes de Proveedores de Seguros en Panamá | EAL Seguros">
     <meta name="twitter:description" content="Encuentra la red de talleres, hospitales, clínicas y veterinarias afiliados a tu aseguradora en Panamá: redes de auto, salud y mascotas.">
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1638618164682-12b986ec2a75?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
     <!-- Datos estructurados (Google) -->
     <script type="application/ld+json">
 {
@@ -91,7 +91,7 @@
       "about": {
         "@id": "https://www.ealseguros.com/#organizacion"
       },
-      "primaryImageOfPage": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&h=630&q=80"
+      "primaryImageOfPage": "https://images.unsplash.com/photo-1638618164682-12b986ec2a75?auto=format&fit=crop&w=1200&h=630&q=80"
     },
     {
       "@type": "BreadcrumbList",
@@ -230,6 +230,8 @@
         /* Marco decorativo de la foto */
         @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         .float-soft { animation: floatY 5s ease-in-out infinite; }
+        /* Menú compacto en pantallas medianas (1024-1279 px) */
+        @media (min-width:1024px) and (max-width:1279px){nav[class*="lg:flex"]{letter-spacing:.03em}nav[class*="lg:flex"]>a,nav[class*="lg:flex"]>div>a{padding-left:.5rem;padding-right:.5rem;white-space:nowrap}#topbar-book-text{display:none}}
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-eal-gold selection:text-white flex flex-col min-h-screen">
@@ -249,7 +251,7 @@
 
             <div class="relative group">
                 <a href="index.html#productos" class="text-slate-200 px-3 py-2 rounded-lg transition hover:bg-white/5 hover:text-eal-gold flex items-center gap-1.5">
-                    <span data-i18n="nav.products">NUESTROS PRODUCTOS</span>
+                    <span data-i18n="nav.products">PLANES</span>
                     <i class="fa-solid fa-chevron-down text-[9px] text-eal-gold"></i>
                 </a>
                 <div class="dropdown-menu hidden absolute left-0 mt-1 w-64 bg-eal-navy border border-eal-gold/40 rounded-xl shadow-2xl overflow-hidden z-50 py-2">
@@ -261,6 +263,8 @@
                     <a href="seguro-de-viaje-panama.html" class="block px-4 py-2.5 text-xs font-bold text-white hover:bg-eal-gold hover:text-eal-navy transition" data-i18n="prod.travel">Seguro de Viaje</a>
                 </div>
             </div>
+
+            <a href="aplica-a-tu-seguro-panama.html" class="text-slate-200 px-3 py-2 rounded-lg transition hover:bg-white/5 hover:text-eal-gold" data-i18n="nav.apply">APLICA A TU SEGURO</a>
 
             <a href="sobre-nosotros-corredor-de-seguros-panama.html" class="text-slate-200 px-3 py-2 rounded-lg transition hover:bg-white/5 hover:text-eal-gold" data-i18n="nav.about">SOBRE NOSOTROS</a>
 
@@ -274,6 +278,7 @@
                     <a href="redes-de-proveedores-seguros-panama.html" class="block px-4 py-2.5 text-xs font-bold text-eal-gold hover:bg-eal-gold hover:text-eal-navy transition" data-i18n="cs.providers">Redes de proveedores</a>
                     <a href="condiciones-generales-seguros-panama.html" class="block px-4 py-2.5 text-xs font-bold text-white hover:bg-eal-gold hover:text-eal-navy transition" data-i18n="cs.conditions">Condiciones generales</a>
                     <a href="paga-tu-poliza-seguros-panama.html" class="block px-4 py-2.5 text-xs font-bold text-white hover:bg-eal-gold hover:text-eal-navy transition" data-i18n="cs.pay">Paga tu póliza</a>
+                    <a href="resena.html" class="block px-4 py-2.5 text-xs font-bold text-white hover:bg-eal-gold hover:text-eal-navy transition" data-i18n="cs.review">Déjanos tu reseña</a>
                 </div>
             </div>
 
@@ -381,7 +386,7 @@
                             <div class="min-w-0 normal-case tracking-normal">
                                 <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wide truncate">VUMI</span>
                                 <span class="block text-white font-bold text-xs whitespace-nowrap"><i class="fa-solid fa-phone text-eal-gold text-[9px] mr-1"></i><a href="tel:+5078339569" class="hover:text-eal-gold">833-9569</a></span>
-                                
+                                <a href="https://wa.me/573004927332" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>+57 300 492 7332</a>
                             </div>
                         </div>
                         <div class="bg-white/5 border border-white/10 p-2.5 rounded-xl flex items-center gap-3 hover:border-eal-gold/50 transition">
@@ -444,8 +449,8 @@
     <a href="index.html" class="block text-white font-semibold text-sm hover:text-eal-gold transition" data-i18n="nav.home">INICIO</a>
 
     <div class="border-b border-white/10 pb-3">
-        <button onclick="toggleMobileSubmenu('mobProducts', 'iconProducts')" class="w-full flex items-center justify-between text-white font-bold text-xs uppercase tracking-wider py-1 focus:outline-none cursor-pointer">
-            <span data-i18n="nav.products">NUESTROS PRODUCTOS</span>
+        <button onclick="toggleMobileSubmenu('mobProducts', 'iconProducts')" class="w-full flex items-center justify-between text-white font-semibold text-sm uppercase py-1 focus:outline-none cursor-pointer">
+            <span data-i18n="nav.products">PLANES</span>
             <i id="iconProducts" class="fa-solid fa-chevron-down text-[10px] text-eal-gold transition-transform duration-300"></i>
         </button>
         <div id="mobProducts" class="hidden pl-3 mt-2 space-y-2 border-l-2 border-eal-gold/40">
@@ -458,10 +463,11 @@
         </div>
     </div>
 
+    <a href="aplica-a-tu-seguro-panama.html" class="block text-white font-semibold text-sm hover:text-eal-gold transition" data-i18n="nav.apply">APLICA A TU SEGURO</a>
     <a href="sobre-nosotros-corredor-de-seguros-panama.html" class="block text-white font-semibold text-sm hover:text-eal-gold transition" data-i18n="nav.about">SOBRE NOSOTROS</a>
 
     <div class="border-b border-white/10 pb-3">
-        <button onclick="toggleMobileSubmenu('mobCS', 'iconCS')" class="w-full flex items-center justify-between text-eal-gold font-bold text-xs uppercase tracking-wider py-1 focus:outline-none cursor-pointer">
+        <button onclick="toggleMobileSubmenu('mobCS', 'iconCS')" class="w-full flex items-center justify-between text-eal-gold font-semibold text-sm uppercase py-1 focus:outline-none cursor-pointer">
             <span data-i18n="nav.customerService">Atención al cliente</span>
             <i id="iconCS" class="fa-solid fa-chevron-down text-[10px] text-eal-gold transition-transform duration-300 rotate-180"></i>
         </button>
@@ -470,11 +476,12 @@
             <a href="redes-de-proveedores-seguros-panama.html" class="block text-eal-gold font-bold hover:text-eal-gold text-xs py-1" data-i18n="cs.providers">Redes de proveedores</a>
             <a href="condiciones-generales-seguros-panama.html" class="block text-slate-200 hover:text-eal-gold text-xs py-1" data-i18n="cs.conditions">Condiciones generales</a>
             <a href="paga-tu-poliza-seguros-panama.html" class="block text-slate-200 hover:text-eal-gold text-xs py-1" data-i18n="cs.pay">Paga tu póliza</a>
+            <a href="resena.html" class="block text-slate-200 hover:text-eal-gold text-xs py-1" data-i18n="cs.review">Déjanos tu reseña</a>
         </div>
     </div>
 
     <div class="border-b border-white/10 pb-3">
-        <button onclick="toggleMobileSubmenu('mobSupport', 'iconSupport')" class="w-full flex items-center justify-between text-white font-bold text-xs uppercase tracking-wider py-1 focus:outline-none cursor-pointer">
+        <button onclick="toggleMobileSubmenu('mobSupport', 'iconSupport')" class="w-full flex items-center justify-between text-white font-semibold text-sm uppercase py-1 focus:outline-none cursor-pointer">
             <span data-i18n="nav.support">Líneas de Asistencia</span>
             <i id="iconSupport" class="fa-solid fa-chevron-down text-[10px] text-eal-gold transition-transform duration-300"></i>
         </button>
@@ -490,7 +497,7 @@
             <div class="py-1"><strong class="text-white">Pan American Life:</strong> <a href="tel:+5072088000" class="hover:text-eal-gold">208-8000</a> &nbsp;<a href="https://wa.me/50768434729" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>6843-4729</a></div>
             <div class="py-1"><strong class="text-white">SURA:</strong> <a href="tel:+5078007872" class="hover:text-eal-gold">800-7872</a> &nbsp;<a href="https://wa.me/50763287872" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>6328-7872</a></div>
             <div class="py-1"><strong class="text-white">UniVivir:</strong> <a href="tel:+5073803700" class="hover:text-eal-gold">380-3700</a> <span class="text-eal-gold">|</span> <a href="tel:+5073900555" class="hover:text-eal-gold">390-0555</a></div>
-            <div class="py-1"><strong class="text-white">VUMI:</strong> <a href="tel:+5078339569" class="hover:text-eal-gold">833-9569</a></div>
+            <div class="py-1"><strong class="text-white">VUMI:</strong> <a href="tel:+5078339569" class="hover:text-eal-gold">833-9569</a> &nbsp;<a href="https://wa.me/573004927332" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>+57 300 492 7332</a></div>
             <div class="py-1"><strong class="text-white">WorldWide Medical:</strong> <a href="tel:+5073668300" class="hover:text-eal-gold">366-8300</a> &nbsp;<a href="https://wa.me/50766170446" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>6617-0446</a></div>
             <div class="py-1"><strong class="text-eal-gold">EAL Corredor de Seguros:</strong> <a href="tel:+50767920669" class="hover:text-eal-gold">6792-0669</a> <span class="text-eal-gold">|</span> <a href="tel:+50769008065" class="hover:text-eal-gold">6900-8065</a> &nbsp;<a href="https://wa.me/50767920669" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>6792-0669</a></div>
         </div>
@@ -514,7 +521,7 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <button type="button" onclick="openNetwork('auto')" aria-label="Seguro de Auto - Talleres Autorizados" class="reveal reveal-d1 group relative h-80 rounded-3xl overflow-hidden border border-slate-200 bg-eal-navy shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-eal-gold transition duration-300 cursor-pointer text-left">
-                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Seguro de Auto - Talleres Autorizados en Panamá" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
+                    <img src="https://images.unsplash.com/photo-1638618164682-12b986ec2a75?auto=format&fit=crop&w=900&q=80" alt="Seguro de Auto - Talleres Autorizados en Panamá" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-t from-eal-navy via-eal-navy/40 to-transparent"></div>
                     <span class="absolute inset-x-0 bottom-0 h-1 bg-eal-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
                     <h2 class="absolute bottom-6 left-6 right-6">
@@ -523,7 +530,7 @@
                     </h2>
                 </button>
                 <button type="button" onclick="openNetwork('salud')" aria-label="Seguro de Salud - Redes de Hospitales y Médicos" class="reveal reveal-d2 group relative h-80 rounded-3xl overflow-hidden border border-slate-200 bg-eal-navy shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-eal-gold transition duration-300 cursor-pointer text-left">
-                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80" alt="Seguro de Salud - Redes de Hospitales y Médicos en Panamá" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80" alt="Seguro de Salud - Redes de Hospitales y Médicos en Panamá" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-t from-eal-navy via-eal-navy/40 to-transparent"></div>
                     <span class="absolute inset-x-0 bottom-0 h-1 bg-eal-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
                     <h2 class="absolute bottom-6 left-6 right-6">
@@ -593,7 +600,8 @@
                 <nav aria-label="Enlaces del sitio" class="grid grid-cols-2 lg:grid-cols-1 gap-6">
                     <ul class="space-y-2 text-xs font-bold uppercase tracking-wider">
                         <li><a href="index.html" class="text-eal-gold hover:text-white transition" data-i18n="nav.home">INICIO</a></li>
-                        <li><a href="index.html#productos" class="text-eal-gold hover:text-white transition" data-i18n="nav.products">NUESTROS PRODUCTOS</a></li>
+                        <li><a href="index.html#productos" class="text-eal-gold hover:text-white transition" data-i18n="nav.products">PLANES</a></li>
+                        <li><a href="aplica-a-tu-seguro-panama.html" class="text-eal-gold hover:text-white transition" data-i18n="nav.apply">APLICA A TU SEGURO</a></li>
                         <li><a href="sobre-nosotros-corredor-de-seguros-panama.html" class="text-eal-gold hover:text-white transition" data-i18n="nav.about">SOBRE NOSOTROS</a></li>
                     </ul>
                     <div>
@@ -603,6 +611,7 @@
                             <li><a href="redes-de-proveedores-seguros-panama.html" class="hover:text-eal-gold transition" data-i18n="cs.providers">Redes de proveedores</a></li>
                             <li><a href="condiciones-generales-seguros-panama.html" class="hover:text-eal-gold transition" data-i18n="cs.conditions">Condiciones generales</a></li>
                             <li><a href="paga-tu-poliza-seguros-panama.html" class="hover:text-eal-gold transition" data-i18n="cs.pay">Paga tu póliza</a></li>
+                            <li><a href="resena.html" class="hover:text-eal-gold transition" data-i18n="cs.review">Déjanos tu reseña</a></li>
                         </ul>
                     </div>
                 </nav>
@@ -650,8 +659,8 @@
         const i18n = {
             "es": {
                 "topbar.book": "RESERVAR REUNIÓN",
-                "nav.subtitle": "Corredor de Seguros", "seo.h1": "— redes de proveedores de seguros en Panamá", "pay.go": "Pagar en línea", "pay.title": "Paga tu póliza en línea", "cs.pay": "Paga tu póliza", "support.title": "Contacta a tu aseguradora", "support.legend": "Teléfono / WhatsApp", "nav.home": "INICIO",
-                "nav.products": "NUESTROS PRODUCTOS",
+                "nav.subtitle": "Corredor de Seguros", "nav.apply": "APLICA A TU SEGURO", "seo.h1": "— redes de proveedores de seguros en Panamá", "pay.go": "Pagar en línea", "pay.title": "Paga tu póliza en línea", "cs.pay": "Paga tu póliza", "support.title": "Contacta a tu aseguradora", "support.legend": "Teléfono / WhatsApp", "cs.review": "Déjanos tu reseña", "nav.home": "INICIO",
+                "nav.products": "PLANES",
                 "nav.about": "SOBRE NOSOTROS",
                 "nav.customerService": "Atención al cliente",
                 "nav.support": "Líneas de Asistencia",
@@ -667,7 +676,7 @@
                 "plans.fastQuote": "Cotización inmediata",
                 "benefits.badge": "Ventajas Exclusivas EAL",
                 "faq.title": "Preguntas frecuentes",
-                "form.mainTitle": "Cotiza tu seguro online",
+                "form.mainTitle": "Solicita tu cotización",
                 "form.title": "Habla con un agente",
                 "form.name": "Nombre",
                 "form.phone": "Celular",
@@ -701,8 +710,8 @@
             },
             "en": {
                 "topbar.book": "BOOK A MEETING",
-                "nav.subtitle": "Insurance Broker", "seo.h1": "— insurance provider networks in Panama", "pay.go": "Pay online", "pay.title": "Pay your policy online", "cs.pay": "Pay your policy", "support.title": "Contact your insurance company", "support.legend": "Phone / WhatsApp", "nav.home": "HOME",
-                "nav.products": "PRODUCTS",
+                "nav.subtitle": "Insurance Broker", "nav.apply": "APPLY FOR INSURANCE", "seo.h1": "— insurance provider networks in Panama", "pay.go": "Pay online", "pay.title": "Pay your policy online", "cs.pay": "Pay your policy", "support.title": "Contact your insurance company", "support.legend": "Phone / WhatsApp", "cs.review": "Leave a Review", "nav.home": "HOME",
+                "nav.products": "PLANS",
                 "nav.about": "ABOUT US",
                 "nav.customerService": "Customer Service",
                 "nav.support": "Assistance Lines",
@@ -718,7 +727,7 @@
                 "plans.fastQuote": "Immediate quote",
                 "benefits.badge": "Exclusive EAL Advantages",
                 "faq.title": "Frequently Asked Questions",
-                "form.mainTitle": "Quote your insurance online",
+                "form.mainTitle": "Request your insurance quote",
                 "form.title": "Talk to an agent",
                 "form.name": "Name",
                 "form.phone": "Mobile",

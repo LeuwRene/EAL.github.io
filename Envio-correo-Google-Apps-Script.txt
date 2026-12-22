@@ -1,0 +1,37 @@
+CÓDIGO PARA ENVIAR LAS SOLICITUDES AL CORREO DE EDUARDO (Google Apps Script)
+=============================================================================
+Se instala UNA sola vez, con la cuenta de Google desde la que se enviarán los correos.
+
+1. Entra a https://script.google.com con esa cuenta y crea un "Proyecto nuevo".
+2. Borra lo que aparece y pega TODO el código de abajo. Guarda.
+3. Arriba a la derecha: Implementar > Nueva implementación > Tipo: "Aplicación web".
+     - Ejecutar como: Yo
+     - Quién tiene acceso: Cualquier usuario
+   Pulsa Implementar y autoriza los permisos.
+4. Copia la "URL de la aplicación web" (termina en /exec) y pásamela.
+   Yo la pongo en el formulario (ENVIO_URL) y desde ese momento cada solicitud llega
+   por correo con el PDF adjunto.
+
+----------------------------- CÓDIGO -----------------------------
+
+const CORREO_EDUARDO = 'eduardo.lemos@ealseguros.com';
+
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    const pdf = Utilities.newBlob(Utilities.base64Decode(d.pdf), 'application/pdf', d.archivo || 'Solicitud.pdf');
+    const asunto = 'Nueva solicitud: ' + (d.tipo || 'Seguro') + ' · ' + (d.aseguradora || '') + ' · ' + (d.nombre || '');
+    const cuerpo =
+      'Hola Eduardo,\n\nLlegó una nueva solicitud desde www.ealseguros.com.\n\n' +
+      'Tipo de seguro: ' + (d.tipo || '') + '\n' +
+      'Aseguradora: ' + (d.aseguradora || '') + '\n' +
+      'Cliente: ' + (d.nombre || '') + '\n' +
+      'Correo: ' + (d.correo || '') + '\n' +
+      'Celular: ' + (d.telefono || '') + '\n\n' +
+      'Adjunto encontrarás el PDF con toda la información.';
+    MailApp.sendEmail({ to: CORREO_EDUARDO, subject: asunto, body: cuerpo, attachments: [pdf], replyTo: d.correo || CORREO_EDUARDO, name: 'EAL Seguros - Formulario web' });
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
