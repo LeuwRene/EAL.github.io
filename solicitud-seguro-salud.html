@@ -259,8 +259,6 @@
                 </div>
             </div>
 
-            <a href="aplica-a-tu-seguro-panama.html" class="text-eal-gold bg-white/5 px-3 py-2 rounded-lg transition hover:bg-white/5 hover:text-eal-gold" data-i18n="nav.apply">APLICA A TU SEGURO</a>
-
             <a href="sobre-nosotros-corredor-de-seguros-panama.html" class="text-slate-200 px-3 py-2 rounded-lg transition hover:bg-white/5 hover:text-eal-gold" data-i18n="nav.about">SOBRE NOSOTROS</a>
 
             <div class="relative group">
@@ -403,6 +401,7 @@
                     </div>
                 </div>
             </div>
+            <a href="aplica-a-tu-seguro-panama.html" class="text-eal-gold bg-white/5 px-3 py-2 rounded-lg transition hover:bg-white/5 hover:text-eal-gold" data-i18n="nav.apply">APLICA A TU SEGURO</a>
         </nav>
 
         <!-- ACCIONES DERECHA + BOTÓN HAMBURGUESA MÓVIL -->
@@ -458,7 +457,6 @@
         </div>
     </div>
 
-    <a href="aplica-a-tu-seguro-panama.html" class="block text-eal-gold font-semibold text-sm hover:text-eal-gold transition" data-i18n="nav.apply">APLICA A TU SEGURO</a>
     <a href="sobre-nosotros-corredor-de-seguros-panama.html" class="block text-white font-semibold text-sm hover:text-eal-gold transition" data-i18n="nav.about">SOBRE NOSOTROS</a>
 
     <div class="border-b border-white/10 pb-3">
@@ -497,6 +495,8 @@
             <div class="py-1"><strong class="text-eal-gold">EAL Corredor de Seguros:</strong> <a href="tel:+50767920669" class="hover:text-eal-gold">6792-0669</a> <span class="text-eal-gold">|</span> <a href="tel:+50769008065" class="hover:text-eal-gold">6900-8065</a> &nbsp;<a href="https://wa.me/50767920669" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>6792-0669</a></div>
         </div>
     </div>
+
+    <a href="aplica-a-tu-seguro-panama.html" class="block text-eal-gold font-semibold text-sm hover:text-eal-gold transition" data-i18n="nav.apply">APLICA A TU SEGURO</a>
 
     <div class="pt-2">
         <a href="https://wa.me/50767920669?text=Hola%20Eduardo,%20quisiera%20reservar%20una%20fecha%20con%20usted" target="_blank" class="block bg-eal-gold text-eal-navy text-center py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider shadow">
@@ -574,6 +574,7 @@
     .sf-yn button:hover{border-color:var(--g)}
     .sf-yn button.sel[data-v="si"]{background:var(--g);border-color:var(--g);color:var(--n)}
     .sf-yn button.sel[data-v="no"]{background:var(--n);border-color:var(--n);color:#fff}
+    .sf-yn button.sel[data-v="nose"]{background:#64748b;border-color:#64748b;color:#fff}
     @media(max-width:640px){.sf-yn button{flex:1}}
     .sf-more{display:none;margin-top:14px;animation:sfIn .35s}
     .sf-more.on{display:block}
@@ -617,14 +618,12 @@
     @keyframes sfSpin{to{transform:rotate(360deg)}}
     </style>
 
-    <section class="sf sf-hero pt-12 pb-28 sm:pt-14 sm:pb-32">
+    <section class="sf sf-hero pt-10 pb-28 sm:pt-12 sm:pb-32">
         <div class="relative max-w-5xl mx-auto px-4 sm:px-6">
             <a href="aplica-seguro-salud-panama.html" class="inline-flex items-center gap-2 text-slate-300 hover:text-eal-gold text-sm font-semibold mb-6"><i class="fa-solid fa-arrow-left"></i> <span data-es="Cambiar aseguradora" data-en="Change insurer">Cambiar aseguradora</span></a>
             <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
                 <div>
-                    <p class="text-eal-gold text-xs font-extrabold tracking-[.18em] uppercase" data-es="Solicitud en línea" data-en="Online application">Solicitud en línea</p>
-                    <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-2 leading-tight"><span data-es="Solicitud de" data-en="Application for">Solicitud de</span> <em class="text-eal-gold" data-es="Seguro de Salud" data-en="Health Insurance">Seguro de Salud</em></h1>
-                    <p class="text-slate-300 mt-3 max-w-xl" data-es="Completa tu información paso a paso. Te toma entre 10 y 15 minutos y Eduardo la recibe directamente." data-en="Fill in your information step by step. It takes 10 to 15 minutes and Eduardo receives it directly.">Completa tu información paso a paso. Te toma entre 10 y 15 minutos y Eduardo la recibe directamente.</p>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight"><span data-es="Solicitud de" data-en="Application for">Solicitud de</span> <em class="text-eal-gold" data-es="Seguro de Salud" data-en="Health Insurance">Seguro de Salud</em></h1>
                 </div>
                 <div class="sf-ins" id="sfIns"><span class="text-xs font-bold text-slate-500 uppercase tracking-wider" data-es="Aseguradora" data-en="Insurer">Aseguradora</span><img id="sfInsLogo" src="" alt=""></div>
             </div>
@@ -688,8 +687,22 @@
         return `<div class="sf-f ${o.full ? 'full' : ''}" data-f="${k}" data-tiles="${k}" data-req="1"><label class="l"><span ${t2(es, en)}>${esc(es)}</span></label><div class="sf-tiles">${opts.map(([v, oes, oen, ic]) => `<button type="button" class="sf-tile" data-v="${v}">${ic ? `<i class="fa-solid ${ic}"></i>` : ''}<span ${t2(oes, oen)}>${esc(oes)}</span></button>`).join('')}</div><p class="sf-err" ${t2('Selecciona una opción', 'Please select an option')}></p></div>`;
     }
     function fUnit(k, es, en, units, phEs) {
-        return `<div class="sf-f" data-f="${k}"><label class="l" for="f_${k}"><span ${t2(es, en)}>${esc(es)}</span></label><div class="sf-row"><input type="number" step="0.01" min="0" inputmode="decimal" id="f_${k}" name="${k}" class="sf-in" placeholder="${phEs}" data-req="1"><div class="sf-unit" data-unit="${k}">${units.map(([v, les, len], i) => `<button type="button" data-v="${v}" class="${i ? '' : 'sel'}" ${t2(les, len)}>${les}</button>`).join('')}</div></div><p class="sf-err" ${ERR}></p></div>`;
+        const typ = k === 'estatura' ? 'type="text"' : 'type="number" step="0.01" min="0" inputmode="decimal"';
+        return `<div class="sf-f" data-f="${k}"><label class="l" for="f_${k}"><span ${t2(es, en)}>${esc(es)}</span></label><div class="sf-row"><input ${typ} id="f_${k}" name="${k}" class="sf-in" placeholder="${phEs}" data-req="1"><div class="sf-unit" data-unit="${k}">${units.map(([v, les, len], i) => `<button type="button" data-v="${v}" class="${i ? '' : 'sel'}" ${t2(les, len)}>${les}</button>`).join('')}</div></div><p class="sf-err" ${ERR}></p></div>`;
     }
+    /* lista de países (nombres en el idioma del navegador vía Intl.DisplayNames) */
+    const CC = 'AF AL DE AD AO AG SA DZ AR AM AU AT AZ BS BD BB BH BE BZ BJ BY BO BA BW BR BN BG BF BI BT CV KH CM CA QA TD CL CN CY CO KM CG CD KP KR CI CR HR CU CW DK DM EC EG SV AE ER SK SI ES US EE SZ ET PH FI FJ FR GA GM GE GH GD GR GT GN GQ GW GY HT HN HK HU IN ID IQ IR IE IS IL IT JM JP JO KZ KE KG KI KW LA LS LV LB LR LY LI LT LU MO MK MG MY MW MV ML MT MA MH MU MR MX FM MD MC MN ME MZ MM NA NR NP NI NE NG NO NZ OM NL PK PW PS PA PG PY PE PL PT PR GB CF CZ DO RW RO RU WS KN SM VC LC ST SN RS SC SL SG SY SO LK ZA SD SS SE CH SR TH TW TZ TJ TL TG TO TT TN TM TR TV UA UG UY UZ VU VA VE VN YE DJ ZM ZW'.split(' ');
+    const DN = {};
+    const cName = (c, l) => { try { DN[l] = DN[l] || new Intl.DisplayNames([l === 'en' ? 'en' : 'es'], { type: 'region' }); return DN[l].of(c); } catch (e) { return c; } };
+    function countryOptions(l, sel) {
+        const coll = new Intl.Collator(l === 'en' ? 'en' : 'es');
+        const rest = CC.filter(c => c !== 'PA').map(c => [c, cName(c, l)]).sort((a, b) => coll.compare(a[1], b[1]));
+        return `<option value="" disabled ${sel ? '' : 'selected'}>${l === 'en' ? 'Select a country' : 'Selecciona un país'}</option><option value="PA" ${sel === 'PA' ? 'selected' : ''}>${cName('PA', l)}</option><option disabled>──────────</option>` + rest.map(([c, n]) => `<option value="${c}" ${sel === c ? 'selected' : ''}>${esc(n)}</option>`).join('');
+    }
+    function fCountry(k, es, en, def) {
+        return `<div class="sf-f" data-f="${k}"><label class="l" for="f_${k}"><span ${t2(es, en)}>${esc(es)}</span></label><select id="f_${k}" name="${k}" class="sf-in" data-req="1" data-country="1" data-def="${def}">${countryOptions(L, def)}</select><p class="sf-err" ${t2('Selecciona un país', 'Please select a country')}></p></div>`;
+    }
+
     /* pregunta Sí/No; detail = {es,en,phEs,phEn} se abre con la respuesta "trigger" */
     function fYN(k, es, en, o = {}) {
         const trig = o.trigger || 'si';
@@ -716,8 +729,12 @@
         ['defect', 'Defectos físicos, congénitos o adquiridos', 'Physical, congenital or acquired defects', '', '', '', 'cond'],
         ['otras', 'Otras enfermedades', 'Other diseases', '', '', '', 'cond']
     ];
-    const LIST_PH = ['Escribe cuál(es) de la lista, quién la padece y desde cuándo. Ej.: Sinusitis, yo, desde 2019', 'Write which one(s) from the list, who has it and since when. E.g.: Sinusitis, me, since 2019'];
-    const COND_PH = ['Indica la condición, quién la tiene y desde cuándo', 'Describe the condition, who has it and since when'];
+    const LIST_PH = ['Escribe cuál(es) de la lista. Ej.: Sinusitis', 'Write which one(s) from the list. e.g. Sinusitis'];
+    const COND_PH = ['Describe la condición', 'Describe the condition'];
+    function condFields(k, ph) {
+        const f = (n, es, en, pes, pen, area) => `<div class="sf-f ${area ? 'full' : ''}"><label class="l" for="f_${k}_${n}"><span ${t2(es, en)}>${esc(es)}</span></label>${area ? `<textarea id="f_${k}_${n}" name="${k}_${n}" class="sf-in" style="min-height:70px" ${ph2(pes, pen)}></textarea>` : `<input type="text" id="f_${k}_${n}" name="${k}_${n}" class="sf-in" ${ph2(pes, pen)}>`}</div>`;
+        return `<div class="sf-grid">${f('cond', 'Condición(es)', 'Condition(s)', ph[0], ph[1], 1)}${f('trat', 'Tratamiento(s)', 'Treatment(s)', 'Ej.: Medicamento 5 mg/día, o No aplica', 'e.g. Medication 5 mg/day, or Not applicable')}${f('fecha', 'Fecha', 'Date', 'Ej.: marzo 2021', 'e.g. March 2021')}</div>`;
+    }
 
     const STEPS = [
         { id: 'personal', ic: 'fa-user', es: 'Datos personales', en: 'Personal details', subEs: 'Empecemos por lo básico. Escribe tus datos tal como aparecen en tu documento de identidad.', subEn: 'Let\u2019s start with the basics. Enter your details exactly as they appear on your ID.',
@@ -727,22 +744,22 @@
             ${fTiles('doc_tipo', 'Tipo de documento de identidad', 'Type of identification document', [['cedula', 'Cédula', 'National ID (Cédula)', 'fa-id-card'], ['pasaporte', 'Pasaporte', 'Passport', 'fa-passport']])}
             <div class="sf-f" data-f="doc_num" data-show="doc_num" style="display:none"><label class="l" for="f_doc_num"><span ${t2('Número de cédula o pasaporte', 'National ID or passport number')}>Número de cédula o pasaporte</span></label><input type="text" id="f_doc_num" name="doc_num" class="sf-in" placeholder="" data-req="1"><p class="sf-err" ${ERR}></p></div>
             ${fText('nacimiento', 'Fecha de nacimiento', 'Date of birth', '', '', { type: 'date', extra: 'autocomplete="bday"' })}
-            ${fText('lugar_nac', 'Lugar de nacimiento', 'Place of birth', 'Ciudad y país. Ej.: David, Chiriquí, Panamá', 'City and country. e.g. Miami, USA')}
+            ${fCountry('lugar_nac', 'País de nacimiento', 'Country of birth', '')}
             ${fTiles('sexo', 'Sexo', 'Sex', [['M', 'Masculino', 'Male', 'fa-mars'], ['F', 'Femenino', 'Female', 'fa-venus']])}
             ${fTiles('civil', 'Estado civil', 'Marital status', [['soltero', 'Soltero(a)', 'Single', 'fa-user'], ['casado', 'Casado(a)', 'Married', 'fa-ring']])}
           </div>` },
         { id: 'contacto', ic: 'fa-location-dot', es: 'Contacto', en: 'Contact', subEs: '¿Dónde vives y cómo te contactamos?', subEn: 'Where do you live and how can we reach you?',
           html: () => `<div class="sf-grid">
-            ${fText('pais', 'País de residencia', 'Country of residence', 'Ej.: Panamá', 'e.g. Panama', { extra: 'autocomplete="country-name"' })}
+            ${fCountry('pais', 'País de residencia', 'Country of residence', 'PA')}
             ${fText('ocupacion', 'Ocupación', 'Occupation', 'Ej.: Contador(a), ingeniero(a), jubilado(a)', 'e.g. Accountant, engineer, retired')}
-            ${fText('dir_res', 'Dirección residencial', 'Residential address', 'Provincia, ciudad, barrio, calle y número de casa o edificio/apartamento', 'Province, city, neighborhood, street and house number or building/apartment', { area: 1, full: 1, extra: 'autocomplete="street-address"' })}
+            ${fText('dir_res', 'Dirección residencial', 'Residential address', '', '', { area: 1, full: 1, extra: 'autocomplete="street-address"' })}
             ${fText('dir_trab', 'Dirección de trabajo', 'Work address', 'Déjalo en blanco si no aplica', 'Leave blank if not applicable', { area: 1, full: 1, req: false })}
             ${fText('email', 'Correo electrónico', 'Email address', 'nombre@correo.com', 'name@email.com', { type: 'email', extra: 'autocomplete="email" inputmode="email"' })}
             <div class="sf-f" data-f="tel"><label class="l" for="f_tel"><span ${t2('Número de celular', 'Mobile phone number')}>Número de celular</span></label><div class="sf-row"><select id="f_tel_cod" name="tel_cod" class="sf-in" aria-label="Código de país"><option value="+507">🇵🇦 +507</option><option value="+1">🇺🇸 +1</option><option value="+57">🇨🇴 +57</option><option value="+58">🇻🇪 +58</option><option value="+506">🇨🇷 +506</option><option value="+52">🇲🇽 +52</option><option value="+34">🇪🇸 +34</option><option value="+44">🇬🇧 +44</option><option value="+">🌐 Otro</option></select><input type="tel" id="f_tel" name="tel" class="sf-in" placeholder="6000-0000" data-req="1" autocomplete="tel-national" inputmode="tel"></div><p class="sf-err" ${ERR}></p></div>
           </div>` },
         { id: 'perfil', ic: 'fa-clipboard-user', es: 'Tu perfil', en: 'Your profile', subEs: 'Unos datos más para que la aseguradora conozca tu perfil.', subEn: 'A few more details so the insurer can get to know you.',
           html: () => `<div class="sf-grid">
-            ${fUnit('estatura', 'Estatura', 'Height', [['m', 'm', 'm'], ['pies', 'pies', 'feet']], '1.70')}
+            ${fUnit('estatura', 'Estatura', 'Height', [['m', 'm', 'm'], ['pies', 'pies', 'feet']], 'Ej.: 1.70')}
             ${fUnit('peso', 'Peso', 'Weight', [['kg', 'kg', 'kg'], ['lb', 'lb', 'lb']], '70')}
           </div>
           <p class="sf-group-t" ${t2('Otros seguros', 'Other insurance')}>Otros seguros</p>
@@ -764,8 +781,8 @@
           ${fYN('h_embarazo', '¿Alguna de las mujeres a incluir está embarazada?', 'Are any of the women to be included pregnant?', { when: 'F', phEs: 'Indica las semanas de embarazo y la fecha probable de parto', phEn: 'State the weeks of pregnancy and the expected due date' })}
           <div class="sf-q" data-q="h_parto" data-plain="1" data-when="F"><div class="sf-qt"><p><span ${t2('Indique la fecha del último parto o cesárea de las mujeres a incluir', 'Specify the date of the most recent delivery or cesarean section of the women to be included')}>Indique la fecha del último parto o cesárea de las mujeres a incluir</span></p></div><div class="sf-row mt-3" style="align-items:center;flex-wrap:wrap"><input type="date" id="f_h_parto" name="h_parto" class="sf-in" style="max-width:240px"><label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 cursor-pointer"><input type="checkbox" id="f_h_parto_na" name="h_parto_na" class="w-5 h-5" style="accent-color:#002157"> <span ${t2('No aplica', 'Not applicable')}>No aplica</span></label></div><p class="sf-err" ${t2('Indica la fecha o marca "No aplica"', 'Enter the date or check "Not applicable"')}></p></div>` },
         { id: 'salud2', ic: 'fa-stethoscope', es: 'Salud (2/2)', en: 'Health (2/2)', subEs: '¿Padece(n) o ha(n) padecido alguna vez de alguna de estas condiciones?', subEn: 'Do you currently have or have you ever had any of these conditions?',
-          html: () => `<div class="sf-note"><i class="fa-solid fa-circle-info"></i><span ${t2('Si respondes Sí, escribe en el cuadro cuál(es) enfermedad(es) de la lista corresponde(n). En el siguiente paso te pediremos el detalle.', 'If you answer Yes, write in the box which disease(s) from the list apply. We\u2019ll ask for details in the next step.')}>Si respondes Sí, escribe en el cuadro cuál(es) enfermedad(es) de la lista corresponde(n). En el siguiente paso te pediremos el detalle.</span></div>` +
-            COND.map(([k, es, en, les, len, w, kind]) => fYN('c_' + k, es, en, { when: w || '', smallEs: les, smallEn: len, phEs: (kind ? COND_PH : LIST_PH)[0], phEn: (kind ? COND_PH : LIST_PH)[1] })).join('') },
+          html: () => `<div class="sf-note"><i class="fa-solid fa-circle-info"></i><span ${t2('Si respondes Sí, indica la condición, el tratamiento y la fecha.', 'If you answer Yes, please state the condition, the treatment and the date.')}>Si respondes Sí, indica la condición, el tratamiento y la fecha.</span></div>` +
+            COND.map(([k, es, en, les, len, w, kind]) => fYN('c_' + k, es, en, { when: w || '', smallEs: les, smallEn: len, custom: condFields('c_' + k, kind ? COND_PH : LIST_PH) })).join('') },
         { id: 'detalle', ic: 'fa-file-medical', es: 'Detalle médico', en: 'Medical details', subEs: 'Como respondiste Sí a alguna condición, indícanos el detalle de cada diagnóstico.', subEn: 'Since you answered Yes to a condition, please give us the details of each diagnosis.',
           html: () => `<div id="sfDet"></div><button type="button" class="sf-add" id="sfAddDet"><i class="fa-solid fa-plus"></i> <span ${t2('Agregar otro diagnóstico', 'Add another diagnosis')}>Agregar otro diagnóstico</span></button>` },
         { id: 'enviar', ic: 'fa-paper-plane', es: 'Revisar y enviar', en: 'Review & send', subEs: 'Revisa que todo esté correcto antes de enviar tu solicitud.', subEn: 'Check that everything is correct before sending your application.',
@@ -779,7 +796,7 @@
 
     /* ---------- construir pasos ---------- */
     const form = $('#sfForm');
-    form.innerHTML = STEPS.map((s, i) => `<div class="sf-step" data-step="${i}" data-id="${s.id}"><div class="sf-h"><div class="ic"><i class="fa-solid ${s.ic}"></i></div><h2 ${t2(s.es, s.en)}>${esc(s.es)}</h2></div><p class="sf-sub" ${t2(s.subEs, s.subEn)}>${esc(s.subEs)}</p>${s.html()}</div>`).join('') +
+    form.innerHTML = STEPS.map((s, i) => `<div class="sf-step" data-step="${i}" data-id="${s.id}"><div class="sf-h"><div class="ic"><i class="fa-solid ${s.ic}"></i></div><h2 ${t2(s.es, s.en)}>${esc(s.es)}</h2></div><div class="mt-6"></div>${s.html()}</div>`).join('') +
         `<div class="sf-nav" id="sfNav"><button type="button" class="sf-btn sec" id="sfPrev"><i class="fa-solid fa-arrow-left"></i> <span ${t2('Atrás', 'Back')}>Atrás</span></button><span class="sf-cnt hidden sm:inline" id="sfCnt"></span><button type="button" class="sf-btn pri" id="sfNext"><span id="sfNextTxt" ${t2('Continuar', 'Continue')}>Continuar</span> <i class="fa-solid fa-arrow-right" id="sfNextIc"></i></button></div>` +
         `<div class="sf-step" data-step="done" id="sfDone"><div class="sf-done"><div class="big"><i class="fa-solid fa-check"></i></div><h2 class="font-serif text-3xl font-bold text-eal-navy" ${t2('¡Solicitud enviada!', 'Application sent!')}>¡Solicitud enviada!</h2><p class="text-slate-600 mt-3 max-w-lg mx-auto" ${t2('Gracias por confiar en nosotros. Eduardo revisará tu información y te contactará muy pronto para continuar con tu solicitud.', 'Thank you for trusting us. Eduardo will review your information and contact you very soon to continue with your application.')}>Gracias por confiar en nosotros. Eduardo revisará tu información y te contactará muy pronto para continuar con tu solicitud.</p><div class="flex flex-wrap justify-center gap-3 mt-7"><button type="button" class="sf-btn sec" id="sfDl"><i class="fa-solid fa-file-pdf"></i> <span ${t2('Descargar mi copia (PDF)', 'Download my copy (PDF)')}>Descargar mi copia (PDF)</span></button><a class="sf-btn pri" href="https://wa.me/50767920669" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp text-lg"></i> <span ${t2('Escribir a Eduardo', 'Message Eduardo')}>Escribir a Eduardo</span></a></div><div class="sf-test" id="sfTest2"></div></div></div>`;
     $('#sfDots').innerHTML = STEPS.map((s, i) => `<div class="sf-dot" data-dot="${i}"><i class="fa-solid ${s.ic}"></i><span ${t2(s.es, s.en)}>${esc(s.es)}</span></div>`).join('');
@@ -793,7 +810,7 @@
         const tile = e.target.closest('.sf-tile');
         if (tile) { const box = tile.closest('[data-tiles]'); const k = box.dataset.tiles; st.tiles[k] = tile.dataset.v; $$('.sf-tile', box).forEach(b => b.classList.toggle('sel', b === tile)); box.classList.remove('bad'); onTile(k); return; }
         const u = e.target.closest('.sf-unit button');
-        if (u) { const box = u.closest('[data-unit]'); st.units[box.dataset.unit] = u.dataset.v; $$('button', box).forEach(b => b.classList.toggle('sel', b === u)); const inp = $('#f_' + box.dataset.unit); if (box.dataset.unit === 'estatura') inp.placeholder = u.dataset.v === 'm' ? '1.70' : '5.6'; else inp.placeholder = u.dataset.v === 'kg' ? '70' : '154'; return; }
+        if (u) { const box = u.closest('[data-unit]'); st.units[box.dataset.unit] = u.dataset.v; $$('button', box).forEach(b => b.classList.toggle('sel', b === u)); const inp = $('#f_' + box.dataset.unit); if (box.dataset.unit === 'estatura') inp.placeholder = u.dataset.v === 'm' ? T('Ej.: 1.70', 'e.g. 1.70') : T('Ej.: 5\' 4"', 'e.g. 5\' 4"'); else inp.placeholder = u.dataset.v === 'kg' ? '70' : '154'; return; }
         const yb = e.target.closest('.sf-yn button');
         if (yb) { const q = yb.closest('[data-q]'); setYN(q, yb.dataset.v); }
     });
@@ -834,18 +851,29 @@
     function famCard(rel, removable) {
         const id = 'fam' + (famN++);
         const R = { madre: ['Madre', 'Mother', 'fa-person-dress'], padre: ['Padre', 'Father', 'fa-person'], hermano: ['Hermano(a)', 'Sibling', 'fa-user-group'] }[rel];
+        const lbl = (es, en) => `<span ${t2(es, en)}>${T(es, en)}</span>`;
+        const err = `<p class="sf-err" ${ERR}>${T('Este campo es obligatorio', 'This field is required')}</p>`;
         const d = document.createElement('div');
         d.className = 'sf-fam'; d.dataset.fam = id; d.dataset.rel = rel;
-        d.innerHTML = `<h3><i class="fa-solid ${R[2]}"></i><span ${t2(R[0], R[1])}>${T(R[0], R[1])}</span></h3>${removable ? `<button type="button" class="sf-x" aria-label="Quitar"><i class="fa-solid fa-xmark"></i></button>` : ''}
-          <div class="sf-q" data-q="${id}_vivo" data-trigger="__none" style="border:0;padding:0"><div class="sf-qt"><p><span ${t2('¿Está vivo(a)?', 'Is this family member alive?')}>${T('¿Está vivo(a)?', 'Is this family member alive?')}</span></p><div class="sf-yn"><button type="button" data-v="si" ${t2('Sí', 'Yes')}>${T('Sí', 'Yes')}</button><button type="button" data-v="no" ${t2('No', 'No')}>No</button></div></div><p class="sf-err" data-yn-err ${t2('Responde Sí o No', 'Please answer Yes or No')}>${T('Responde Sí o No', 'Please answer Yes or No')}</p></div>
-          <div class="sf-grid mt-4" data-famdet style="display:none">
-            <div class="sf-f" data-f="${id}_edad"><label class="l" for="f_${id}_edad"><span data-agelbl ${t2('Edad actual', 'Current age')}>${T('Edad actual', 'Current age')}</span></label><input type="number" min="0" max="120" id="f_${id}_edad" class="sf-in" ${ph2('Ej.: 62', 'e.g. 62')} data-req="1"><p class="sf-err" ${ERR}>${T('Este campo es obligatorio', 'This field is required')}</p></div>
-            <div class="sf-f full" data-f="${id}_salud"><label class="l" for="f_${id}_salud"><span ${t2('Estado de salud', 'Health status')}>${T('Estado de salud', 'Health status')}</span></label><textarea id="f_${id}_salud" class="sf-in" data-req="1" ${ph2('Ej.: Saludable, o hipertensión controlada con medicamento', 'e.g. Healthy, or high blood pressure controlled with medication')}></textarea><p class="sf-err" ${ERR}>${T('Este campo es obligatorio', 'This field is required')}</p></div>
+        d.innerHTML = `<h3><i class="fa-solid ${R[2]}"></i>${lbl(R[0], R[1])}</h3>${removable ? `<button type="button" class="sf-x" aria-label="Quitar"><i class="fa-solid fa-xmark"></i></button>` : ''}
+          <div class="sf-q" data-q="${id}_vivo" data-trigger="__none" style="border:0;padding:0;background:none"><div class="sf-qt"><p>${lbl('¿Está vivo(a)?', 'Is this family member alive?')}</p><div class="sf-yn"><button type="button" data-v="si" ${t2('Sí', 'Yes')}>${T('Sí', 'Yes')}</button><button type="button" data-v="no" ${t2('No', 'No')}>No</button><button type="button" data-v="nose" ${t2('No sé', 'I don\u2019t know')}>${T('No sé', 'I don\u2019t know')}</button></div></div><p class="sf-err" data-yn-err ${t2('Selecciona una opción', 'Please select an option')}>${T('Selecciona una opción', 'Please select an option')}</p></div>
+          <div class="sf-grid mt-4" data-alive style="display:none">
+            <div class="sf-f" data-f="${id}_edad"><label class="l" for="f_${id}_edad">${lbl('Edad actual', 'Current age')}</label><input type="number" min="0" max="120" id="f_${id}_edad" class="sf-in" ${ph2('Ej.: 62', 'e.g. 62')} data-req="1">${err}</div>
+            <div class="sf-f" data-f="${id}_estado"><label class="l" for="f_${id}_estado">${lbl('Estado de salud', 'Health status')}</label><select id="f_${id}_estado" class="sf-in" data-req="1"><option value="" disabled selected ${t2('Selecciona una opción', 'Select an option')}>${T('Selecciona una opción', 'Select an option')}</option><option value="bueno" ${t2('Buen estado de salud', 'Good health')}>${T('Buen estado de salud', 'Good health')}</option><option value="malo" ${t2('Mal estado de salud', 'Poor health')}>${T('Mal estado de salud', 'Poor health')}</option></select>${err}</div>
+            <div class="sf-f full" data-f="${id}_amp" data-amp style="display:none"><label class="l" for="f_${id}_amp">${lbl('Ampliar información', 'Additional information')}</label><textarea id="f_${id}_amp" class="sf-in" data-req="1" ${ph2('Ej.: Diabetes e hipertensión, en tratamiento', 'e.g. Diabetes and high blood pressure, under treatment')}></textarea>${err}</div>
+          </div>
+          <div class="sf-grid mt-4" data-dead style="display:none">
+            <div class="sf-f" data-f="${id}_edadf"><label class="l" for="f_${id}_edadf">${lbl('Edad al fallecer', 'Age at death')}</label><input type="number" min="0" max="120" id="f_${id}_edadf" class="sf-in" ${ph2('Ej.: 75', 'e.g. 75')} data-req="1">${err}</div>
+            <div class="sf-f" data-f="${id}_causa"><label class="l" for="f_${id}_causa">${lbl('Causa de fallecimiento', 'Cause of death')}</label><input type="text" id="f_${id}_causa" class="sf-in" ${ph2('Ejemplo: Muerte natural', 'Example: Natural causes')} data-req="1">${err}</div>
           </div>`;
         $('#sfFam').appendChild(d);
         if (removable) $('.sf-x', d).onclick = () => d.remove();
-        const q = $('.sf-q', d);
-        q.addEventListener('click', e => { const b = e.target.closest('.sf-yn button'); if (!b) return; const alive = b.dataset.v === 'si'; $('[data-famdet]', d).style.display = ''; const lbl = $('[data-agelbl]', d); lbl.dataset.es = alive ? 'Edad actual' : 'Edad al fallecer'; lbl.dataset.en = alive ? 'Current age' : 'Age at death'; lbl.textContent = T(lbl.dataset.es, lbl.dataset.en); const ta = $('textarea', d); ta.dataset.phEs = alive ? 'Ej.: Saludable, o hipertensión controlada con medicamento' : 'Estado de salud antes de fallecer o causa del fallecimiento, si la conoce'; ta.dataset.phEn = alive ? 'e.g. Healthy, or high blood pressure controlled with medication' : 'Health status before passing away or cause of death, if known'; ta.placeholder = T(ta.dataset.phEs, ta.dataset.phEn); });
+        $('.sf-q', d).addEventListener('click', e => {
+            const b = e.target.closest('.sf-yn button'); if (!b) return;
+            $('[data-alive]', d).style.display = b.dataset.v === 'si' ? '' : 'none';
+            $('[data-dead]', d).style.display = b.dataset.v === 'no' ? '' : 'none';
+        });
+        $('select', d).addEventListener('change', e => { $('[data-amp]', d).style.display = e.target.value === 'malo' ? '' : 'none'; e.target.closest('.sf-f').classList.remove('bad'); });
         return d;
     }
     famCard('madre'); famCard('padre');
@@ -946,10 +974,16 @@
     const age = d => { if (!d) return ''; const b = new Date(d + 'T12:00'), n = new Date(); let a = n.getFullYear() - b.getFullYear(); if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--; return a; };
     function measures(lang) {
         const h = val('estatura'), w = val('peso');
-        const hm = st.units.estatura === 'pies' ? (parseFloat(h) * 0.3048).toFixed(2) + ' m' : '';
+        let hm = '';
+        if (st.units.estatura === 'pies' && h) {
+            const n = h.replace(',', '.').match(/\d+(?:\.\d+)?/g) || [];
+            const ft = parseFloat(n[0] || 0), inch = parseFloat(n[1] || 0);
+            const meters = /['’´`]|pie|ft|feet/i.test(h) || n.length > 1 ? ft * 0.3048 + inch * 0.0254 : ft * 0.3048;
+            if (meters > 0.5 && meters < 2.6) hm = meters.toFixed(2) + ' m';
+        }
         const wk = st.units.peso === 'lb' ? (parseFloat(w) * 0.453592).toFixed(1) + ' kg' : '';
         const uh = st.units.estatura === 'pies' ? (lang === 'en' ? 'feet' : 'pies') : 'm';
-        return { h: h ? `${h} ${uh}${hm ? ` (${hm})` : ''}` : '', w: w ? `${w} ${st.units.peso}${wk ? ` (${wk})` : ''}` : '' };
+        return { h: h ? `${h}${/['"’”]/.test(h) ? '' : ' ' + uh}${hm ? ` (${hm})` : ''}` : '', w: w ? `${w} ${st.units.peso}${wk ? ` (${wk})` : ''}` : '' };
     }
     const yn = (k, lang) => st.yn[k] === 'si' ? (lang === 'en' ? 'Yes' : 'Sí') : st.yn[k] === 'no' ? 'No' : '';
     function collect(lang = 'es') {
@@ -959,10 +993,10 @@
             [E ? 'Given name(s)' : 'Nombres', val('nombres')], [E ? 'Last name(s)' : 'Apellidos', val('apellidos')],
             [E ? 'ID type' : 'Tipo de documento', O.doc_tipo[st.tiles.doc_tipo] || ''], [E ? 'ID number' : 'Número de documento', val('doc_num')],
             [E ? 'Date of birth' : 'Fecha de nacimiento', val('nacimiento') ? `${fmtD(val('nacimiento'))} (${age(val('nacimiento'))} ${E ? 'years' : 'años'})` : ''],
-            [E ? 'Place of birth' : 'Lugar de nacimiento', val('lugar_nac')], [E ? 'Sex' : 'Sexo', O.sexo[st.tiles.sexo] || ''], [E ? 'Marital status' : 'Estado civil', O.civil[st.tiles.civil] || '']
+            [E ? 'Country of birth' : 'País de nacimiento', val('lugar_nac') ? cName(val('lugar_nac'), lang) : ''], [E ? 'Sex' : 'Sexo', O.sexo[st.tiles.sexo] || ''], [E ? 'Marital status' : 'Estado civil', O.civil[st.tiles.civil] || '']
         ];
         const con = [
-            [E ? 'Country of residence' : 'País de residencia', val('pais')], [E ? 'Occupation' : 'Ocupación', val('ocupacion')],
+            [E ? 'Country of residence' : 'País de residencia', val('pais') ? cName(val('pais'), lang) : ''], [E ? 'Occupation' : 'Ocupación', val('ocupacion')],
             [E ? 'Residential address' : 'Dirección residencial', val('dir_res')], [E ? 'Work address' : 'Dirección de trabajo', val('dir_trab') || (E ? 'Not applicable' : 'No aplica')],
             [E ? 'Email' : 'Correo electrónico', val('email')], [E ? 'Mobile' : 'Celular', `${$('#f_tel_cod').value} ${val('tel')}`.trim()]
         ];
@@ -972,7 +1006,12 @@
             [E ? 'Approximate annual income' : 'Ingreso anual aproximado', O.ingreso[st.tiles.ingreso] || '']
         ];
         const REL = { madre: E ? 'Mother' : 'Madre', padre: E ? 'Father' : 'Padre', hermano: E ? 'Sibling' : 'Hermano(a)' };
-        const fam = $$('[data-fam]').map(d => { const id = d.dataset.fam, alive = st.yn[id + '_vivo']; return [REL[d.dataset.rel], alive === 'si' ? (E ? 'Yes' : 'Sí') : alive === 'no' ? 'No' : '', alive === 'si' ? val(id + '_edad') : '', alive === 'no' ? val(id + '_edad') : '', val(id + '_salud')]; });
+        const fam = $$('[data-fam]').map(d => {
+            const id = d.dataset.fam, v = st.yn[id + '_vivo'];
+            if (v === 'si') { const mal = $('#f_' + id + '_estado').value === 'malo'; return [REL[d.dataset.rel], (E ? 'Alive: Yes · Age ' : 'Vivo(a): Sí · Edad actual: ') + val(id + '_edad') + '\n' + (E ? 'Health: ' : 'Estado de salud: ') + (mal ? (E ? 'Poor health' : 'Mal estado de salud') + ' - ' + val(id + '_amp') : (E ? 'Good health' : 'Buen estado de salud'))]; }
+            if (v === 'no') return [REL[d.dataset.rel], (E ? 'Alive: No · Age at death: ' : 'Vivo(a): No · Edad al fallecer: ') + val(id + '_edadf') + '\n' + (E ? 'Cause of death: ' : 'Causa de fallecimiento: ') + val(id + '_causa')];
+            return [REL[d.dataset.rel], E ? 'Alive: Unknown (applicant doesn\u2019t know)' : 'Vivo(a): No sabe'];
+        });
         const fem = st.tiles.sexo === 'F';
         const h1 = $$('.sf-step[data-id="salud1"] .sf-q').filter(q => q.dataset.when !== 'F' || fem).map(q => {
             const k = q.dataset.q, label = $('.sf-qt p > span', q).dataset[lang];
@@ -981,7 +1020,7 @@
             if (st.yn[k] === q.dataset.trigger) det = k === 'h_fuma' ? `${E ? 'Per day' : 'Cantidad diaria'}: ${val('h_fuma_cant')} · ${E ? 'Since age' : 'Desde los'} ${val('h_fuma_edad')} ${E ? '' : 'años'}`.trim() : val(k + '_det');
             return [label, yn(k, lang), det, st.yn[k] === q.dataset.trigger];
         });
-        const h2 = COND.filter(c => c[5] !== 'F' || fem).map(([k, es, en]) => [E ? en : es, yn('c_' + k, lang), st.yn['c_' + k] === 'si' ? val('c_' + k + '_det') : '', st.yn['c_' + k] === 'si']);
+        const h2 = COND.filter(c => c[5] !== 'F' || fem).map(([k, es, en]) => [E ? en : es, yn('c_' + k, lang), st.yn['c_' + k] === 'si' ? `${E ? 'Condition' : 'Condición'}: ${val('c_' + k + '_cond')}\n${E ? 'Treatment' : 'Tratamiento'}: ${val('c_' + k + '_trat')}\n${E ? 'Date' : 'Fecha'}: ${val('c_' + k + '_fecha')}` : '', st.yn['c_' + k] === 'si']);
         const det = needsDetail() ? $$('[data-det]').map(d => DET.map(([k, es, en]) => [E ? en : es, val(d.dataset.det + '_' + k)])) : [];
         return { per, con, prof, fam, h1, h2, det };
     }
@@ -993,7 +1032,7 @@
         const box = (t, idx, inner) => `<div class="sf-rev"><header><span>${esc(t)}</span><button type="button" data-go="${idx}">${T('Editar', 'Edit')} <i class="fa-solid fa-pen"></i></button></header>${inner}</div>`;
         const ynRows = list => list.map(([q, a, d]) => [q, a + (d ? ' — ' + d : '')]);
         let h = box(T('Datos personales', 'Personal details'), 0, dl(D.per)) + box(T('Contacto', 'Contact'), 1, dl(D.con)) + box(T('Tu perfil', 'Your profile'), 2, dl(D.prof)) +
-            box(T('Historial familiar', 'Family history'), 3, dl(D.fam.map(([r, v, a, af, s]) => [r, `${T('Vivo(a)', 'Alive')}: ${v}${a ? ` · ${T('Edad', 'Age')} ${a}` : ''}${af ? ` · ${T('Falleció a los', 'Died at age')} ${af}` : ''}\n${s}`]))) +
+            box(T('Historial familiar', 'Family history'), 3, dl(D.fam)) +
             box(T('Salud (1/2)', 'Health (1/2)'), 4, dl(ynRows(D.h1))) + box(T('Salud (2/2)', 'Health (2/2)'), 5, dl(ynRows(D.h2)));
         if (D.det.length) h += box(T('Detalle médico', 'Medical details'), 6, D.det.map((r, i) => `<p class="px-4 pt-3 text-xs font-extrabold text-eal-goldHover uppercase tracking-wider">${T('Diagnóstico', 'Diagnosis')} #${i + 1}</p>` + dl(r)).join(''));
         $('#sfReview').innerHTML = h;
@@ -1090,7 +1129,7 @@
         section('2. Contacto y residencia'); kv(D.con);
         section('3. Perfil, otros seguros e ingresos'); kv(D.prof);
         section('4. Historial familiar');
-        kv(D.fam.map(([r, v, a, af, s]) => [r, `Vivo(a): ${v}${a ? ` · Edad actual: ${a}` : ''}${af ? ` · Edad al fallecer: ${af}` : ''}\nEstado de salud: ${s}`]));
+        kv(D.fam);
         section('5. Declaración de salud - Usted y/o las personas a asegurar'); qrows(D.h1);
         section('6. Padece(n) o ha(n) padecido alguna vez de'); qrows(D.h2);
         if (D.det.length) { section('7. Detalle de antecedentes'); D.det.forEach((r, i) => { need(30); p.drawText('Diagnóstico #' + (i + 1), { x: M + 4, y: y, size: 9.5, font: B, color: rgb(0.55, 0.42, 0.13) }); y -= 16; kv(r); }); }
@@ -1143,9 +1182,9 @@
         const ans = (k, v) => { const q = $(`[data-q="${k}"]`); if (q) setYN(q, v); };
         setV('nombres', 'María José'); setV('apellidos', 'Pérez González');
         tile('doc_tipo', 'cedula'); setV('doc_num', '8-123-4567');
-        setV('nacimiento', '1985-04-12'); setV('lugar_nac', 'David, Chiriquí, Panamá');
+        setV('nacimiento', '1985-04-12'); setV('lugar_nac', 'PA');
         tile('sexo', 'F'); tile('civil', 'casado');
-        setV('pais', 'Panamá'); setV('ocupacion', 'Contadora');
+        setV('pais', 'PA'); setV('ocupacion', 'Contadora');
         setV('dir_res', 'Panamá, Costa del Este, PH Torre Azul, apartamento 12B'); setV('dir_trab', 'Calle 50, Torre Global Bank, piso 20');
         setV('email', 'maria.perez@correo.com'); $('#f_tel_cod').value = '+507'; setV('tel', '6123-4567');
         setV('estatura', '1.65'); $('[data-unit="peso"] button[data-v="lb"]').click(); setV('peso', '140');
@@ -1153,17 +1192,18 @@
         tile('ingreso', 'c');
         const fams = $$('[data-fam]');
         while (fams.length < 3) { famCard('hermano', true); fams.push($$('[data-fam]').pop()); }
-        const fam = (d, alive, edad, salud) => { $(`.sf-yn button[data-v="${alive}"]`, d).click(); $('input', d).value = edad; $('textarea', d).value = salud; };
-        fam(fams[0], 'si', '64', 'Hipertensión controlada con medicamento');
-        fam(fams[1], 'no', '70', 'Falleció por un infarto');
-        fam(fams[2], 'si', '35', 'Saludable');
+        const pick = (d, v) => $(`.sf-yn button[data-v="${v}"]`, d).click();
+        const sel = (el, v) => { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
+        pick(fams[0], 'si'); $('[data-alive] input', fams[0]).value = '64'; sel($('select', fams[0]), 'malo'); $('[data-amp] textarea', fams[0]).value = 'Hipertensión controlada con medicamento';
+        pick(fams[1], 'no'); $('[data-dead] input[type=number]', fams[1]).value = '70'; $('[data-dead] input[type=text]', fams[1]).value = 'Infarto';
+        pick(fams[2], 'si'); $('[data-alive] input', fams[2]).value = '35'; sel($('select', fams[2]), 'bueno');
         ['h_buena', 'h_peso', 'h_accidente', 'h_transf', 'h_deporte', 'h_alcohol', 'h_embarazo'].forEach(k => ans(k, k === 'h_buena' ? 'si' : 'no'));
         ans('h_chequeo', 'si'); setV('h_chequeo_det', 'Chequeo anual en 2025, resultados normales');
         ans('h_deporte', 'si'); setV('h_deporte_det', 'Natación 2 veces por semana, a nivel recreativo');
         ans('h_fuma', 'no');
         $('#f_h_parto').value = '2018-06-20';
         COND.forEach(([k]) => ans('c_' + k, 'no'));
-        ans('c_resp', 'si'); setV('c_resp_det', 'Asma, yo, desde la infancia');
+        ans('c_resp', 'si'); setV('c_resp_cond', 'Asma'); setV('c_resp_trat', 'Salbutamol inhalador 100 mcg, según necesidad'); setV('c_resp_fecha', 'Desde 1995');
         const d0 = $('[data-det]').dataset.det;
         [['persona', 'María José Pérez'], ['diag', 'Asma'], ['inicio', 'Desde 1995'], ['duracion', 'Tratamiento continuo'], ['medico', 'Dr. Juan Ruiz'], ['clinica', 'Hospital Punta Pacífica'], ['actual', 'Controlada con inhalador, sin crisis en los últimos 3 años']].forEach(([k, v]) => setV(d0 + '_' + k, v));
         $$('.sf-f.bad, .sf-q.bad').forEach(e => e.classList.remove('bad'));
@@ -1189,6 +1229,9 @@
         if (cur != null) { $('#sfStepName').textContent = T(STEPS[cur].es, STEPS[cur].en); $('#sfStepCnt').textContent = $('#sfStepCnt').textContent.replace(/^(Paso|Step)/, T('Paso', 'Step')).replace(/ (de|of) /, ' ' + T('de', 'of') + ' '); $('#sfCnt').textContent = $('#sfStepCnt').textContent; }
         if (STEPS[cur] && STEPS[cur].id === 'enviar') renderReview();
         if (st.tiles.doc_tipo) onTile('doc_tipo');
+        $$('select[data-country]').forEach(sel => { const v = sel.value; sel.innerHTML = countryOptions(L, v); });
+        $$('.sf option[data-es]').forEach(o => o.textContent = o.dataset[L]);
+        const h = $('#f_estatura'); if (h) h.placeholder = st.units.estatura === 'm' ? T('Ej.: 1.70', 'e.g. 1.70') : T('Ej.: 5\' 4"', 'e.g. 5\' 4"');
     }
     if (typeof window.applyLanguage === 'function') { const o = window.applyLanguage; window.applyLanguage = function (l) { const r = o.apply(this, arguments); setLang(l); return r; }; }
     setLang(L);
@@ -1224,8 +1267,8 @@
                     <ul class="space-y-2 text-xs font-bold uppercase tracking-wider">
                         <li><a href="index.html" class="text-eal-gold hover:text-white transition" data-i18n="nav.home">INICIO</a></li>
                         <li><a href="index.html#productos" class="text-eal-gold hover:text-white transition" data-i18n="nav.products">PLANES</a></li>
-                        <li><a href="aplica-a-tu-seguro-panama.html" class="text-eal-gold hover:text-white transition" data-i18n="nav.apply">APLICA A TU SEGURO</a></li>
                         <li><a href="sobre-nosotros-corredor-de-seguros-panama.html" class="text-eal-gold hover:text-white transition" data-i18n="nav.about">SOBRE NOSOTROS</a></li>
+                        <li><a href="aplica-a-tu-seguro-panama.html" class="text-eal-gold hover:text-white transition" data-i18n="nav.apply">APLICA A TU SEGURO</a></li>
                     </ul>
                     <div>
                         <h4 class="font-bold text-eal-gold text-xs uppercase tracking-wider mb-2" data-i18n="nav.customerService">Atención al cliente</h4>
