@@ -542,6 +542,8 @@
     .sf-f label.l{display:block;font-size:13px;font-weight:700;color:var(--n);margin-bottom:7px}
     .sf-f label.l em{font-style:normal;color:#94a3b8;font-weight:600}
     .sf-in{width:100%;border:2px solid #e2e8f0;border-radius:14px;padding:12px 14px;font-size:15px;color:#0f172a;background:#f8fafc;transition:border-color .2s,background .2s,box-shadow .2s;outline:none;font-family:inherit}
+    .sf input[type=number]::-webkit-outer-spin-button,.sf input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .sf input[type=number]{-moz-appearance:textfield;appearance:textfield}
     .sf-in::placeholder{color:#a3adbb;font-style:italic}
     .sf-in:focus{border-color:var(--g);background:#fff;box-shadow:0 0 0 4px rgba(198,163,83,.15)}
     textarea.sf-in{min-height:92px;resize:vertical;line-height:1.5}
@@ -696,8 +698,9 @@
     const cName = (c, l) => { try { DN[l] = DN[l] || new Intl.DisplayNames([l === 'en' ? 'en' : 'es'], { type: 'region' }); return DN[l].of(c); } catch (e) { return c; } };
     function countryOptions(l, sel) {
         const coll = new Intl.Collator(l === 'en' ? 'en' : 'es');
-        const rest = CC.filter(c => c !== 'PA').map(c => [c, cName(c, l)]).sort((a, b) => coll.compare(a[1], b[1]));
-        return `<option value="" disabled ${sel ? '' : 'selected'}>${l === 'en' ? 'Select a country' : 'Selecciona un país'}</option><option value="PA" ${sel === 'PA' ? 'selected' : ''}>${cName('PA', l)}</option><option disabled>──────────</option>` + rest.map(([c, n]) => `<option value="${c}" ${sel === c ? 'selected' : ''}>${esc(n)}</option>`).join('');
+        const TOP = ['PA', 'US', 'CA'];
+        const rest = CC.filter(c => !TOP.includes(c)).map(c => [c, cName(c, l)]).sort((a, b) => coll.compare(a[1], b[1]));
+        return `<option value="" disabled ${sel ? '' : 'selected'}>${l === 'en' ? 'Select a country' : 'Selecciona un país'}</option>` + TOP.map(c => `<option value="${c}" ${sel === c ? 'selected' : ''}>${esc(cName(c, l))}</option>`).join('') + `<option disabled>──────────</option>` + rest.map(([c, n]) => `<option value="${c}" ${sel === c ? 'selected' : ''}>${esc(n)}</option>`).join('');
     }
     function fCountry(k, es, en, def) {
         return `<div class="sf-f" data-f="${k}"><label class="l" for="f_${k}"><span ${t2(es, en)}>${esc(es)}</span></label><select id="f_${k}" name="${k}" class="sf-in" data-req="1" data-country="1" data-def="${def}">${countryOptions(L, def)}</select><p class="sf-err" ${t2('Selecciona un país', 'Please select a country')}></p></div>`;
@@ -727,26 +730,172 @@
         ['sangre', 'Enfermedades de la sangre, quistes, tumores o cáncer', 'Blood diseases, cysts, tumors or cancer', 'Anemia, leucemia, ganglios linfáticos inflamados, quistes, tumores benignos, adenomas benignos de mama, cáncer', 'Anemia, leukemia, swollen lymph nodes, cysts, benign tumors, benign breast adenomas, cancer'],
         ['mujer', 'Enfermedades de la mujer', 'Women\u2019s health conditions', 'Alteraciones menstruales, fibroma uterino, prolapso genital, incontinencia urinaria, afecciones en las trompas y ovarios, glándulas mamarias, osteoporosis, enfermedad inflamatoria pélvica, pólipos endometriales', 'Menstrual disorders, uterine fibroids, genital prolapse, urinary incontinence, disorders of the fallopian tubes and ovaries, breast disorders, osteoporosis, pelvic inflammatory disease, endometrial polyps', 'F'],
         ['defect', 'Defectos físicos, congénitos o adquiridos', 'Physical, congenital or acquired defects', '', '', '', 'cond'],
-        ['otras', 'Otras enfermedades', 'Other diseases', '', '', '', 'cond']
+        ['otras', 'Alguna otra enfermedad, cirugía u hospitalización que no haya sido mencionada en las preguntas anteriores', 'Any other disease, surgery or hospitalization not mentioned in the previous questions', '', '', '', 'cond']
     ];
     const LIST_PH = ['Escribe cuál(es) de la lista. Ej.: Sinusitis', 'Write which one(s) from the list. e.g. Sinusitis'];
-    const COND_PH = ['Describe la condición', 'Describe the condition'];
+    const COND_PH = ['Describe la condición, cirugía u hospitalización', 'Describe the condition, surgery or hospitalization'];
     function condFields(k, ph) {
         const f = (n, es, en, pes, pen, area) => `<div class="sf-f ${area ? 'full' : ''}"><label class="l" for="f_${k}_${n}"><span ${t2(es, en)}>${esc(es)}</span></label>${area ? `<textarea id="f_${k}_${n}" name="${k}_${n}" class="sf-in" style="min-height:70px" ${ph2(pes, pen)}></textarea>` : `<input type="text" id="f_${k}_${n}" name="${k}_${n}" class="sf-in" ${ph2(pes, pen)}>`}</div>`;
-        return `<div class="sf-grid">${f('cond', 'Condición(es)', 'Condition(s)', ph[0], ph[1], 1)}${f('trat', 'Tratamiento(s)', 'Treatment(s)', 'Ej.: Medicamento 5 mg/día, o No aplica', 'e.g. Medication 5 mg/day, or Not applicable')}${f('fecha', 'Fecha', 'Date', 'Ej.: marzo 2021', 'e.g. March 2021')}</div>`;
+        return `<div class="sf-grid">${f('cond', 'Condición(es)', 'Condition(s)', ph[0], ph[1])}${f('fdiag', 'Fecha de diagnóstico', 'Date of diagnosis', 'Ej.: marzo 2021', 'e.g. March 2021')}${f('trat', 'Tratamiento(s)', 'Treatment(s)', 'Ej.: Medicamento 5 mg/día, o No aplica', 'e.g. Medication 5 mg/day, or Not applicable')}${f('ftrat', 'Fecha del tratamiento', 'Date of treatment', 'Ej.: desde abril 2021, o No aplica', 'e.g. since April 2021, or Not applicable')}</div>`;
     }
 
+    /* ======================================================================
+       CONFIGURACIÓN POR ASEGURADORA
+       ====================================================================== */
+    const PLANS = {
+        vumi: { opts: [['access', 'Access VIP', 'fa-star'], ['special', 'Special VIP', 'fa-crown']],
+                ded: { access: [500, 2000, 5000, 10000, 20000], special: [500, 2000, 5000, 10000, 20000] } },
+        palig: { opts: [['fmc', 'Family Medical Care', 'fa-people-roof'], ['essential', 'Essential Health', 'fa-heart'], ['healthtrust', 'Health Trust', 'fa-shield-heart']],
+                 ded: { fmc: null, essential: [250, 500, 750, 1000, 1250], healthtrust: [350, 700, 1200] } }
+    };
+    const money = n => '$' + Number(n).toLocaleString('en-US');
+    function dedHtml() {
+        const P = PLANS[insKey]; const p = st.tiles.plan;
+        if (!P || !p) return `<p class="sf-note"><i class="fa-solid fa-circle-info"></i><span ${t2('Primero selecciona tu plan para ver los deducibles disponibles.', 'Select your plan first to see the available deductibles.')}>${T('Primero selecciona tu plan para ver los deducibles disponibles.', 'Select your plan first to see the available deductibles.')}</span></p>`;
+        const list = P.ded[p];
+        if (!list) return `<div class="sf-f"><label class="l"><span ${t2('Seleccione su deducible', 'Select your deductible')}>${T('Seleccione su deducible', 'Select your deductible')}</span></label><div class="sf-tiles"><button type="button" class="sf-tile" disabled style="opacity:.6;cursor:not-allowed"><i class="fa-solid fa-ban"></i><span ${t2('No aplica para este plan', 'Not applicable for this plan')}>${T('No aplica para este plan', 'Not applicable for this plan')}</span></button></div></div>`;
+        return fTiles('deducible', 'Seleccione su deducible', 'Select your deductible', list.map(n => [String(n), money(n), money(n), 'fa-dollar-sign']), { full: 1 });
+    }
+    function renderDed() {
+        const box = $('#sfDed'); if (!box) return;
+        const P = PLANS[insKey];
+        if (st.tiles.deducible && !(P && P.ded[st.tiles.plan] && P.ded[st.tiles.plan].map(String).includes(st.tiles.deducible))) delete st.tiles.deducible;
+        box.innerHTML = dedHtml();
+        if (st.tiles.deducible) { const b = $(`.sf-tile[data-v="${st.tiles.deducible}"]`, box); if (b) b.classList.add('sel'); }
+    }
+
+    /* campo dentro de una tarjeta Sí/No */
+    function ff(id, es, en, pes, pen, o = {}) {
+        let ctl;
+        if (o.sel) ctl = `<select id="f_${id}" class="sf-in"><option value="" disabled selected ${t2('Selecciona', 'Select')}>Selecciona</option>${o.sel.map(([v, oes, oen]) => `<option value="${v}" ${t2(oes, oen || oes)}>${esc(oes)}</option>`).join('')}</select>`;
+        else if (o.area) ctl = `<textarea id="f_${id}" class="sf-in" style="min-height:70px" ${ph2(pes, pen)}></textarea>`;
+        else ctl = `<input type="${o.num ? 'number' : 'text'}" ${o.num ? 'inputmode="numeric" min="0"' : ''} id="f_${id}" class="sf-in" ${o.value != null ? `value="${o.value}"` : ''} ${ph2(pes, pen)}>`;
+        return `<div class="sf-f ${o.full || o.area ? 'full' : ''}" ${o.showif ? `data-showif="${o.showif}" style="display:none"` : ''}><label class="l" for="f_${id}"><span ${t2(es, en)}>${esc(es)}</span></label>${ctl}</div>`;
+    }
+    const grid = (...f) => `<div class="sf-grid">${f.join('')}</div>`;
+    const txt = (id, pes, pen) => `<textarea class="sf-in" id="f_${id}" ${ph2(pes, pen)}></textarea>`;
+    /* 4 campos estándar: condición, fecha de diagnóstico, tratamiento, fecha del tratamiento */
+    function cond4(k, ph, extra = '') {
+        return grid(ff(k + '_cond', 'Condición(es)', 'Condition(s)', ph ? ph[0] : 'Describe la condición', ph ? ph[1] : 'Describe the condition'),
+            ff(k + '_fdiag', 'Fecha de diagnóstico', 'Date of diagnosis', 'Ej.: marzo 2021', 'e.g. March 2021'),
+            ff(k + '_trat', 'Tratamiento(s)', 'Treatment(s)', 'Ej.: Medicamento 5 mg/día, o No aplica', 'e.g. Medication 5 mg/day, or Not applicable'),
+            ff(k + '_ftrat', 'Fecha del tratamiento', 'Date of treatment', 'Ej.: desde abril 2021, o No aplica', 'e.g. since April 2021, or Not applicable') + extra);
+    }
+    /* tarjeta médica numerada */
+    function mq(code, k, es, en, des, den, more, when) {
+        return fYN(k, (code ? code + '. ' : '') + es, (code ? code + '. ' : '') + en, { smallEs: des, smallEn: den, custom: more, when: when || '' });
+    }
+    const baseQ = (es, en) => `<div class="sf-note"><i class="fa-solid fa-circle-question"></i><span ${t2(es, en)}>${esc(es)}</span></div>`;
+
+    /* ---------------- WORLDWIDE MEDICAL ---------------- */
+    const W_A = [
+        ['A01', 'Trastornos musculoesqueléticos y de columna', 'Musculoskeletal and spinal disorders', 'Artritis, neuritis, reumatismo, osteoporosis, lumbago, hernia discal, escoliosis u otros padecimientos de la columna vertebral o trastornos musculoesqueléticos.', 'Arthritis, neuritis, rheumatism, osteoporosis, low back pain, herniated disc, scoliosis or other spinal conditions or musculoskeletal disorders.'],
+        ['A02', 'Trastornos cerebrovasculares', 'Cerebrovascular disorders', 'Embolia, trombosis, migraña, dolores de cabeza u otros padecimientos cerebrovasculares.', 'Embolism, thrombosis, migraines, headaches or other cerebrovascular disorders.'],
+        ['A03', 'Sistema nervioso y salud mental', 'Nervous system and mental health', 'Epilepsia, desmayos, mareos, crisis nerviosa, ansiedad, depresión, convulsiones u otros padecimientos del cerebro o sistema nervioso.', 'Epilepsy, fainting, dizziness, nervous breakdown, anxiety, depression, seizures or other conditions of the brain or nervous system.'],
+        ['A04', 'Vista y oído', 'Vision and hearing disorders', 'Visión defectuosa, glaucoma, cataratas, otitis, laberintitis, mala audición u otros padecimientos de la vista y/o del oído.', 'Impaired vision, glaucoma, cataracts, otitis, labyrinthitis, hearing impairment or other vision and/or ear disorders.'],
+        ['A05', 'Sistema cardiovascular', 'Cardiovascular disorders', 'Presión arterial alta, problemas del corazón, soplos, valvulopatías, fiebre reumática, angina, infarto, várices, flebitis, patología cardíaca u otros padecimientos del sistema cardiovascular.', 'High blood pressure, heart problems, heart murmurs, valvular heart disease, rheumatic fever, angina, heart attack, varicose veins, phlebitis, cardiac disease or other cardiovascular disorders.'],
+        ['A06', 'Sistema respiratorio', 'Respiratory disorders', 'Tuberculosis, enfisema, bronquitis, rinitis, sinusitis, amigdalitis, asma, alergias u otros padecimientos del sistema respiratorio.', 'Tuberculosis, emphysema, bronchitis, rhinitis, sinusitis, tonsillitis, asthma, allergies or other respiratory disorders.'],
+        ['A07', 'Sistema digestivo', 'Digestive system disorders', 'Hernia hiatal, reflujo gastroesofágico, gastritis, úlceras, colitis, hepatitis, diverticulosis, hemorroides, problemas de los intestinos, recto, hígado, vesícula biliar, páncreas u otros padecimientos digestivos.', 'Hiatal hernia, gastroesophageal reflux, gastritis, ulcers, colitis, hepatitis, diverticulosis, hemorrhoids, disorders of the intestines, rectum, liver, gallbladder or pancreas, or other digestive system disorders.'],
+        ['A08', 'Sistema urinario', 'Urinary system disorders', 'Cálculos renales, nefritis, infecciones urinarias, sangre en la orina, padecimientos del riñón u otros padecimientos del sistema urinario.', 'Kidney stones, nephritis, urinary tract infections, blood in the urine, kidney conditions or other urinary system disorders.'],
+        ['A09', 'Órganos reproductivos masculinos', 'Male reproductive organ disorders', 'Padecimientos de la próstata, testículos, varicocele u otros padecimientos de los órganos reproductivos masculinos.', 'Conditions affecting the prostate or testicles, varicocele or other disorders of the male reproductive organs.', 'M'],
+        ['A10', 'Sangre y coagulación', 'Blood and clotting disorders', 'Anemia, anemia falciforme, hemofilia, trastornos de la coagulación u otros padecimientos sanguíneos.', 'Anemia, sickle cell anemia, hemophilia, clotting disorders or other blood disorders.'],
+        ['A11', 'Diabetes y sistema endocrino', 'Diabetes and endocrine disorders', 'Diabetes, colesterol y/o triglicéridos altos, padecimientos de la tiroides, gota o trastornos endocrinos.', 'Diabetes, high cholesterol and/or triglycerides, thyroid disorders, gout or endocrine disorders.'],
+        ['A12', 'Cáncer, tumores y tratamientos', 'Cancer, tumors and treatments', 'Cáncer, tumor, quistes, crecimiento y/o inflamación de ganglios linfáticos, leucemia. ¿Ha recibido quimioterapia, radioterapia o tratamiento alterno? Si responde Sí, detallar.', 'Cancer, tumor, cysts, enlarged and/or inflamed lymph nodes, leukemia. Have you received chemotherapy, radiation therapy or alternative treatment? If Yes, provide details.', '', k => txt(k + '_det', 'Detalla la condición y los tratamientos recibidos (quimioterapia, radioterapia o tratamiento alterno), con sus fechas', 'Describe the condition and treatments received (chemotherapy, radiation or alternative treatment), with dates')],
+        ['A13', 'Prótesis, implantes y limitación funcional', 'Prostheses, implants and functional limitations', 'Prótesis, implantes, amputación o secuelas de algún tipo de limitación funcional.', 'Prostheses, implants, amputation or lasting effects of any type of functional limitation.'],
+        ['A14', 'Defectos congénitos o pérdida funcional', 'Congenital defects or loss of function', 'Alguna deformidad, enfermedad o defecto congénito, pérdida del uso de la audición, de uno o ambos ojos o de algún miembro.', 'Any deformity, congenital disease or defect, loss of hearing, loss of use of one or both eyes or of any limb.'],
+        ['A15', 'Transfusiones de sangre', 'Blood transfusions', '¿Ha recibido una transfusión de sangre? Si responde Sí, indique por qué.', 'Have you received a blood transfusion? If Yes, state why.', '', k => txt(k + '_det', 'Indica el motivo de la transfusión y la fecha aproximada', 'State the reason for the transfusion and the approximate date')],
+        ['A16', 'Sustancias psicoactivas y dependencia alcohólica', 'Psychoactive substances and alcohol dependence', '¿Usa o ha usado sustancias psicoactivas o estimulantes? ¿Tiene o ha tenido alguna vez dependencia alcohólica?', 'Do you use or have you used psychoactive substances or stimulants? Do you have or have you ever had alcohol dependence?', '', k => txt(k + '_det', 'Indica la sustancia o el tipo de consumo, la frecuencia y desde cuándo', 'State the substance or type of use, how often and since when')],
+        ['A17', 'Consumo de tabaco o nicotina', 'Tobacco or nicotine use', '¿Fuma o ha fumado cigarrillos, cigarros, pipas o utilizado productos de tabaco o nicotina en cualquier forma? Si responde Sí: especifique cantidad por día y cuánto tiempo lleva o estuvo fumando.', 'Do you smoke or have you smoked cigarettes, cigars or pipes, or used tobacco or nicotine products in any form? If Yes: specify the amount per day and how long you have smoked or previously smoked.', '', k => grid(ff(k + '_cant', 'Cantidad por día', 'Amount per day', 'Ej.: 5 cigarrillos al día', 'e.g. 5 cigarettes a day'), ff(k + '_tiempo', '¿Cuánto tiempo lleva o estuvo fumando?', 'How long have you smoked or did you smoke?', 'Ej.: 10 años, dejé en 2020', 'e.g. 10 years, quit in 2020'))],
+        ['A18', 'Enfermedades de transmisión sexual', 'Sexually transmitted infections', 'Enfermedades de transmisión sexual, gonorrea, sífilis, clamidia, infección por virus del papiloma humano, herpes u otras.', 'Sexually transmitted diseases, gonorrhea, syphilis, chlamydia, human papillomavirus (HPV) infection, herpes or others.'],
+        ['A19', 'Otros antecedentes médicos', 'Other medical history', '¿Ha tenido alguna enfermedad, padecimiento, signo, accidente o desorden fisiológico que no se haya mencionado en este cuestionario?', 'Have you had any illness, condition, sign, accident or physiological disorder not mentioned in this questionnaire?', '', k => txt(k + '_det', 'Describe la enfermedad, accidente o desorden, la fecha y el tratamiento recibido', 'Describe the illness, accident or disorder, the date and the treatment received')],
+        ['A20', 'Deportes o actividades de riesgo', 'Sports or hazardous activities', '¿Practica actualmente alguna disciplina o deporte motorizado, de alto impacto o riesgo? Si responde Sí, describa.', 'Do you currently participate in any motorized, high-impact or hazardous discipline or sport? If Yes, describe it.', '', k => txt(k + '_det', 'Describe la actividad y con qué frecuencia la practicas. Ej.: motocross, fines de semana', 'Describe the activity and how often. e.g. motocross, on weekends')],
+        ['A21', 'Embarazo actual', 'Current pregnancy', '¿Está usted embarazada? Si responde Sí, indique las semanas de embarazo.', 'Are you currently pregnant? If Yes, indicate the number of weeks of pregnancy.', 'F', k => grid(ff(k + '_sem', 'Semanas de embarazo', 'Weeks of pregnancy', 'Ej.: 12', 'e.g. 12', { num: 1 }))],
+        ['A22', 'Antecedentes ginecológicos y reproductivos', 'Gynecological and reproductive history', 'Abortos, dolor pélvico, endometriosis, tumores, quistes, cualquier tipo de masas, cervicitis, enfermedades de los senos, ovarios, trompas, trastornos menstruales, hemorragias menstruales, alteraciones menstruales o desórdenes de los órganos reproductivos.', 'Miscarriages/abortions, pelvic pain, endometriosis, tumors, cysts, any type of mass, cervicitis, diseases of the breasts, ovaries or fallopian tubes, menstrual disorders, menstrual bleeding, menstrual irregularities or reproductive organ disorders.', 'F']
+    ];
+    const W_B = [
+        ['B01', 'Consultas médicas y otros tratamientos', 'Medical consultations and other treatments', '¿Ha consultado a un médico para tratamiento médico o quirúrgico, o para consejo de alguna otra enfermedad o alteración de salud que no esté mencionada en la sección A?', 'Have you consulted a physician for medical or surgical treatment, or for advice about any other illness or health condition not mentioned in Section A?', '', k => cond4(k, ['Describe la consulta o la alteración de salud', 'Describe the consultation or health condition'])],
+        ['B02', 'Otras alteraciones de la salud', 'Other health conditions', '¿Ha tenido o tiene alguna alteración de su estado de salud que no haya sido mencionada en la sección A o en la primera pregunta de esta sección?', 'Have you had or do you currently have any impairment of your health not mentioned in Section A or in the first question of this section?', '', k => cond4(k, ['Describe la alteración de salud', 'Describe the health condition'])],
+        ['B03', 'Exámenes físicos y diagnósticos', 'Physical examinations and diagnostic tests', '¿Ha tenido un examen físico, estudios diagnósticos o pruebas especializadas? Si responde Sí, especifique.', 'Have you had a physical examination, diagnostic studies or specialized tests? If Yes, specify.', '', k => txt(k + '_det', 'Especifica los exámenes, estudios o pruebas, la fecha y el resultado', 'Specify the examinations, studies or tests, the date and the result')]
+    ];
+    const cards = list => list.map(([c, es, en, des, den, w, more]) => { const k = 'w_' + c.toLowerCase(); return mq(c, k, es, en, des, den, more ? more(k) : cond4(k), w); }).join('');
+
+    /* ---------------- PALIG ---------------- */
+    const P_Q = [
+        ['01', 'Infecciones', 'Infections', 'Cualquier infección.', 'Any infection.'],
+        ['02', 'Ojos, oídos, nariz y garganta', 'Eye, ear, nose and throat disorders', 'Desórdenes de los ojos, oídos, nariz o garganta.', 'Disorders of the eyes, ears, nose or throat.'],
+        ['03', 'Salud mental y sistema neurológico', 'Mental health and neurological disorders', 'Depresión, desórdenes psiquiátricos, convulsiones, migraña, parálisis u otros desórdenes neurológicos.', 'Depression, psychiatric disorders, seizures, migraines, paralysis or other neurological disorders.'],
+        ['04', 'Alergias y sistema respiratorio', 'Allergies and respiratory disorders', 'Alergias, asma, bronquitis, dificultad respiratoria, tos crónica, tuberculosis u otros signos o síntomas pulmonares o respiratorios.', 'Allergies, asthma, bronchitis, breathing difficulties, chronic cough, tuberculosis or other pulmonary or respiratory signs or symptoms.'],
+        ['05', 'Sistema cardiovascular y circulatorio', 'Cardiovascular and circulatory disorders', 'Signos o síntomas del corazón, arritmia, soplo, trastornos circulatorios, problemas de presión arterial, aneurisma, trombosis, venas varicosas, flebitis, fiebre reumática, colesterol o triglicéridos elevados.', 'Cardiac signs or symptoms, arrhythmia, heart murmur, circulatory disorders, blood pressure problems, aneurysm, thrombosis, varicose veins, phlebitis, rheumatic fever, high cholesterol or triglycerides.'],
+        ['06', 'Sistema digestivo', 'Digestive system disorders', 'Signos o síntomas del esófago, estómago, intestinos o páncreas, hepatitis, colitis, pólipos, divertículos u otros signos o síntomas del hígado, vesícula, recto, ano o sistema digestivo.', 'Signs or symptoms of the esophagus, stomach, intestines or pancreas, hepatitis, colitis, polyps, diverticula, or other signs or symptoms of the liver, gallbladder, rectum, anus or digestive system.'],
+        ['07', 'Riñones y vías urinarias', 'Kidney and urinary tract disorders', 'Signos o síntomas de los riñones o del tracto urinario, infección urinaria, pielonefritis, pus o sangre en la orina, cistitis, piedras, insuficiencia renal u otro trastorno del riñón, uréter, vejiga y/o uretra.', 'Kidney or urinary tract signs or symptoms, urinary tract infection, pyelonephritis, pus or blood in urine, cystitis, stones, kidney failure or any other kidney, ureter, bladder and/or urethral disorder.'],
+        ['08', 'Columna, músculos, huesos y articulaciones', 'Spine, muscles, bones and joints', 'Signos o síntomas de la columna vertebral o espalda, ciática, lumbalgia, escoliosis, cervicalgia, artritis, gota u otros signos o síntomas de músculos, huesos o articulaciones. Indicar material de fijación, tornillos, placa o prótesis.', 'Spine or back signs or symptoms, sciatica, lower back pain, scoliosis, neck pain, arthritis, gout or other muscle, bone or joint signs or symptoms. Indicate any fixation hardware, screws, plates or prostheses.', '', k => cond4(k, null, ff(k + '_fij', 'Material de fijación, tornillos, placa o prótesis', 'Fixation hardware, screws, plates or prostheses', 'Ej.: placa en la muñeca derecha, o No tengo', 'e.g. plate in right wrist, or None', { full: 1 }))],
+        ['09', 'Tumores y cáncer', 'Tumors and cancer', 'Tumores benignos o cáncer.', 'Benign tumors or cancer.'],
+        ['10', 'Sangre y coagulación', 'Blood and clotting disorders', 'Anemia, leucemia, linfoma, trastornos de sangrado o coagulación, hemofilia, trombofilia, enfermedad de Von Willebrand u otros signos o síntomas de la sangre.', 'Anemia, leukemia, lymphoma, bleeding or clotting disorders, hemophilia, thrombophilia, von Willebrand disease or other blood-related signs or symptoms.'],
+        ['11', 'Diabetes y sistema endocrino', 'Diabetes and endocrine disorders', 'Diabetes, azúcar alta o baja, síndrome metabólico, signos o síntomas de tiroides, paratiroides, hipófisis, suprarrenales u otros signos o síntomas hormonales o endocrinológicos.', 'Diabetes, high or low blood sugar, metabolic syndrome, thyroid, parathyroid, pituitary or adrenal signs or symptoms, or other hormonal or endocrine signs or symptoms.'],
+        ['12', 'Próstata y síntomas urinarios', 'Prostate and urinary symptoms', 'Signos o síntomas de la próstata, prostatitis, hiperplasia prostática, dificultad urinaria, aumento de la frecuencia urinaria por la noche.', 'Prostate signs or symptoms, prostatitis, prostatic hyperplasia, difficulty urinating or increased nighttime urination.', 'M'],
+        ['13', 'Infecciones de transmisión sexual y aparato reproductivo', 'Sexually transmitted infections and reproductive system', 'Enfermedades de transmisión sexual o signos o síntomas del aparato reproductivo, incluidos desórdenes de los testículos, varicocele e hidrocele.', 'Sexually transmitted diseases or signs or symptoms of the reproductive system, including testicular disorders, varicocele and hydrocele.'],
+        ['14', 'Mamas y sistema ginecológico', 'Breast and gynecological disorders', 'Signos o síntomas de mamas: mama fibroquística, calcificaciones, adenomas, quistes, nódulos; signos o síntomas de ovarios, trompas o útero: miomas, quistes, ovarios poliquísticos, endometriosis, fibroma.', 'Breast signs or symptoms: fibrocystic breasts, calcifications, adenomas, cysts, nodules; ovarian, fallopian tube or uterine signs or symptoms: fibroids, cysts, polycystic ovaries, endometriosis, fibroma.', 'F'],
+        ['15', 'Trastornos de la piel', 'Skin disorders', 'Signos o síntomas de la piel, incluidos psoriasis, vitiligo, queratosis actínica, carcinoma basocelular, carcinoma escamoso, melanoma o lesiones benignas.', 'Skin signs or symptoms, including psoriasis, vitiligo, actinic keratosis, basal cell carcinoma, squamous cell carcinoma, melanoma or benign lesions.'],
+        ['16', 'Enfermedades congénitas, hereditarias, genéticas o autoinmunes', 'Congenital, hereditary, genetic or autoimmune diseases', 'Enfermedades congénitas, hereditarias, genéticas o autoinmunes.', 'Congenital, hereditary, genetic or autoimmune diseases.'],
+        ['17', 'VIH o SIDA', 'HIV or AIDS', 'VIH o SIDA.', 'HIV or AIDS.'],
+        ['18', 'Seguimiento por especialistas', 'Specialist observation or follow-up', '¿Ha estado bajo observación o seguimiento por algún especialista de la salud?', 'Have you been under observation or follow-up by a healthcare specialist?', '', k => grid(ff(k + '_esp', 'Especialidad', 'Specialty', 'Ej.: Cardiología', 'e.g. Cardiology'), ff(k + '_mot', 'Motivo', 'Reason', 'Ej.: Control de presión arterial', 'e.g. Blood pressure monitoring'), ff(k + '_desde', '¿Desde cuándo?', 'Since when?', 'Ej.: desde 2022', 'e.g. since 2022'))],
+        ['19', 'Trastornos de los pies', 'Foot disorders', 'Signos o síntomas de los pies, juanetes, neuroma de Morton, pies planos u otra alteración.', 'Foot signs or symptoms, bunions, Morton\u2019s neuroma, flat feet or any other abnormality.'],
+        ['20', 'Otros antecedentes médicos', 'Other medical history', 'Cualquier otra enfermedad, signo, síntoma, lesión, accidente, hospitalización o cirugía realizada o pendiente que no se haya mencionado anteriormente.', 'Any other illness, sign, symptom, injury, accident, hospitalization or surgery performed or pending that has not been mentioned above.', '', k => cond4(k, ['Describe la enfermedad, lesión, hospitalización o cirugía', 'Describe the illness, injury, hospitalization or surgery'])],
+        ['21', 'COVID-19: diagnóstico o tratamiento', 'COVID-19: diagnosis or treatment', '¿Ha dado positivo en una prueba, requerido tratamiento médico, está bajo tratamiento o ha sido hospitalizado por COVID-19?', 'Have you tested positive, required medical treatment, are you currently receiving treatment, or have you been hospitalized for COVID-19?', '', k => grid(ff(k + '_fdiag', 'Fecha de diagnóstico', 'Diagnosis date', 'Ej.: enero 2022', 'e.g. January 2022'), ff(k + '_tipo', 'Tipo de tratamiento', 'Type of treatment', 'Ej.: en casa con medicamentos', 'e.g. at home with medication'), ff(k + '_hosp', 'Fechas de tratamiento hospitalario o ingreso', 'Hospital treatment or admission dates', 'Ej.: del 3 al 10 de enero 2022, o No aplica', 'e.g. January 3-10, 2022, or Not applicable'), ff(k + '_sint', 'Signos o síntomas actuales', 'Current signs or symptoms', 'Ej.: ninguno', 'e.g. none'))],
+        ['22', 'COVID-19: síntomas posteriores', 'COVID-19: post-infection symptoms', '¿Ha presentado o presenta síntomas posteriores a COVID-19, incluidos problemas pulmonares (falta de aire, problemas respiratorios, etc.), renales, hepáticos o cardíacos, cansancio o signos o síntomas neurológicos?', 'Have you had or do you currently have post-COVID-19 symptoms, including pulmonary problems (shortness of breath, breathing problems, etc.), kidney, liver or heart problems, fatigue, or neurological signs or symptoms?', '', k => txt(k + '_det', 'Describe los síntomas, desde cuándo y si recibe tratamiento', 'Describe the symptoms, since when and whether you receive treatment')],
+        ['23', 'COVID-19: vacunación', 'COVID-19: vaccination', '¿Ha recibido el esquema completo de vacunación contra COVID-19?', 'Have you received the full COVID-19 vaccination series?', '', k => txt(k + '_det', 'Nombres de los vacunados, fechas y detalles, incluida cualquier reacción a la vacuna', 'Names of vaccinated individuals, dates and details, including any reaction to the vaccine')]
+    ];
+    const pcards = list => list.map(([c, es, en, des, den, w, more]) => { const k = 'p_' + c; return mq(c, k, es, en, des, den, more ? more(k) : cond4(k), w); }).join('');
+    const YEARS = Array.from({ length: 16 }, (_, i) => String(new Date().getFullYear() - i)).map(y => [y, y, y]);
+    let medN = 0;
+    function medGroup() {
+        const n = medN++;
+        return `<div class="sf-fam" data-rep="med" style="padding:14px"><h3 style="margin-bottom:10px;font-size:14px"><i class="fa-solid fa-pills"></i><span ${t2('Medicamento', 'Medication')}>${T('Medicamento', 'Medication')}</span></h3>${n ? `<button type="button" class="sf-x" data-rmrep aria-label="Quitar"><i class="fa-solid fa-xmark"></i></button>` : ''}${grid(
+            ff(`p_med_nom${n}`, 'Nombre del medicamento', 'Medication name', 'Ej.: Losartán', 'e.g. Losartan'),
+            ff(`p_med_mot${n}`, 'Motivo', 'Reason', 'Ej.: Presión alta', 'e.g. High blood pressure'),
+            ff(`p_med_dos${n}`, 'Cantidad o dosis', 'Amount or dosage', 'Ej.: 50 mg', 'e.g. 50 mg'),
+            ff(`p_med_fre${n}`, 'Frecuencia', 'Frequency', 'Ej.: una vez al día', 'e.g. once a day'),
+            ff(`p_med_des${n}`, '¿Desde cuándo?', 'Since when?', 'Ej.: desde 2020', 'e.g. since 2020'))}</div>`;
+    }
+
+    /* ---------------- BENEFICIARIOS ---------------- */
+    const BEN = {
+        worldwide: { amount: '$10,000', fields: [['nombre', 'Nombre completo', 'Full name', 'Ej.: Juan Pérez', 'e.g. John Smith'], ['nac', 'Fecha de nacimiento', 'Date of birth', '', '', 'date'], ['doc', 'Documento de identidad', 'Identification document', 'Ej.: 8-123-4567', 'e.g. 8-123-4567'], ['nacion', 'Nacionalidad', 'Nationality', 'Ej.: Panameña', 'e.g. Panamanian'], ['ocup', 'Ocupación', 'Occupation', 'Ej.: Estudiante', 'e.g. Student'], ['par', 'Parentesco', 'Relationship', 'Ej.: Hijo(a), cónyuge', 'e.g. Son, spouse'], ['pct', 'Porcentaje asignado (%)', 'Allocation percentage (%)', 'Ej.: 100', 'e.g. 100', 'pct']] },
+        palig: { amount: '$20,000', fields: [['nombre', 'Nombre completo', 'Full name', 'Ej.: Juan Pérez', 'e.g. John Smith'], ['par', 'Parentesco', 'Relationship', 'Ej.: Hijo(a), cónyuge', 'e.g. Son, spouse'], ['pct', 'Porcentaje asignado (%)', 'Allocation percentage (%)', 'Ej.: 100', 'e.g. 100', 'pct'], ['doc', 'Número de identificación', 'Identification number', 'Ej.: 8-123-4567', 'e.g. 8-123-4567']] }
+    };
+    let benN = 0;
+    function benCard() {
+        const B = BEN[insKey]; if (!B) return;
+        const id = 'ben' + (benN++);
+        const d = document.createElement('div');
+        d.className = 'sf-fam'; d.dataset.ben = id;
+        d.innerHTML = `<h3><i class="fa-solid fa-user-shield"></i><span ${t2('Beneficiario', 'Beneficiary')}>${T('Beneficiario', 'Beneficiary')}</span> <span data-num></span></h3>${benN > 1 ? `<button type="button" class="sf-x" aria-label="Quitar"><i class="fa-solid fa-xmark"></i></button>` : ''}<div class="sf-grid">${B.fields.map(([k, es, en, pes, pen, t]) => `<div class="sf-f" data-f="${id}_${k}"><label class="l" for="f_${id}_${k}"><span ${t2(es, en)}>${T(es, en)}</span></label><input type="${t === 'date' ? 'date' : t === 'pct' ? 'number' : 'text'}" ${t === 'pct' ? 'min="1" max="100" inputmode="numeric"' : ''} id="f_${id}_${k}" class="sf-in" data-req="1" ${ph2(pes, pen)}><p class="sf-err" ${ERR}>${T('Este campo es obligatorio', 'This field is required')}</p></div>`).join('')}</div>`;
+        $('#sfBen').appendChild(d);
+        $$('[data-ph-es]', d).forEach(el => el.placeholder = T(el.dataset.phEs, el.dataset.phEn));
+        const x = $('.sf-x', d); if (x) x.onclick = () => { d.remove(); numBen(); };
+        numBen();
+        return d;
+    }
+    function numBen() { $$('[data-ben]').forEach((d, i) => $('[data-num]', d).textContent = '#' + (i + 1)); }
+    const benSum = () => $$('[data-ben]').reduce((s, d) => s + (parseFloat(val(d.dataset.ben + '_pct')) || 0), 0);
+
     const STEPS = [
+        { id: 'plan', ic: 'fa-file-signature', es: 'Tu plan', en: 'Your plan', only: ['vumi', 'palig'],
+          html: () => PLANS[insKey] ? `<div class="sf-grid">
+            ${fTiles('plan', 'Seleccione su plan', 'Select your plan', PLANS[insKey].opts.map(([v, n, ic]) => [v, n, n, ic]), { full: 1 })}
+            <div class="full" id="sfDed"></div>
+          </div>` : '' },
         { id: 'personal', ic: 'fa-user', es: 'Datos personales', en: 'Personal details', subEs: 'Empecemos por lo básico. Escribe tus datos tal como aparecen en tu documento de identidad.', subEn: 'Let\u2019s start with the basics. Enter your details exactly as they appear on your ID.',
           html: () => `<div class="sf-grid">
             ${fText('nombres', 'Nombres', 'Given name(s)', 'Ej.: María José', 'e.g. Mary Jane', { extra: 'autocomplete="given-name"' })}
             ${fText('apellidos', 'Apellidos', 'Last name(s)', 'Ej.: Pérez González', 'e.g. Smith Johnson', { extra: 'autocomplete="family-name"' })}
-            ${fTiles('doc_tipo', 'Tipo de documento de identidad', 'Type of identification document', [['cedula', 'Cédula', 'National ID (Cédula)', 'fa-id-card'], ['pasaporte', 'Pasaporte', 'Passport', 'fa-passport']])}
-            <div class="sf-f" data-f="doc_num" data-show="doc_num" style="display:none"><label class="l" for="f_doc_num"><span ${t2('Número de cédula o pasaporte', 'National ID or passport number')}>Número de cédula o pasaporte</span></label><input type="text" id="f_doc_num" name="doc_num" class="sf-in" placeholder="" data-req="1"><p class="sf-err" ${ERR}></p></div>
+            ${fTiles('doc_tipo', 'Tipo de documento de identidad', 'Type of identification document', [['cedula', 'Cédula', 'Cédula', 'fa-id-card'], ['pasaporte', 'Pasaporte', 'Passport', 'fa-passport']])}
+            <div class="sf-f" data-f="doc_num" data-show="doc_num" style="display:none"><label class="l" for="f_doc_num"><span ${t2('Número de cédula o pasaporte', 'Cédula or passport number')}>Número de cédula o pasaporte</span></label><input type="text" id="f_doc_num" name="doc_num" class="sf-in" placeholder="" data-req="1"><p class="sf-err" ${ERR}></p></div>
             ${fText('nacimiento', 'Fecha de nacimiento', 'Date of birth', '', '', { type: 'date', extra: 'autocomplete="bday"' })}
             ${fCountry('lugar_nac', 'País de nacimiento', 'Country of birth', '')}
             ${fTiles('sexo', 'Sexo', 'Sex', [['M', 'Masculino', 'Male', 'fa-mars'], ['F', 'Femenino', 'Female', 'fa-venus']])}
             ${fTiles('civil', 'Estado civil', 'Marital status', [['soltero', 'Soltero(a)', 'Single', 'fa-user'], ['casado', 'Casado(a)', 'Married', 'fa-ring']])}
+            ${insKey === 'palig' ? `<div class="full">${fYN('p_nacs', '¿Tiene múltiples nacionalidades? Si es así, ¿cuáles?', 'Do you have multiple nationalities? If so, which ones?', { custom: txt('p_nacs_det', 'Indica todas tus nacionalidades adicionales. Ej.: Estadounidense, Colombiana', 'List all your additional nationalities. e.g. American, Colombian') })}</div>` : ''}
           </div>` },
         { id: 'contacto', ic: 'fa-location-dot', es: 'Contacto', en: 'Contact', subEs: '¿Dónde vives y cómo te contactamos?', subEn: 'Where do you live and how can we reach you?',
           html: () => `<div class="sf-grid">
@@ -764,11 +913,37 @@
           </div>
           <p class="sf-group-t" ${t2('Otros seguros', 'Other insurance')}>Otros seguros</p>
           ${fYN('otros_seguros', '¿Mantiene otras pólizas de seguro?', 'Do you currently have any other insurance policies?', { phEs: 'Indica la aseguradora, el tipo de póliza (vida, salud, etc.) y el monto asegurado', phEn: 'State the insurer, type of policy (life, health, etc.) and the insured amount' })}
+          ${fYN('rechazo', '¿Alguna vez le han rechazado una solicitud de seguro de salud o de vida?', 'Has an application for health or life insurance ever been declined?', { phEs: 'Indica la aseguradora, el tipo de seguro, el año y el motivo del rechazo', phEn: 'State the insurer, type of insurance, year and reason it was declined' })}
           <p class="sf-group-t" ${t2('Perfil financiero', 'Financial profile')}>Perfil financiero</p>
-          ${fTiles('ingreso', '¿Cuál es su ingreso anual aproximado?', 'What is your approximate annual income?', [['a', 'Menos de $10,000', 'Less than $10,000', 'fa-coins'], ['b', 'Entre $10,000 y $30,000', 'Between $10,000 and $30,000', 'fa-coins'], ['c', 'Entre $30,001 y $50,000', 'Between $30,001 and $50,000', 'fa-sack-dollar'], ['d', 'Más de $50,000', 'More than $50,000', 'fa-sack-dollar']], { full: 1 })}` },
+          ${fTiles('ingreso', '¿Cuál es su ingreso anual aproximado?', 'What is your approximate annual income?', [['a', 'Menos de $10,000', 'Less than $10,000', 'fa-coins'], ['b', 'Entre $10,000 y $30,000', 'Between $10,000 and $30,000', 'fa-coins'], ['c', 'Entre $30,001 y $50,000', 'Between $30,001 and $50,000', 'fa-sack-dollar'], ['d', 'Más de $50,000', 'More than $50,000', 'fa-sack-dollar']], { full: 1 })}
+          <div class="sf-grid mt-5">${fCountry('pais_trib', '¿En qué país tributa por sus ingresos?', 'In which country do you pay income taxes?', '')}</div>
+          <div class="mt-5">${fYN('pep', '¿Es usted o algún familiar suyo una Persona Expuesta Políticamente (PEP)?', 'Are you or any of your family members a Politically Exposed Person (PEP)?', { smallEs: 'Una Persona Expuesta Políticamente (PEP) es aquella que desempeña o ha desempeñado una función pública prominente.', smallEn: 'A Politically Exposed Person (PEP) is an individual who is or has been entrusted with a prominent public function.', phEs: 'Indica quién es (usted o el parentesco) y qué cargo público ocupa u ocupó', phEn: 'State who it is (you or the relationship) and the public position held' })}</div>` },
         { id: 'familia', ic: 'fa-people-group', es: 'Historial familiar', en: 'Family history', subEs: 'Cuéntanos sobre la salud de tus padres y hermanos.', subEn: 'Tell us about the health of your parents and siblings.',
           html: () => `<div id="sfFam"></div><button type="button" class="sf-add" id="sfAddSib"><i class="fa-solid fa-plus"></i> <span ${t2('Agregar hermano(a)', 'Add sibling')}>Agregar hermano(a)</span></button>` },
-        { id: 'salud1', ic: 'fa-heart-pulse', es: 'Salud (1/2)', en: 'Health (1/2)', subEs: 'Responde por ti y por las personas que se incluirán en la póliza.', subEn: 'Answer for yourself and for anyone who will be included in the policy.',
+        { id: 'benef', ic: 'fa-user-shield', es: 'Beneficiarios', en: 'Beneficiaries', only: ['worldwide', 'palig'], cond: () => insKey === 'worldwide' || st.tiles.plan === 'healthtrust',
+          html: () => BEN[insKey] ? `<div class="sf-note"><i class="fa-solid fa-circle-info"></i><span ${t2('Para el seguro de vida de ' + BEN[insKey].amount + '. Los porcentajes de todos los beneficiarios deben sumar 100%.', 'For the ' + BEN[insKey].amount + ' life insurance benefit. The percentages of all beneficiaries must add up to 100%.')}>Para el seguro de vida de ${BEN[insKey].amount}. Los porcentajes de todos los beneficiarios deben sumar 100%.</span></div><div id="sfBen"></div><button type="button" class="sf-add" id="sfAddBen"><i class="fa-solid fa-plus"></i> <span ${t2('Agregar beneficiario', 'Add beneficiary')}>Agregar beneficiario</span></button><p class="sf-err" id="sfBenErr" style="margin-top:12px"></p>` : '' },
+        { id: 'p_hab', ic: 'fa-heart-pulse', es: 'Salud y hábitos', en: 'Health & habits', only: 'palig', med: 1,
+          html: () => `<p class="sf-group-t" style="margin-top:0" ${t2('Médico y exámenes', 'Physician & examinations')}>Médico y exámenes</p>
+          ${fYN('p_medico', '¿Tiene algún médico de cabecera?', 'Do you have a primary care physician?', { custom: grid(ff('p_medico_nom', 'Nombre del médico', 'Physician\u2019s name', 'Ej.: Dra. Ana Ruiz', 'e.g. Dr. Ana Ruiz'), ff('p_medico_esp', 'Especialidad', 'Specialty', 'Ej.: Medicina general', 'e.g. General medicine')) })}
+          ${fYN('p_examen', '¿Se ha realizado un examen rutinario y/o ginecológico?', 'Have you had a routine and/or gynecological examination?', { custom: grid(ff('p_examen_tipo', 'Tipo de examen', 'Type of examination', 'Chequeo general, chequeo ginecológico', 'General check-up, gynecological check-up'), ff('p_examen_ano', 'Año', 'Year', '', '', { sel: YEARS }), ff('p_examen_res', 'Resultado', 'Result', '', '', { sel: [['normal', 'Normal', 'Normal'], ['anormal', 'Anormal', 'Abnormal']] }), ff('p_examen_exp', 'Explica el resultado anormal', 'Explain the abnormal result', '¿Qué se encontró y qué indicó el médico?', 'What was found and what did the doctor advise?', { area: 1, showif: 'p_examen_res:anormal' })) })}
+          <p class="sf-group-t" data-when="F" ${t2('Historial de embarazo', 'Pregnancy history')}>Historial de embarazo</p>
+          ${fYN('p_emb_prev', '¿Ha estado embarazada anteriormente?', 'Have you been pregnant before?', { when: 'F', custom: grid(ff('p_emb_num', 'Número de embarazos', 'Number of pregnancies', 'Ej.: 2', 'e.g. 2', { num: 1 }), ff('p_emb_nat', 'Parto natural', 'Vaginal deliveries', '0', '0', { num: 1, value: 0 }), ff('p_emb_ces', 'Cesárea', 'Cesarean sections', '0', '0', { num: 1, value: 0 }), ff('p_emb_abo', 'Abortos', 'Miscarriages/abortions', '0', '0', { num: 1, value: 0 })) })}
+          ${fYN('p_emb_act', '¿Está actualmente embarazada?', 'Are you currently pregnant?', { when: 'F', phEs: 'Indica las semanas de embarazo', phEn: 'State the weeks of pregnancy' })}
+          ${fYN('p_emb_comp', '¿Tiene antecedentes de complicaciones del embarazo?', 'Do you have a history of pregnancy complications?', { when: 'F', phEs: 'Describe la complicación y en qué embarazo ocurrió', phEn: 'Describe the complication and in which pregnancy it occurred' })}
+          <p class="sf-group-t" ${t2('Medicamentos y hábitos', 'Medication & habits')}>Medicamentos y hábitos</p>
+          ${fYN('p_meds', '¿Toma actualmente algún medicamento?', 'Do you currently take any medication?', { custom: `<div data-reps>${medGroup()}</div><button type="button" class="sf-add" data-addmed><i class="fa-solid fa-plus"></i> <span ${t2('Agregar otro medicamento', 'Add another medication')}>Agregar otro medicamento</span></button>` })}
+          ${fYN('p_fuma', '¿Fuma actualmente?', 'Do you currently smoke?', { custom: grid(ff('p_fuma_cant', '¿Cuántos cigarrillos fuma al día?', 'How many cigarettes do you smoke per day?', 'Ej.: 5', 'e.g. 5', { num: 1 }), ff('p_fuma_desde', '¿Desde cuándo fuma?', 'Since when have you been smoking?', 'Ej.: desde los 20 años', 'e.g. since age 20')) })}
+          ${fYN('p_alc', '¿Consume bebidas alcohólicas?', 'Do you drink alcoholic beverages?', { custom: grid(ff('p_alc_cant', '¿Cuánto consume?', 'How much do you drink?', 'Ej.: 2 cervezas los fines de semana', 'e.g. 2 beers on weekends'), ff('p_alc_desde', '¿Desde cuándo consume alcohol?', 'Since when have you been drinking alcohol?', 'Ej.: desde los 18 años', 'e.g. since age 18')) })}` },
+        { id: 'p_med1', ic: 'fa-stethoscope', es: 'Cuestionario (1/2)', en: 'Questionnaire (1/2)', only: 'palig', med: 1,
+          html: () => baseQ('¿Alguna vez ha padecido o padece alguna de las siguientes condiciones? Si respondes Sí, completa los datos que se piden.', 'Have you ever had or do you currently have any of the following conditions? If you answer Yes, complete the requested details.') + pcards(P_Q.slice(0, 12)) },
+        { id: 'p_med2', ic: 'fa-notes-medical', es: 'Cuestionario (2/2)', en: 'Questionnaire (2/2)', only: 'palig', med: 1,
+          html: () => baseQ('¿Alguna vez ha padecido o padece alguna de las siguientes condiciones? Si respondes Sí, completa los datos que se piden.', 'Have you ever had or do you currently have any of the following conditions? If you answer Yes, complete the requested details.') + pcards(P_Q.slice(12)) },
+        { id: 'w_a1', ic: 'fa-stethoscope', es: 'Antecedentes (1/2)', en: 'Medical history (1/2)', only: 'worldwide', med: 1,
+          html: () => baseQ('Según su mejor entendimiento y conocimiento, ¿alguna persona nombrada en esta solicitud ha padecido o padece alguna de las siguientes enfermedades?', 'To the best of your knowledge and understanding, has anyone named on this application ever had or do they currently have any of the following conditions?') + cards(W_A.slice(0, 11)) },
+        { id: 'w_a2', ic: 'fa-notes-medical', es: 'Antecedentes (2/2)', en: 'Medical history (2/2)', only: 'worldwide', med: 1,
+          html: () => baseQ('Según su mejor entendimiento y conocimiento, ¿alguna persona nombrada en esta solicitud ha padecido o padece alguna de las siguientes enfermedades?', 'To the best of your knowledge and understanding, has anyone named on this application ever had or do they currently have any of the following conditions?') + cards(W_A.slice(11)) +
+            `<p class="sf-group-t" ${t2('Sección B · Información médica adicional', 'Section B · Additional medical information')}>Sección B · Información médica adicional</p>` + baseQ('Además de los padecimientos mencionados en la sección A, según su mejor conocimiento, ¿alguna persona nombrada en esta solicitud cumple alguna de las siguientes condiciones?', 'In addition to the conditions listed in Section A, to the best of your knowledge, does anyone named on this application meet any of the following criteria?') + cards(W_B) },
+        { id: 'salud1', ic: 'fa-heart-pulse', es: 'Salud (1/2)', en: 'Health (1/2)', only: 'vumi', med: 1, subEs: 'Responde por ti y por las personas que se incluirán en la póliza.', subEn: 'Answer for yourself and for anyone who will be included in the policy.',
           html: () => `
           ${fYN('h_buena', '¿Se encuentra(n) actualmente en buen estado de salud?', 'Are you and/or the persons to be insured currently in good health?', { trigger: 'no', smallEs: 'Si respondes No, te pediremos que nos indiques por qué.', smallEn: 'If you answer No, we\u2019ll ask you to tell us why.', phEs: 'Explica por qué: condición, desde cuándo y tratamiento actual', phEn: 'Explain why: condition, since when and current treatment' })}
           ${fYN('h_peso', '¿Ha(n) variado de peso en los últimos años?', 'Has your weight changed in recent years?', { phEs: '¿Cuánto subió o bajó, en cuánto tiempo y por qué? Ej.: bajé 10 kg en 2024 por dieta', phEn: 'How much did it change, over what period and why? e.g. lost 20 lb in 2024 due to diet' })}
@@ -780,10 +955,10 @@
           ${fYN('h_fuma', '¿Mantiene(n) el hábito de fumar?', 'Do you currently smoke?', { custom: `<div class="sf-grid"><div class="sf-f" data-f="h_fuma_cant"><label class="l" for="f_h_fuma_cant"><span ${t2('Cantidad diaria', 'Amount per day')}>Cantidad diaria</span></label><input type="text" id="f_h_fuma_cant" name="h_fuma_cant" class="sf-in" ${ph2('Ej.: 5 cigarrillos al día', 'e.g. 5 cigarettes a day')}><p class="sf-err" ${ERR}></p></div><div class="sf-f" data-f="h_fuma_edad"><label class="l" for="f_h_fuma_edad"><span ${t2('¿Desde qué edad?', 'Age you started')}>¿Desde qué edad?</span></label><input type="number" min="5" max="100" id="f_h_fuma_edad" name="h_fuma_edad" class="sf-in" ${ph2('Ej.: 18', 'e.g. 18')}><p class="sf-err" ${ERR}></p></div></div>` })}
           ${fYN('h_embarazo', '¿Alguna de las mujeres a incluir está embarazada?', 'Are any of the women to be included pregnant?', { when: 'F', phEs: 'Indica las semanas de embarazo y la fecha probable de parto', phEn: 'State the weeks of pregnancy and the expected due date' })}
           <div class="sf-q" data-q="h_parto" data-plain="1" data-when="F"><div class="sf-qt"><p><span ${t2('Indique la fecha del último parto o cesárea de las mujeres a incluir', 'Specify the date of the most recent delivery or cesarean section of the women to be included')}>Indique la fecha del último parto o cesárea de las mujeres a incluir</span></p></div><div class="sf-row mt-3" style="align-items:center;flex-wrap:wrap"><input type="date" id="f_h_parto" name="h_parto" class="sf-in" style="max-width:240px"><label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 cursor-pointer"><input type="checkbox" id="f_h_parto_na" name="h_parto_na" class="w-5 h-5" style="accent-color:#002157"> <span ${t2('No aplica', 'Not applicable')}>No aplica</span></label></div><p class="sf-err" ${t2('Indica la fecha o marca "No aplica"', 'Enter the date or check "Not applicable"')}></p></div>` },
-        { id: 'salud2', ic: 'fa-stethoscope', es: 'Salud (2/2)', en: 'Health (2/2)', subEs: '¿Padece(n) o ha(n) padecido alguna vez de alguna de estas condiciones?', subEn: 'Do you currently have or have you ever had any of these conditions?',
-          html: () => `<div class="sf-note"><i class="fa-solid fa-circle-info"></i><span ${t2('Si respondes Sí, indica la condición, el tratamiento y la fecha.', 'If you answer Yes, please state the condition, the treatment and the date.')}>Si respondes Sí, indica la condición, el tratamiento y la fecha.</span></div>` +
+        { id: 'salud2', ic: 'fa-stethoscope', es: 'Salud (2/2)', en: 'Health (2/2)', only: 'vumi', med: 1, subEs: '¿Padece(n) o ha(n) padecido alguna vez de alguna de estas condiciones?', subEn: 'Do you currently have or have you ever had any of these conditions?',
+          html: () => `<div class="sf-note"><i class="fa-solid fa-circle-info"></i><span ${t2('Si respondes Sí, indica la condición, la fecha de diagnóstico, el tratamiento y la fecha del tratamiento.', 'If you answer Yes, please state the condition, the date of diagnosis, the treatment and the date of treatment.')}>Si respondes Sí, indica la condición, la fecha de diagnóstico, el tratamiento y la fecha del tratamiento.</span></div>` +
             COND.map(([k, es, en, les, len, w, kind]) => fYN('c_' + k, es, en, { when: w || '', smallEs: les, smallEn: len, custom: condFields('c_' + k, kind ? COND_PH : LIST_PH) })).join('') },
-        { id: 'detalle', ic: 'fa-file-medical', es: 'Detalle médico', en: 'Medical details', subEs: 'Como respondiste Sí a alguna condición, indícanos el detalle de cada diagnóstico.', subEn: 'Since you answered Yes to a condition, please give us the details of each diagnosis.',
+        { id: 'detalle', ic: 'fa-file-medical', es: 'Detalle médico', en: 'Medical details', only: 'vumi', subEs: 'Como respondiste Sí a alguna condición, indícanos el detalle de cada diagnóstico.', subEn: 'Since you answered Yes to a condition, please give us the details of each diagnosis.',
           html: () => `<div id="sfDet"></div><button type="button" class="sf-add" id="sfAddDet"><i class="fa-solid fa-plus"></i> <span ${t2('Agregar otro diagnóstico', 'Add another diagnosis')}>Agregar otro diagnóstico</span></button>` },
         { id: 'enviar', ic: 'fa-paper-plane', es: 'Revisar y enviar', en: 'Review & send', subEs: 'Revisa que todo esté correcto antes de enviar tu solicitud.', subEn: 'Check that everything is correct before sending your application.',
           html: () => `<div id="sfReview"></div>
@@ -799,7 +974,7 @@
     form.innerHTML = STEPS.map((s, i) => `<div class="sf-step" data-step="${i}" data-id="${s.id}"><div class="sf-h"><div class="ic"><i class="fa-solid ${s.ic}"></i></div><h2 ${t2(s.es, s.en)}>${esc(s.es)}</h2></div><div class="mt-6"></div>${s.html()}</div>`).join('') +
         `<div class="sf-nav" id="sfNav"><button type="button" class="sf-btn sec" id="sfPrev"><i class="fa-solid fa-arrow-left"></i> <span ${t2('Atrás', 'Back')}>Atrás</span></button><span class="sf-cnt hidden sm:inline" id="sfCnt"></span><button type="button" class="sf-btn pri" id="sfNext"><span id="sfNextTxt" ${t2('Continuar', 'Continue')}>Continuar</span> <i class="fa-solid fa-arrow-right" id="sfNextIc"></i></button></div>` +
         `<div class="sf-step" data-step="done" id="sfDone"><div class="sf-done"><div class="big"><i class="fa-solid fa-check"></i></div><h2 class="font-serif text-3xl font-bold text-eal-navy" ${t2('¡Solicitud enviada!', 'Application sent!')}>¡Solicitud enviada!</h2><p class="text-slate-600 mt-3 max-w-lg mx-auto" ${t2('Gracias por confiar en nosotros. Eduardo revisará tu información y te contactará muy pronto para continuar con tu solicitud.', 'Thank you for trusting us. Eduardo will review your information and contact you very soon to continue with your application.')}>Gracias por confiar en nosotros. Eduardo revisará tu información y te contactará muy pronto para continuar con tu solicitud.</p><div class="flex flex-wrap justify-center gap-3 mt-7"><button type="button" class="sf-btn sec" id="sfDl"><i class="fa-solid fa-file-pdf"></i> <span ${t2('Descargar mi copia (PDF)', 'Download my copy (PDF)')}>Descargar mi copia (PDF)</span></button><a class="sf-btn pri" href="https://wa.me/50767920669" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp text-lg"></i> <span ${t2('Escribir a Eduardo', 'Message Eduardo')}>Escribir a Eduardo</span></a></div><div class="sf-test" id="sfTest2"></div></div></div>`;
-    $('#sfDots').innerHTML = STEPS.map((s, i) => `<div class="sf-dot" data-dot="${i}"><i class="fa-solid ${s.ic}"></i><span ${t2(s.es, s.en)}>${esc(s.es)}</span></div>`).join('');
+    $('#sfDots').innerHTML = STEPS.map((s, i) => `<div class="sf-dot" data-dot="${i}" ${s.only && ![].concat(s.only).includes(insKey) ? 'style="display:none"' : ''}><i class="fa-solid ${s.ic}"></i><span ${t2(s.es, s.en)}>${esc(s.es)}</span></div>`).join('');
 
     /* ---------- estado ---------- */
     const st = { tiles: {}, units: { estatura: 'm', peso: 'kg' }, yn: {} };
@@ -830,21 +1005,39 @@
             const inp = $('#f_doc_num'); const isC = st.tiles.doc_tipo === 'cedula';
             inp.dataset.phEs = isC ? 'Ej.: 8-123-4567' : 'Ej.: A12345678'; inp.dataset.phEn = isC ? 'e.g. 8-123-4567' : 'e.g. A12345678';
             inp.placeholder = T(inp.dataset.phEs, inp.dataset.phEn);
-            $('label span', box).textContent = isC ? T('Número de cédula', 'National ID number') : T('Número de pasaporte', 'Passport number');
+            $('label span', box).textContent = isC ? T('Número de cédula', 'Cédula Number') : T('Número de pasaporte', 'Passport number');
             $('label span', box).dataset.es = isC ? 'Número de cédula' : 'Número de pasaporte';
-            $('label span', box).dataset.en = isC ? 'National ID number' : 'Passport number';
+            $('label span', box).dataset.en = isC ? 'Cédula Number' : 'Passport number';
         }
         if (k === 'sexo') applyWhen();
+        if (k === 'plan') { renderDed(); show(cur, false, true); }
     }
     function applyWhen() {
-        const fem = st.tiles.sexo === 'F';
+        const fem = st.tiles.sexo === 'F', mas = st.tiles.sexo === 'M';
         $$('[data-when="F"]').forEach(el => el.style.display = fem ? '' : 'none');
+        $$('[data-when="M"]').forEach(el => el.style.display = mas ? '' : 'none');
     }
     applyWhen();
     $('#f_h_parto_na').addEventListener('change', e => { $('#f_h_parto').disabled = e.target.checked; if (e.target.checked) $('#f_h_parto').value = ''; e.target.closest('.sf-q').classList.remove('bad'); });
     const today = new Date().toISOString().slice(0, 10);
     $('#f_nacimiento').max = today; $('#f_h_parto').max = today;
     form.addEventListener('input', e => { const f = e.target.closest('.sf-f'); if (f) f.classList.remove('bad'); const q = e.target.closest('.sf-q'); if (q && e.target.value) q.classList.remove('bad'); });
+
+    /* ---------- grupos repetibles, campos condicionales, beneficiarios ---------- */
+    form.addEventListener('click', e => {
+        const add = e.target.closest('[data-addmed]');
+        if (add) { const box = $('[data-reps]', add.closest('.sf-more')); box.insertAdjacentHTML('beforeend', medGroup()); const g = box.lastElementChild; $$('[data-ph-es]', g).forEach(el => el.placeholder = T(el.dataset.phEs, el.dataset.phEn)); g.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+        const rm = e.target.closest('[data-rmrep]');
+        if (rm) rm.closest('[data-rep]').remove();
+    });
+    form.addEventListener('change', e => {
+        const el = e.target; if (!el.id) return;
+        const k = el.id.replace(/^f_/, '');
+        $$(`[data-showif^="${k}:"]`).forEach(x => x.style.display = x.dataset.showif.split(':')[1] === el.value ? '' : 'none');
+    });
+    if ($('#sfBen')) { benCard(); $('#sfAddBen').onclick = () => { const c = benCard(); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }; }
+    form.addEventListener('input', e => { if (e.target.id && /_pct$/.test(e.target.id)) $('#sfBenErr').style.display = 'none'; });
+    renderDed();
 
     /* ---------- familiares ---------- */
     let famN = 0;
@@ -896,12 +1089,12 @@
     function numDet() { $$('[data-det]').forEach((d, i) => $('[data-num]', d).textContent = '#' + (i + 1)); }
     detCard();
     $('#sfAddDet').onclick = () => { const c = detCard(); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-    function needsDetail() { return COND.some(([k]) => st.yn['c_' + k] === 'si'); }
+    function needsDetail() { return insKey === 'vumi' && COND.some(([k]) => st.yn['c_' + k] === 'si'); }
 
     /* ---------- navegación ---------- */
     let cur = 0;
-    const active = i => !(STEPS[i].id === 'detalle' && !needsDetail());
-    function show(i, back) {
+    const active = i => !(STEPS[i].id === 'detalle' && !needsDetail()) && !(STEPS[i].only && ![].concat(STEPS[i].only).includes(insKey)) && !(STEPS[i].cond && !STEPS[i].cond());
+    function show(i, back, noScroll) {
         cur = i;
         $$('.sf-step').forEach(s => s.classList.remove('on', 'back'));
         const s = $(`.sf-step[data-step="${i}"]`); s.classList.add('on'); if (back) s.classList.add('back');
@@ -912,15 +1105,17 @@
         $('#sfStepName').textContent = T(STEPS[i].es, STEPS[i].en);
         $('#sfStepCnt').textContent = T('Paso', 'Step') + ' ' + pos + ' ' + T('de', 'of') + ' ' + tot;
         $('#sfCnt').textContent = $('#sfStepCnt').textContent;
-        $('#sfPrev').style.visibility = i === 0 ? 'hidden' : '';
+        $('#sfPrev').style.visibility = STEPS.slice(0, i).some((_, k) => active(k)) ? '' : 'hidden';
         const last = i === STEPS.length - 1;
         const nt = $('#sfNextTxt'); nt.dataset.es = last ? 'Enviar solicitud' : 'Continuar'; nt.dataset.en = last ? 'Send application' : 'Continue'; nt.textContent = T(nt.dataset.es, nt.dataset.en);
         $('#sfNextIc').className = 'fa-solid ' + (last ? 'fa-paper-plane' : 'fa-arrow-right');
         if (STEPS[i].id === 'enviar') renderReview();
+        if (noScroll) return;
         const top = $('.sf-card').getBoundingClientRect().top + scrollY - 110;
         if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
     }
     function visible(el) { return el.offsetParent !== null; }
+    function shown(el) { for (let n = el; n && !n.classList.contains('sf-step'); n = n.parentElement) { if (n.style && n.style.display === 'none') return false; } return true; }
     function validate(i) {
         const step = $(`.sf-step[data-step="${i}"]`);
         let first = null;
@@ -943,12 +1138,17 @@
             if (st.yn[k] === q.dataset.trigger) {
                 const more = $('.sf-more', q);
                 if (more) {
-                    const fields = $$('textarea, input', more);
-                    const empty = fields.filter(x => !x.value.trim());
+                    const fields = $$('textarea, input, select', more).filter(x => visible(x));
+                    const empty = fields.filter(x => !String(x.value || '').trim());
                     if (empty.length) { const e = $('[data-yn-err]', q); if (e) e.textContent = T('Cuéntanos un poco más en el cuadro', 'Please tell us a bit more in the box'); bad(q); }
                 }
             }
         });
+        if (STEPS[i].id === 'benef') {
+            const e = $('#sfBenErr'); e.style.display = 'none';
+            if (!$$('[data-ben]').length) { e.textContent = T('Agrega al menos un beneficiario', 'Add at least one beneficiary'); e.style.display = 'block'; if (!first) first = e; }
+            else if (!first && Math.abs(benSum() - 100) > 0.01) { e.textContent = T('Los porcentajes deben sumar 100%. Ahora suman ', 'The percentages must add up to 100%. They currently add up to ') + benSum() + '%.'; e.style.display = 'block'; first = e; }
+        }
         if (STEPS[i].id === 'enviar') {
             [['#f_ok1', 'c1'], ['#f_ok2', 'c2']].forEach(([s, c]) => { const lab = $(`[data-chk="${c}"]`); lab.classList.toggle('bad', !$(s).checked); if (!$(s).checked && !first) first = lab; });
         }
@@ -961,7 +1161,7 @@
         let n = cur + 1; while (n < STEPS.length && !active(n)) n++;
         show(n);
     };
-    $('#sfPrev').onclick = () => { let n = cur - 1; while (n > 0 && !active(n)) n--; show(Math.max(0, n), true); };
+    $('#sfPrev').onclick = () => { let n = cur - 1; while (n > 0 && !active(n)) n--; if (active(n)) show(n, true); };
     $$('.sf-chk input').forEach(c => c.addEventListener('change', () => c.closest('.sf-chk').classList.remove('bad')));
 
     /* ---------- recopilar datos (etiquetas en español para el PDF) ---------- */
@@ -969,7 +1169,7 @@
         doc_tipo: { cedula: 'Cédula', pasaporte: 'Pasaporte' }, sexo: { M: 'Masculino', F: 'Femenino' }, civil: { soltero: 'Soltero(a)', casado: 'Casado(a)' },
         ingreso: { a: 'Menos de $10,000', b: 'Entre $10,000 y $30,000', c: 'Entre $30,001 y $50,000', d: 'Más de $50,000' }
     };
-    const OPT_EN = { doc_tipo: { cedula: 'National ID', pasaporte: 'Passport' }, sexo: { M: 'Male', F: 'Female' }, civil: { soltero: 'Single', casado: 'Married' }, ingreso: { a: 'Less than $10,000', b: 'Between $10,000 and $30,000', c: 'Between $30,001 and $50,000', d: 'More than $50,000' } };
+    const OPT_EN = { doc_tipo: { cedula: 'Cédula', pasaporte: 'Passport' }, sexo: { M: 'Male', F: 'Female' }, civil: { soltero: 'Single', casado: 'Married' }, ingreso: { a: 'Less than $10,000', b: 'Between $10,000 and $30,000', c: 'Between $30,001 and $50,000', d: 'More than $50,000' } };
     const fmtD = d => { if (!d) return ''; const [y, m, dd] = d.split('-'); return `${dd}/${m}/${y}`; };
     const age = d => { if (!d) return ''; const b = new Date(d + 'T12:00'), n = new Date(); let a = n.getFullYear() - b.getFullYear(); if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--; return a; };
     function measures(lang) {
@@ -993,7 +1193,8 @@
             [E ? 'Given name(s)' : 'Nombres', val('nombres')], [E ? 'Last name(s)' : 'Apellidos', val('apellidos')],
             [E ? 'ID type' : 'Tipo de documento', O.doc_tipo[st.tiles.doc_tipo] || ''], [E ? 'ID number' : 'Número de documento', val('doc_num')],
             [E ? 'Date of birth' : 'Fecha de nacimiento', val('nacimiento') ? `${fmtD(val('nacimiento'))} (${age(val('nacimiento'))} ${E ? 'years' : 'años'})` : ''],
-            [E ? 'Country of birth' : 'País de nacimiento', val('lugar_nac') ? cName(val('lugar_nac'), lang) : ''], [E ? 'Sex' : 'Sexo', O.sexo[st.tiles.sexo] || ''], [E ? 'Marital status' : 'Estado civil', O.civil[st.tiles.civil] || '']
+            [E ? 'Country of birth' : 'País de nacimiento', val('lugar_nac') ? cName(val('lugar_nac'), lang) : ''],
+            ...(insKey === 'palig' ? [[E ? 'Multiple nationalities' : 'Nacionalidades múltiples', yn('p_nacs', lang) + (st.yn.p_nacs === 'si' ? ': ' + val('p_nacs_det') : '')]] : []), [E ? 'Sex' : 'Sexo', O.sexo[st.tiles.sexo] || ''], [E ? 'Marital status' : 'Estado civil', O.civil[st.tiles.civil] || '']
         ];
         const con = [
             [E ? 'Country of residence' : 'País de residencia', val('pais') ? cName(val('pais'), lang) : ''], [E ? 'Occupation' : 'Ocupación', val('ocupacion')],
@@ -1003,7 +1204,10 @@
         const prof = [
             [E ? 'Height' : 'Estatura', m.h], [E ? 'Weight' : 'Peso', m.w],
             [E ? 'Other insurance policies' : '¿Mantiene otras pólizas?', yn('otros_seguros', lang) + (st.yn.otros_seguros === 'si' ? ': ' + val('otros_seguros_det') : '')],
-            [E ? 'Approximate annual income' : 'Ingreso anual aproximado', O.ingreso[st.tiles.ingreso] || '']
+            [E ? 'Ever declined for health/life insurance' : '¿Le han rechazado una solicitud de salud o vida?', yn('rechazo', lang) + (st.yn.rechazo === 'si' ? ': ' + val('rechazo_det') : '')],
+            [E ? 'Approximate annual income' : 'Ingreso anual aproximado', O.ingreso[st.tiles.ingreso] || ''],
+            [E ? 'Country where income taxes are paid' : 'País donde tributa sus ingresos', val('pais_trib') ? cName(val('pais_trib'), lang) : ''],
+            [E ? 'Politically Exposed Person (PEP)' : 'Persona Expuesta Políticamente (PEP)', yn('pep', lang) + (st.yn.pep === 'si' ? ': ' + val('pep_det') : '')]
         ];
         const REL = { madre: E ? 'Mother' : 'Madre', padre: E ? 'Father' : 'Padre', hermano: E ? 'Sibling' : 'Hermano(a)' };
         const fam = $$('[data-fam]').map(d => {
@@ -1012,29 +1216,47 @@
             if (v === 'no') return [REL[d.dataset.rel], (E ? 'Alive: No · Age at death: ' : 'Vivo(a): No · Edad al fallecer: ') + val(id + '_edadf') + '\n' + (E ? 'Cause of death: ' : 'Causa de fallecimiento: ') + val(id + '_causa')];
             return [REL[d.dataset.rel], E ? 'Alive: Unknown (applicant doesn\u2019t know)' : 'Vivo(a): No sabe'];
         });
-        const fem = st.tiles.sexo === 'F';
-        const h1 = $$('.sf-step[data-id="salud1"] .sf-q').filter(q => q.dataset.when !== 'F' || fem).map(q => {
-            const k = q.dataset.q, label = $('.sf-qt p > span', q).dataset[lang];
-            if (q.dataset.plain) return [label, $('#f_h_parto_na').checked ? (E ? 'Not applicable' : 'No aplica') : fmtD($('#f_h_parto').value), '', false];
-            let det = '';
-            if (st.yn[k] === q.dataset.trigger) det = k === 'h_fuma' ? `${E ? 'Per day' : 'Cantidad diaria'}: ${val('h_fuma_cant')} · ${E ? 'Since age' : 'Desde los'} ${val('h_fuma_edad')} ${E ? '' : 'años'}`.trim() : val(k + '_det');
-            return [label, yn(k, lang), det, st.yn[k] === q.dataset.trigger];
-        });
-        const h2 = COND.filter(c => c[5] !== 'F' || fem).map(([k, es, en]) => [E ? en : es, yn('c_' + k, lang), st.yn['c_' + k] === 'si' ? `${E ? 'Condition' : 'Condición'}: ${val('c_' + k + '_cond')}\n${E ? 'Treatment' : 'Tratamiento'}: ${val('c_' + k + '_trat')}\n${E ? 'Date' : 'Fecha'}: ${val('c_' + k + '_fecha')}` : '', st.yn['c_' + k] === 'si']);
+        /* respuestas médicas: se leen de las tarjetas visibles de cada paso médico */
+        const optText = sel => { const o = sel.options[sel.selectedIndex]; return o ? (o.dataset[lang] || o.text) : ''; };
+        const fieldLine = box => $$('.sf-f', box).filter(f => shown(f)).map(f => { const c = $('input, textarea, select', f); if (!c) return ''; const v = c.tagName === 'SELECT' ? optText(c) : c.value.trim(); const lb = $('label span', f); return (lb ? lb.dataset[lang] + ': ' : '') + v; }).filter(Boolean).join(' · ');
+        function detailOf(q) {
+            const more = $('.sf-more', q); if (!more) return '';
+            const reps = $$('[data-rep]', more);
+            if (reps.length) return reps.map((g, i) => `${i + 1}) ${fieldLine(g)}`).join('\n');
+            if ($('.sf-f', more)) return fieldLine(more);
+            const t = $('textarea, input', more); return t ? t.value.trim() : '';
+        }
+        const med = STEPS.map((st0, i) => [st0, i]).filter(([s0, i]) => s0.med && active(i)).map(([s0]) => ({
+            id: s0.id, title: s0[lang],
+            rows: $$(`.sf-step[data-id="${s0.id}"] .sf-q`).filter(q => shown(q)).map(q => {
+                const k = q.dataset.q, label = $('.sf-qt p > span', q).dataset[lang];
+                if (q.dataset.plain) return [label, $('#f_h_parto_na').checked ? (E ? 'Not applicable' : 'No aplica') : fmtD($('#f_h_parto').value), '', false];
+                const open = st.yn[k] === q.dataset.trigger;
+                return [label, yn(k, lang), open ? detailOf(q) : '', open];
+            })
+        }));
         const det = needsDetail() ? $$('[data-det]').map(d => DET.map(([k, es, en]) => [E ? en : es, val(d.dataset.det + '_' + k)])) : [];
-        return { per, con, prof, fam, h1, h2, det };
+        let plan = [];
+        if (PLANS[insKey]) {
+            const P = PLANS[insKey], po = P.opts.find(o => o[0] === st.tiles.plan);
+            plan = [['Plan', po ? po[1] : ''], [E ? 'Deductible' : 'Deducible', P.ded[st.tiles.plan] === null ? (E ? 'Not applicable' : 'No aplica') : (st.tiles.deducible ? money(st.tiles.deducible) : '')]];
+        } else if (insKey === 'worldwide') plan = [['Plan', E ? 'Worldwide Medical single plan (assigned automatically)' : 'Plan único de Worldwide Medical (asignado automáticamente)']];
+        const stepOn = id => active(STEPS.findIndex(x => x.id === id));
+        const ben = stepOn('benef') && BEN[insKey] ? $$('[data-ben]').map((d, i) => [(E ? 'Beneficiary ' : 'Beneficiario ') + (i + 1), BEN[insKey].fields.map(([k, es, en, , , t]) => { const v = val(d.dataset.ben + '_' + k); return (E ? en : es) + ': ' + (t === 'date' ? fmtD(v) : t === 'pct' ? v + '%' : v); }).join('\n')]) : [];
+        return { plan, per, con, prof, fam, ben, med, det };
     }
 
     /* ---------- revisión ---------- */
     function renderReview() {
         const D = collect(L);
         const dl = rows => `<dl>${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b) || '—'}</dd>`).join('')}</dl>`;
-        const box = (t, idx, inner) => `<div class="sf-rev"><header><span>${esc(t)}</span><button type="button" data-go="${idx}">${T('Editar', 'Edit')} <i class="fa-solid fa-pen"></i></button></header>${inner}</div>`;
+        const IX = id => STEPS.findIndex(s => s.id === id);
+        const box = (t, idx, inner) => `<div class="sf-rev"><header><span>${esc(t)}</span><button type="button" data-go="${IX(idx)}">${T('Editar', 'Edit')} <i class="fa-solid fa-pen"></i></button></header>${inner}</div>`;
         const ynRows = list => list.map(([q, a, d]) => [q, a + (d ? ' — ' + d : '')]);
-        let h = box(T('Datos personales', 'Personal details'), 0, dl(D.per)) + box(T('Contacto', 'Contact'), 1, dl(D.con)) + box(T('Tu perfil', 'Your profile'), 2, dl(D.prof)) +
-            box(T('Historial familiar', 'Family history'), 3, dl(D.fam)) +
-            box(T('Salud (1/2)', 'Health (1/2)'), 4, dl(ynRows(D.h1))) + box(T('Salud (2/2)', 'Health (2/2)'), 5, dl(ynRows(D.h2)));
-        if (D.det.length) h += box(T('Detalle médico', 'Medical details'), 6, D.det.map((r, i) => `<p class="px-4 pt-3 text-xs font-extrabold text-eal-goldHover uppercase tracking-wider">${T('Diagnóstico', 'Diagnosis')} #${i + 1}</p>` + dl(r)).join(''));
+        let h = (D.plan.length ? box(T('Tu plan', 'Your plan'), PLANS[insKey] ? 'plan' : 'personal', dl(D.plan)) : '') + box(T('Datos personales', 'Personal details'), 'personal', dl(D.per)) + box(T('Contacto', 'Contact'), 'contacto', dl(D.con)) + box(T('Tu perfil', 'Your profile'), 'perfil', dl(D.prof)) +
+            box(T('Historial familiar', 'Family history'), 'familia', dl(D.fam)) + (D.ben.length ? box(T('Beneficiarios', 'Beneficiaries'), 'benef', dl(D.ben)) : '') +
+            D.med.map(m => box(m.title, m.id, dl(ynRows(m.rows)))).join('');
+        if (D.det.length) h += box(T('Detalle médico', 'Medical details'), 'detalle', D.det.map((r, i) => `<p class="px-4 pt-3 text-xs font-extrabold text-eal-goldHover uppercase tracking-wider">${T('Diagnóstico', 'Diagnosis')} #${i + 1}</p>` + dl(r)).join(''));
         $('#sfReview').innerHTML = h;
         $$('#sfReview [data-go]').forEach(b => b.onclick = () => show(+b.dataset.go, true));
     }
@@ -1125,14 +1347,16 @@
         p.drawText(clean(`Recibida el ${now.toLocaleDateString('es-PA', { day: '2-digit', month: 'long', year: 'numeric' })} a las ${now.toLocaleTimeString('es-PA', { hour: '2-digit', minute: '2-digit' })} · Idioma usado: ${L === 'en' ? 'inglés' : 'español'}`), { x: M, y: y, size: 9, font: F, color: GRAY });
         if (insLogo) { const s = Math.min(30 / insLogo.height, 110 / insLogo.width); p.drawImage(insLogo, { x: W - M - insLogo.width * s, y: y - 2, width: insLogo.width * s, height: insLogo.height * s }); }
         y -= 22;
+        if (D.plan.length) { section('Plan seleccionado'); kv(D.plan); }
         section('1. Datos personales'); kv(D.per);
         section('2. Contacto y residencia'); kv(D.con);
-        section('3. Perfil, otros seguros e ingresos'); kv(D.prof);
+        section('3. Perfil, otros seguros, ingresos y PEP'); kv(D.prof);
         section('4. Historial familiar');
         kv(D.fam);
-        section('5. Declaración de salud - Usted y/o las personas a asegurar'); qrows(D.h1);
-        section('6. Padece(n) o ha(n) padecido alguna vez de'); qrows(D.h2);
-        if (D.det.length) { section('7. Detalle de antecedentes'); D.det.forEach((r, i) => { need(30); p.drawText('Diagnóstico #' + (i + 1), { x: M + 4, y: y, size: 9.5, font: B, color: rgb(0.55, 0.42, 0.13) }); y -= 16; kv(r); }); }
+        let sn = 5;
+        if (D.ben.length) { section((sn++) + '. Beneficiarios'); kv(D.ben); }
+        D.med.forEach(m => { section((sn++) + '. ' + ({ salud1: 'Declaración de salud', salud2: 'Padece(n) o ha(n) padecido alguna vez de', p_hab: 'Salud y hábitos', p_med1: 'Cuestionario médico (1/2)', p_med2: 'Cuestionario médico (2/2)', w_a1: 'Sección A - Antecedentes médicos (1/2)', w_a2: 'Sección A (2/2) y Sección B' }[m.id] || m.title)); qrows(m.rows); });
+        if (D.det.length) { section((sn++) + '. Detalle de antecedentes'); D.det.forEach((r, i) => { need(30); p.drawText('Diagnóstico #' + (i + 1), { x: M + 4, y: y, size: 9.5, font: B, color: rgb(0.55, 0.42, 0.13) }); y -= 16; kv(r); }); }
         section('Declaraciones del solicitante');
         kv([['Veracidad', 'Sí: declara que la información es verdadera y completa.'], ['Ley 81 de 2019', 'Sí: autoriza el tratamiento de sus datos personales y de salud para gestionar la solicitud.']]);
         pages.forEach((pg, i) => { const ft = `EAL Corredor de Seguros · www.ealseguros.com · Página ${i + 1} de ${pages.length}`; pg.drawText(ft, { x: W / 2 - F.widthOfTextAtSize(ft, 8) / 2, y: 26, size: 8, font: F, color: GRAY }); });
@@ -1180,6 +1404,10 @@
         const setV = (k, v) => { const el = $('#f_' + k); if (el) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); } };
         const tile = (k, v) => { const b = $(`[data-tiles="${k}"] .sf-tile[data-v="${v}"]`); if (b) b.click(); };
         const ans = (k, v) => { const q = $(`[data-q="${k}"]`); if (q) setYN(q, v); };
+        const sel = (el, v) => { if (!el) return; el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
+        const fillMore = (k, vals) => { const q = $(`[data-q="${k}"]`); if (!q) return; setYN(q, q.dataset.trigger); $$('input, textarea, select', $('.sf-more', q)).filter(x => shown(x)).forEach((x, i) => { if (vals[i] == null) return; if (x.tagName === 'SELECT') sel(x, vals[i]); else { x.value = vals[i]; } }); };
+        if (insKey === 'vumi') { tile('plan', 'access'); tile('deducible', '2000'); }
+        if (insKey === 'palig') { tile('plan', 'healthtrust'); tile('deducible', '700'); fillMore('p_nacs', ['Estadounidense']); }
         setV('nombres', 'María José'); setV('apellidos', 'Pérez González');
         tile('doc_tipo', 'cedula'); setV('doc_num', '8-123-4567');
         setV('nacimiento', '1985-04-12'); setV('lugar_nac', 'PA');
@@ -1189,11 +1417,10 @@
         setV('email', 'maria.perez@correo.com'); $('#f_tel_cod').value = '+507'; setV('tel', '6123-4567');
         setV('estatura', '1.65'); $('[data-unit="peso"] button[data-v="lb"]').click(); setV('peso', '140');
         ans('otros_seguros', 'si'); setV('otros_seguros_det', 'Seguro de vida con ASSA por $100,000');
-        tile('ingreso', 'c');
+        ans('rechazo', 'no'); tile('ingreso', 'c'); setV('pais_trib', 'PA'); ans('pep', 'no');
         const fams = $$('[data-fam]');
         while (fams.length < 3) { famCard('hermano', true); fams.push($$('[data-fam]').pop()); }
         const pick = (d, v) => $(`.sf-yn button[data-v="${v}"]`, d).click();
-        const sel = (el, v) => { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
         pick(fams[0], 'si'); $('[data-alive] input', fams[0]).value = '64'; sel($('select', fams[0]), 'malo'); $('[data-amp] textarea', fams[0]).value = 'Hipertensión controlada con medicamento';
         pick(fams[1], 'no'); $('[data-dead] input[type=number]', fams[1]).value = '70'; $('[data-dead] input[type=text]', fams[1]).value = 'Infarto';
         pick(fams[2], 'si'); $('[data-alive] input', fams[2]).value = '35'; sel($('select', fams[2]), 'bueno');
@@ -1203,9 +1430,28 @@
         ans('h_fuma', 'no');
         $('#f_h_parto').value = '2018-06-20';
         COND.forEach(([k]) => ans('c_' + k, 'no'));
-        ans('c_resp', 'si'); setV('c_resp_cond', 'Asma'); setV('c_resp_trat', 'Salbutamol inhalador 100 mcg, según necesidad'); setV('c_resp_fecha', 'Desde 1995');
+        ans('c_resp', 'si'); setV('c_resp_cond', 'Asma'); setV('c_resp_fdiag', 'Marzo 1995'); setV('c_resp_trat', 'Salbutamol inhalador 100 mcg, según necesidad'); setV('c_resp_ftrat', 'Desde 1995 hasta hoy');
         const d0 = $('[data-det]').dataset.det;
         [['persona', 'María José Pérez'], ['diag', 'Asma'], ['inicio', 'Desde 1995'], ['duracion', 'Tratamiento continuo'], ['medico', 'Dr. Juan Ruiz'], ['clinica', 'Hospital Punta Pacífica'], ['actual', 'Controlada con inhalador, sin crisis en los últimos 3 años']].forEach(([k, v]) => setV(d0 + '_' + k, v));
+        /* resto de aseguradoras: todo No y algunos Sí de ejemplo */
+        STEPS.forEach((s0, i) => { if (!s0.med || !active(i) || s0.id === 'salud1' || s0.id === 'salud2') return; $$(`.sf-step[data-id="${s0.id}"] .sf-q`).filter(q => shown(q) && !q.dataset.plain).forEach(q => setYN(q, q.dataset.trigger === 'no' ? 'si' : 'no')); });
+        if (insKey === 'palig') {
+            fillMore('p_medico', ['Dra. Ana Ruiz', 'Medicina general']);
+            fillMore('p_examen', ['Chequeo ginecológico', String(new Date().getFullYear() - 1), 'normal']);
+            fillMore('p_emb_prev', ['2', '1', '1', '0']);
+            fillMore('p_meds', ['Loratadina', 'Rinitis alérgica', '10 mg', 'Una vez al día, en temporada', 'Desde 2019']);
+            fillMore('p_alc', ['1 o 2 copas de vino los fines de semana', 'Desde los 21 años']);
+            fillMore('p_04', ['Rinitis alérgica', 'Marzo 2019', 'Loratadina 10 mg/día en temporada', 'Desde 2019']);
+            fillMore('p_23', ['María José Pérez: esquema completo (2 dosis Pfizer, 2021), sin reacciones']);
+        }
+        if (insKey === 'worldwide') {
+            fillMore('w_a06', ['Asma', 'Marzo 1995', 'Salbutamol inhalador 100 mcg, según necesidad', 'Desde 1995 hasta hoy']);
+            fillMore('w_b03', ['Chequeo anual con exámenes de sangre en 2025, resultados normales']);
+        }
+        if ($('[data-ben]')) {
+            const b0 = $('[data-ben]').dataset.ben, vals = { nombre: 'Juan Carlos Pérez', nac: '2012-05-03', doc: '8-987-6543', nacion: 'Panameña', ocup: 'Estudiante', par: 'Hijo', pct: '100' };
+            Object.entries(vals).forEach(([k, v]) => setV(b0 + '_' + k, v));
+        }
         $$('.sf-f.bad, .sf-q.bad').forEach(e => e.classList.remove('bad'));
         show(STEPS.length - 1);
     }
@@ -1235,7 +1481,7 @@
     }
     if (typeof window.applyLanguage === 'function') { const o = window.applyLanguage; window.applyLanguage = function (l) { const r = o.apply(this, arguments); setLang(l); return r; }; }
     setLang(L);
-    show(0);
+    show(STEPS.findIndex((_, k) => active(k)));
     window.addEventListener('beforeunload', e => { if (!$('#sfDone').classList.contains('on') && (val('nombres') || val('apellidos'))) { e.preventDefault(); e.returnValue = ''; } });
     })();
     </script>
