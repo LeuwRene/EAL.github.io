@@ -522,6 +522,9 @@
     .sf-dot.on span{color:var(--n)}
     .sf-dot.done i{background:var(--g);color:var(--n)}
     .sf-dot.done span{color:#64748b}
+    .sf-dot.go{cursor:pointer}
+    .sf-dot.go:hover i{transform:scale(1.12);box-shadow:0 0 0 5px rgba(198,163,83,.25)}
+    .sf-dot.go:hover span{color:#002157}
     .sf-dot.skip{opacity:.35}
     @media(max-width:767px){.sf-steps{display:none!important}}
     .sf-bar{height:6px;background:#eef2f7;border-radius:6px;overflow:hidden}
@@ -817,7 +820,8 @@
         ['B02', 'Otras alteraciones de la salud', 'Other health conditions', '¿Ha tenido o tiene alguna alteración de su estado de salud que no haya sido mencionada en la sección A o en la primera pregunta de esta sección?', 'Have you had or do you currently have any impairment of your health not mentioned in Section A or in the first question of this section?', '', k => cond4(k, ['Describe la alteración de salud', 'Describe the health condition'])],
         ['B03', 'Exámenes físicos y diagnósticos', 'Physical examinations and diagnostic tests', '¿Ha tenido un examen físico, estudios diagnósticos o pruebas especializadas? Si responde Sí, especifique.', 'Have you had a physical examination, diagnostic studies or specialized tests? If Yes, specify.', '', k => txt(k + '_det', 'Especifica los exámenes, estudios o pruebas, la fecha y el resultado', 'Specify the examinations, studies or tests, the date and the result')]
     ];
-    const cards = list => list.map(([c, es, en, des, den, w, more]) => { const k = 'w_' + c.toLowerCase(); return mq(c, k, es, en, des, den, more ? more(k) : cond4(k), w); }).join('');
+    const wNum = c => String(c[0] === 'B' ? 22 + parseInt(c.slice(1), 10) : parseInt(c.slice(1), 10));
+    const cards = list => list.map(([c, es, en, des, den, w, more]) => { const k = 'w_' + c.toLowerCase(); return mq(wNum(c), k, es, en, des, den, more ? more(k) : cond4(k), w); }).join('');
 
     /* ---------------- PALIG ---------------- */
     const P_Q = [
@@ -845,7 +849,7 @@
         ['22', 'COVID-19: síntomas posteriores', 'COVID-19: post-infection symptoms', '¿Ha presentado o presenta síntomas posteriores a COVID-19, incluidos problemas pulmonares (falta de aire, problemas respiratorios, etc.), renales, hepáticos o cardíacos, cansancio o signos o síntomas neurológicos?', 'Have you had or do you currently have post-COVID-19 symptoms, including pulmonary problems (shortness of breath, breathing problems, etc.), kidney, liver or heart problems, fatigue, or neurological signs or symptoms?', '', k => txt(k + '_det', 'Describe los síntomas, desde cuándo y si recibe tratamiento', 'Describe the symptoms, since when and whether you receive treatment')],
         ['23', 'COVID-19: vacunación', 'COVID-19: vaccination', '¿Ha recibido el esquema completo de vacunación contra COVID-19?', 'Have you received the full COVID-19 vaccination series?', '', k => txt(k + '_det', 'Nombres de los vacunados, fechas y detalles, incluida cualquier reacción a la vacuna', 'Names of vaccinated individuals, dates and details, including any reaction to the vaccine')]
     ];
-    const pcards = list => list.map(([c, es, en, des, den, w, more]) => { const k = 'p_' + c; return mq(c, k, es, en, des, den, more ? more(k) : cond4(k), w); }).join('');
+    const pcards = list => list.map(([c, es, en, des, den, w, more]) => { const k = 'p_' + c; return mq(String(parseInt(c, 10)), k, es, en, des, den, more ? more(k) : cond4(k), w); }).join('');
     const YEARS = Array.from({ length: 16 }, (_, i) => String(new Date().getFullYear() - i)).map(y => [y, y, y]);
     let medN = 0;
     function medGroup() {
@@ -854,7 +858,8 @@
             ff(`p_med_nom${n}`, 'Nombre del medicamento', 'Medication name', 'Ej.: Losartán', 'e.g. Losartan'),
             ff(`p_med_mot${n}`, 'Motivo', 'Reason', 'Ej.: Presión alta', 'e.g. High blood pressure'),
             ff(`p_med_dos${n}`, 'Cantidad o dosis', 'Amount or dosage', 'Ej.: 50 mg', 'e.g. 50 mg'),
-            ff(`p_med_fre${n}`, 'Frecuencia', 'Frequency', 'Ej.: una vez al día', 'e.g. once a day'),
+            ff(`p_med_fre${n}`, 'Frecuencia', 'Frequency', '', '', { sel: [['diario', 'Diario', 'Daily'], ['semanal', 'Semanal', 'Weekly'], ['mensual', 'Mensual', 'Monthly'], ['otro', 'Otro', 'Other']] }),
+            ff(`p_med_freo${n}`, 'Indica la frecuencia', 'Specify the frequency', 'Ej.: solo cuando hay dolor', 'e.g. only when in pain', { showif: `p_med_fre${n}:otro` }),
             ff(`p_med_des${n}`, '¿Desde cuándo?', 'Since when?', 'Ej.: desde 2020', 'e.g. since 2020'))}</div>`;
     }
 
@@ -911,8 +916,8 @@
             ${fUnit('estatura', 'Estatura', 'Height', [['m', 'm', 'm'], ['pies', 'pies', 'feet']], 'Ej.: 1.70')}
             ${fUnit('peso', 'Peso', 'Weight', [['kg', 'kg', 'kg'], ['lb', 'lb', 'lb']], '70')}
           </div>
-          <p class="sf-group-t" ${t2('Otros seguros', 'Other insurance')}>Otros seguros</p>
-          ${fYN('otros_seguros', '¿Mantiene otras pólizas de seguro?', 'Do you currently have any other insurance policies?', { phEs: 'Indica la aseguradora, el tipo de póliza (vida, salud, etc.) y el monto asegurado', phEn: 'State the insurer, type of policy (life, health, etc.) and the insured amount' })}
+          <p class="sf-group-t" ${t2('Otros seguros de salud', 'Other health insurance')}>Otros seguros de salud</p>
+          ${fYN('otros_seguros', '¿Mantiene otras pólizas de seguro de salud?', 'Do you currently have any other health insurance policies?', { phEs: 'Indica la aseguradora, el plan y desde cuándo lo tienes', phEn: 'State the insurer, the plan and since when you have it' })}
           ${fYN('rechazo', '¿Alguna vez le han rechazado una solicitud de seguro de salud o de vida?', 'Has an application for health or life insurance ever been declined?', { phEs: 'Indica la aseguradora, el tipo de seguro, el año y el motivo del rechazo', phEn: 'State the insurer, type of insurance, year and reason it was declined' })}
           <p class="sf-group-t" ${t2('Perfil financiero', 'Financial profile')}>Perfil financiero</p>
           ${fTiles('ingreso', '¿Cuál es su ingreso anual aproximado?', 'What is your approximate annual income?', [['a', 'Menos de $10,000', 'Less than $10,000', 'fa-coins'], ['b', 'Entre $10,000 y $30,000', 'Between $10,000 and $30,000', 'fa-coins'], ['c', 'Entre $30,001 y $50,000', 'Between $30,001 and $50,000', 'fa-sack-dollar'], ['d', 'Más de $50,000', 'More than $50,000', 'fa-sack-dollar']], { full: 1 })}
@@ -925,14 +930,14 @@
         { id: 'p_hab', ic: 'fa-heart-pulse', es: 'Salud y hábitos', en: 'Health & habits', only: 'palig', med: 1,
           html: () => `<p class="sf-group-t" style="margin-top:0" ${t2('Médico y exámenes', 'Physician & examinations')}>Médico y exámenes</p>
           ${fYN('p_medico', '¿Tiene algún médico de cabecera?', 'Do you have a primary care physician?', { custom: grid(ff('p_medico_nom', 'Nombre del médico', 'Physician\u2019s name', 'Ej.: Dra. Ana Ruiz', 'e.g. Dr. Ana Ruiz'), ff('p_medico_esp', 'Especialidad', 'Specialty', 'Ej.: Medicina general', 'e.g. General medicine')) })}
-          ${fYN('p_examen', '¿Se ha realizado un examen rutinario y/o ginecológico?', 'Have you had a routine and/or gynecological examination?', { custom: grid(ff('p_examen_tipo', 'Tipo de examen', 'Type of examination', 'Chequeo general, chequeo ginecológico', 'General check-up, gynecological check-up'), ff('p_examen_ano', 'Año', 'Year', '', '', { sel: YEARS }), ff('p_examen_res', 'Resultado', 'Result', '', '', { sel: [['normal', 'Normal', 'Normal'], ['anormal', 'Anormal', 'Abnormal']] }), ff('p_examen_exp', 'Explica el resultado anormal', 'Explain the abnormal result', '¿Qué se encontró y qué indicó el médico?', 'What was found and what did the doctor advise?', { area: 1, showif: 'p_examen_res:anormal' })) })}
+          ${fYN('p_examen', '¿Se ha realizado un examen rutinario y/o ginecológico?', 'Have you had a routine and/or gynecological examination?', { custom: grid(ff('p_examen_tipo', 'Tipo de examen', 'Type of examination', '', '', { sel: [['general', 'Chequeo general', 'General check-up'], ['gine', 'Chequeo ginecológico', 'Gynecological check-up'], ['otro', 'Otro', 'Other']] }), ff('p_examen_otro', '¿Qué examen?', 'Which examination?', 'Ej.: Prueba de esfuerzo', 'e.g. Stress test', { showif: 'p_examen_tipo:otro' }), ff('p_examen_ano', 'Año', 'Year', '', '', { sel: YEARS }), ff('p_examen_res', 'Resultado', 'Result', '', '', { sel: [['normal', 'Normal', 'Normal'], ['anormal', 'Anormal', 'Abnormal']] }), ff('p_examen_exp', 'Explica el resultado anormal', 'Explain the abnormal result', '¿Qué se encontró y qué indicó el médico?', 'What was found and what did the doctor advise?', { area: 1, showif: 'p_examen_res:anormal' })) })}
           <p class="sf-group-t" data-when="F" ${t2('Historial de embarazo', 'Pregnancy history')}>Historial de embarazo</p>
-          ${fYN('p_emb_prev', '¿Ha estado embarazada anteriormente?', 'Have you been pregnant before?', { when: 'F', custom: grid(ff('p_emb_num', 'Número de embarazos', 'Number of pregnancies', 'Ej.: 2', 'e.g. 2', { num: 1 }), ff('p_emb_nat', 'Parto natural', 'Vaginal deliveries', '0', '0', { num: 1, value: 0 }), ff('p_emb_ces', 'Cesárea', 'Cesarean sections', '0', '0', { num: 1, value: 0 }), ff('p_emb_abo', 'Abortos', 'Miscarriages/abortions', '0', '0', { num: 1, value: 0 })) })}
+          ${fYN('p_emb_prev', '¿Ha estado embarazada anteriormente?', 'Have you been pregnant before?', { when: 'F', custom: grid(ff('p_emb_nat', 'Parto natural', 'Natural birth', '0', '0', { num: 1, value: 0 }), ff('p_emb_ces', 'Cesárea', 'Cesarean sections', '0', '0', { num: 1, value: 0 }), ff('p_emb_abo', 'Abortos', 'Miscarriages/abortions', '0', '0', { num: 1, value: 0 })) })}
           ${fYN('p_emb_act', '¿Está actualmente embarazada?', 'Are you currently pregnant?', { when: 'F', phEs: 'Indica las semanas de embarazo', phEn: 'State the weeks of pregnancy' })}
           ${fYN('p_emb_comp', '¿Tiene antecedentes de complicaciones del embarazo?', 'Do you have a history of pregnancy complications?', { when: 'F', phEs: 'Describe la complicación y en qué embarazo ocurrió', phEn: 'Describe the complication and in which pregnancy it occurred' })}
           <p class="sf-group-t" ${t2('Medicamentos y hábitos', 'Medication & habits')}>Medicamentos y hábitos</p>
           ${fYN('p_meds', '¿Toma actualmente algún medicamento?', 'Do you currently take any medication?', { custom: `<div data-reps>${medGroup()}</div><button type="button" class="sf-add" data-addmed><i class="fa-solid fa-plus"></i> <span ${t2('Agregar otro medicamento', 'Add another medication')}>Agregar otro medicamento</span></button>` })}
-          ${fYN('p_fuma', '¿Fuma actualmente?', 'Do you currently smoke?', { custom: grid(ff('p_fuma_cant', '¿Cuántos cigarrillos fuma al día?', 'How many cigarettes do you smoke per day?', 'Ej.: 5', 'e.g. 5', { num: 1 }), ff('p_fuma_desde', '¿Desde cuándo fuma?', 'Since when have you been smoking?', 'Ej.: desde los 20 años', 'e.g. since age 20')) })}
+          ${fYN('p_fuma', '¿Fuma o ha fumado?', 'Do you smoke or have you ever smoked?', { custom: grid(ff('p_fuma_cant', '¿Cuántos cigarrillos fuma o fumaba al día?', 'How many cigarettes do/did you smoke per day?', 'Ej.: 5', 'e.g. 5', { num: 1 }), ff('p_fuma_desde', '¿Desde cuándo fuma o cuánto tiempo fumó?', 'Since when, or for how long, have you smoked?', 'Ej.: desde los 20 años, o fumé 10 años y dejé en 2020', 'e.g. since age 20, or smoked 10 years and quit in 2020')) })}
           ${fYN('p_alc', '¿Consume bebidas alcohólicas?', 'Do you drink alcoholic beverages?', { custom: grid(ff('p_alc_cant', '¿Cuánto consume?', 'How much do you drink?', 'Ej.: 2 cervezas los fines de semana', 'e.g. 2 beers on weekends'), ff('p_alc_desde', '¿Desde cuándo consume alcohol?', 'Since when have you been drinking alcohol?', 'Ej.: desde los 18 años', 'e.g. since age 18')) })}` },
         { id: 'p_med1', ic: 'fa-stethoscope', es: 'Cuestionario (1/2)', en: 'Questionnaire (1/2)', only: 'palig', med: 1,
           html: () => baseQ('¿Alguna vez ha padecido o padece alguna de las siguientes condiciones? Si respondes Sí, completa los datos que se piden.', 'Have you ever had or do you currently have any of the following conditions? If you answer Yes, complete the requested details.') + pcards(P_Q.slice(0, 12)) },
@@ -952,7 +957,7 @@
           ${fYN('h_transf', '¿Ha(n) recibido transfusión(es) de sangre en los últimos cinco (5) años?', 'Have you received any blood transfusion(s) in the last five (5) years?', { phEs: 'Indica la fecha y el motivo de la transfusión', phEn: 'State the date and the reason for the transfusion' })}
           ${fYN('h_deporte', '¿Alguna de las personas a asegurar practica algún deporte, hobbie o pasatiempo?', 'Do any of the persons to be insured participate in any sport, hobby or leisure activity?', { phEs: 'Ej.: buceo, ciclismo, fútbol. Indica con qué frecuencia y si es a nivel competitivo', phEn: 'e.g. scuba diving, cycling, soccer. State how often and whether it is competitive' })}
           ${fYN('h_alcohol', '¿Consume(n) bebidas alcohólicas?', 'Do you consume alcoholic beverages?', { phEs: '¿Qué cantidad semanal? Ej.: 2 o 3 copas de vino por semana', phEn: 'How much per week? e.g. 2 or 3 glasses of wine per week' })}
-          ${fYN('h_fuma', '¿Mantiene(n) el hábito de fumar?', 'Do you currently smoke?', { custom: `<div class="sf-grid"><div class="sf-f" data-f="h_fuma_cant"><label class="l" for="f_h_fuma_cant"><span ${t2('Cantidad diaria', 'Amount per day')}>Cantidad diaria</span></label><input type="text" id="f_h_fuma_cant" name="h_fuma_cant" class="sf-in" ${ph2('Ej.: 5 cigarrillos al día', 'e.g. 5 cigarettes a day')}><p class="sf-err" ${ERR}></p></div><div class="sf-f" data-f="h_fuma_edad"><label class="l" for="f_h_fuma_edad"><span ${t2('¿Desde qué edad?', 'Age you started')}>¿Desde qué edad?</span></label><input type="number" min="5" max="100" id="f_h_fuma_edad" name="h_fuma_edad" class="sf-in" ${ph2('Ej.: 18', 'e.g. 18')}><p class="sf-err" ${ERR}></p></div></div>` })}
+          ${fYN('h_fuma', '¿Fuma(n) o ha(n) fumado?', 'Do you smoke or have you ever smoked?', { custom: `<div class="sf-grid"><div class="sf-f" data-f="h_fuma_cant"><label class="l" for="f_h_fuma_cant"><span ${t2('Cantidad diaria', 'Amount per day')}>Cantidad diaria</span></label><input type="text" id="f_h_fuma_cant" name="h_fuma_cant" class="sf-in" ${ph2('Ej.: 5 cigarrillos al día', 'e.g. 5 cigarettes a day')}><p class="sf-err" ${ERR}></p></div><div class="sf-f" data-f="h_fuma_edad"><label class="l" for="f_h_fuma_edad"><span ${t2('¿Desde qué edad?', 'Age you started')}>¿Desde qué edad?</span></label><input type="number" min="5" max="100" id="f_h_fuma_edad" name="h_fuma_edad" class="sf-in" ${ph2('Ej.: 18', 'e.g. 18')}><p class="sf-err" ${ERR}></p></div></div>` })}
           ${fYN('h_embarazo', '¿Alguna de las mujeres a incluir está embarazada?', 'Are any of the women to be included pregnant?', { when: 'F', phEs: 'Indica las semanas de embarazo y la fecha probable de parto', phEn: 'State the weeks of pregnancy and the expected due date' })}
           <div class="sf-q" data-q="h_parto" data-plain="1" data-when="F"><div class="sf-qt"><p><span ${t2('Indique la fecha del último parto o cesárea de las mujeres a incluir', 'Specify the date of the most recent delivery or cesarean section of the women to be included')}>Indique la fecha del último parto o cesárea de las mujeres a incluir</span></p></div><div class="sf-row mt-3" style="align-items:center;flex-wrap:wrap"><input type="date" id="f_h_parto" name="h_parto" class="sf-in" style="max-width:240px"><label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 cursor-pointer"><input type="checkbox" id="f_h_parto_na" name="h_parto_na" class="w-5 h-5" style="accent-color:#002157"> <span ${t2('No aplica', 'Not applicable')}>No aplica</span></label></div><p class="sf-err" ${t2('Indica la fecha o marca "No aplica"', 'Enter the date or check "Not applicable"')}></p></div>` },
         { id: 'salud2', ic: 'fa-stethoscope', es: 'Salud (2/2)', en: 'Health (2/2)', only: 'vumi', med: 1, subEs: '¿Padece(n) o ha(n) padecido alguna vez de alguna de estas condiciones?', subEn: 'Do you currently have or have you ever had any of these conditions?',
@@ -966,6 +971,7 @@
             <label class="sf-chk" data-chk="c1"><input type="checkbox" id="f_ok1"><span ${t2('Declaro que la información proporcionada es verdadera y completa, y entiendo que cualquier omisión o dato falso puede afectar la cobertura de mi póliza.', 'I declare that the information provided is true and complete, and I understand that any omission or false information may affect my policy coverage.')}>Declaro que la información proporcionada es verdadera y completa, y entiendo que cualquier omisión o dato falso puede afectar la cobertura de mi póliza.</span></label>
             <label class="sf-chk" data-chk="c2"><input type="checkbox" id="f_ok2"><span ${t2('Autorizo a EAL Corredor de Seguros a tratar mis datos personales y de salud para gestionar esta solicitud con la aseguradora, conforme a la Ley 81 de 2019 de Protección de Datos Personales de Panamá.', 'I authorize EAL Corredor de Seguros to process my personal and health data to manage this application with the insurer, in accordance with Panama\u2019s Law 81 of 2019 on Personal Data Protection.')}>Autorizo a EAL Corredor de Seguros a tratar mis datos personales y de salud para gestionar esta solicitud con la aseguradora, conforme a la Ley 81 de 2019 de Protección de Datos Personales de Panamá.</span></label>
           </div>
+          <p class="text-xs text-slate-500 mt-3"><a href="politica-de-privacidad.html" target="_blank" rel="noopener" class="underline text-eal-goldHover hover:text-eal-navy"><span ${t2('Lee nuestra Política de Privacidad y Protección de Datos Personales', 'Read our Privacy and Personal Data Protection Policy')}>Lee nuestra Política de Privacidad y Protección de Datos Personales</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
           <div class="sf-test" id="sfTest"></div>` }
     ];
 
@@ -1092,15 +1098,15 @@
     function needsDetail() { return insKey === 'vumi' && COND.some(([k]) => st.yn['c_' + k] === 'si'); }
 
     /* ---------- navegación ---------- */
-    let cur = 0;
+    let cur = 0, maxReached = 0;
     const active = i => !(STEPS[i].id === 'detalle' && !needsDetail()) && !(STEPS[i].only && ![].concat(STEPS[i].only).includes(insKey)) && !(STEPS[i].cond && !STEPS[i].cond());
     function show(i, back, noScroll) {
-        cur = i;
+        cur = i; maxReached = Math.max(maxReached, i);
         $$('.sf-step').forEach(s => s.classList.remove('on', 'back'));
         const s = $(`.sf-step[data-step="${i}"]`); s.classList.add('on'); if (back) s.classList.add('back');
         const act = STEPS.map((_, k) => active(k));
         const pos = act.slice(0, i + 1).filter(Boolean).length, tot = act.filter(Boolean).length;
-        $$('.sf-dot').forEach((d, k) => { d.classList.toggle('on', k === i); d.classList.toggle('done', k < i && act[k]); d.classList.toggle('skip', !act[k]); });
+        $$('.sf-dot').forEach((d, k) => { d.classList.toggle('on', k === i); d.classList.toggle('done', k !== i && k <= maxReached && act[k]); d.classList.toggle('skip', !act[k]); d.classList.toggle('go', k !== i && k <= maxReached && act[k]); d.title = k !== i && k <= maxReached && act[k] ? T('Ir a este paso', 'Go to this step') : ''; });
         $('#sfBar').style.width = Math.round((pos - 1) / (tot - 1) * 100) + '%';
         $('#sfStepName').textContent = T(STEPS[i].es, STEPS[i].en);
         $('#sfStepCnt').textContent = T('Paso', 'Step') + ' ' + pos + ' ' + T('de', 'of') + ' ' + tot;
@@ -1161,6 +1167,13 @@
         let n = cur + 1; while (n < STEPS.length && !active(n)) n++;
         show(n);
     };
+    $('#sfDots').addEventListener('click', e => {
+        const d = e.target.closest('.sf-dot'); if (!d) return;
+        const k = +d.dataset.dot;
+        if (k === cur || !active(k) || k > maxReached || $('#sfDone').classList.contains('on')) return;
+        if (k > cur && !validate(cur)) return;
+        show(k, k < cur);
+    });
     $('#sfPrev').onclick = () => { let n = cur - 1; while (n > 0 && !active(n)) n--; if (active(n)) show(n, true); };
     $$('.sf-chk input').forEach(c => c.addEventListener('change', () => c.closest('.sf-chk').classList.remove('bad')));
 
@@ -1203,7 +1216,7 @@
         ];
         const prof = [
             [E ? 'Height' : 'Estatura', m.h], [E ? 'Weight' : 'Peso', m.w],
-            [E ? 'Other insurance policies' : '¿Mantiene otras pólizas?', yn('otros_seguros', lang) + (st.yn.otros_seguros === 'si' ? ': ' + val('otros_seguros_det') : '')],
+            [E ? 'Other health insurance policies' : '¿Mantiene otras pólizas de salud?', yn('otros_seguros', lang) + (st.yn.otros_seguros === 'si' ? ': ' + val('otros_seguros_det') : '')],
             [E ? 'Ever declined for health/life insurance' : '¿Le han rechazado una solicitud de salud o vida?', yn('rechazo', lang) + (st.yn.rechazo === 'si' ? ': ' + val('rechazo_det') : '')],
             [E ? 'Approximate annual income' : 'Ingreso anual aproximado', O.ingreso[st.tiles.ingreso] || ''],
             [E ? 'Country where income taxes are paid' : 'País donde tributa sus ingresos', val('pais_trib') ? cName(val('pais_trib'), lang) : ''],
@@ -1416,7 +1429,7 @@
         setV('dir_res', 'Panamá, Costa del Este, PH Torre Azul, apartamento 12B'); setV('dir_trab', 'Calle 50, Torre Global Bank, piso 20');
         setV('email', 'maria.perez@correo.com'); $('#f_tel_cod').value = '+507'; setV('tel', '6123-4567');
         setV('estatura', '1.65'); $('[data-unit="peso"] button[data-v="lb"]').click(); setV('peso', '140');
-        ans('otros_seguros', 'si'); setV('otros_seguros_det', 'Seguro de vida con ASSA por $100,000');
+        ans('otros_seguros', 'si'); setV('otros_seguros_det', 'Seguro de salud colectivo de mi empresa con ASSA, desde 2022');
         ans('rechazo', 'no'); tile('ingreso', 'c'); setV('pais_trib', 'PA'); ans('pep', 'no');
         const fams = $$('[data-fam]');
         while (fams.length < 3) { famCard('hermano', true); fams.push($$('[data-fam]').pop()); }
@@ -1437,9 +1450,9 @@
         STEPS.forEach((s0, i) => { if (!s0.med || !active(i) || s0.id === 'salud1' || s0.id === 'salud2') return; $$(`.sf-step[data-id="${s0.id}"] .sf-q`).filter(q => shown(q) && !q.dataset.plain).forEach(q => setYN(q, q.dataset.trigger === 'no' ? 'si' : 'no')); });
         if (insKey === 'palig') {
             fillMore('p_medico', ['Dra. Ana Ruiz', 'Medicina general']);
-            fillMore('p_examen', ['Chequeo ginecológico', String(new Date().getFullYear() - 1), 'normal']);
-            fillMore('p_emb_prev', ['2', '1', '1', '0']);
-            fillMore('p_meds', ['Loratadina', 'Rinitis alérgica', '10 mg', 'Una vez al día, en temporada', 'Desde 2019']);
+            fillMore('p_examen', ['gine', String(new Date().getFullYear() - 1), 'normal']);
+            fillMore('p_emb_prev', ['1', '1', '0']);
+            fillMore('p_meds', ['Loratadina', 'Rinitis alérgica', '10 mg', 'diario', 'Desde 2019']);
             fillMore('p_alc', ['1 o 2 copas de vino los fines de semana', 'Desde los 21 años']);
             fillMore('p_04', ['Rinitis alérgica', 'Marzo 2019', 'Loratadina 10 mg/día en temporada', 'Desde 2019']);
             fillMore('p_23', ['María José Pérez: esquema completo (2 dosis Pfizer, 2021), sin reacciones']);
@@ -1562,6 +1575,7 @@
 
             <div class="pt-6 border-t border-white/10 text-center text-xs text-slate-400">
                 <p data-i18n="footer.copy">© 2026 EAL Corredor de Seguros. Todos los derechos reservados.</p>
+                <p class="mt-2"><a href="politica-de-privacidad.html" class="text-eal-gold underline underline-offset-2 hover:text-white transition" data-i18n="footer.privacy">Política de Privacidad y Protección de Datos Personales</a></p>
             </div>
         </div>
     </footer>
@@ -1571,7 +1585,7 @@
         const i18n = {
             "es": {
                 "topbar.book": "RESERVAR REUNIÓN",
-                "nav.subtitle": "Corredor de Seguros", "nav.apply": "APLICA A TU SEGURO", "seo.h1": "— reclamos de seguros en Panamá", "pay.go": "Pagar en línea", "pay.title": "Paga tu póliza en línea", "cs.pay": "Paga tu póliza", "support.title": "Contacta a tu aseguradora", "support.legend": "Teléfono / WhatsApp", "cs.review": "Déjanos tu reseña", "nav.home": "INICIO",
+                "nav.subtitle": "Corredor de Seguros", "footer.privacy": "Política de Privacidad y Protección de Datos Personales", "nav.apply": "APLICA A TU SEGURO", "seo.h1": "— reclamos de seguros en Panamá", "pay.go": "Pagar en línea", "pay.title": "Paga tu póliza en línea", "cs.pay": "Paga tu póliza", "support.title": "Contacta a tu aseguradora", "support.legend": "Teléfono / WhatsApp", "cs.review": "Déjanos tu reseña", "nav.home": "INICIO",
                 "nav.products": "PLANES",
                 "nav.about": "SOBRE NOSOTROS",
                 "nav.customerService": "Atención al cliente",
@@ -1639,7 +1653,7 @@
             },
             "en": {
                 "topbar.book": "BOOK A MEETING",
-                "nav.subtitle": "Insurance Broker", "nav.apply": "APPLY FOR INSURANCE", "seo.h1": "— insurance claims in Panama", "pay.go": "Pay online", "pay.title": "Pay your policy online", "cs.pay": "Pay your policy", "support.title": "Contact your insurance company", "support.legend": "Phone / WhatsApp", "cs.review": "Leave a Review", "nav.home": "HOME",
+                "nav.subtitle": "Insurance Broker", "footer.privacy": "Privacy and Personal Data Protection Policy", "nav.apply": "APPLY FOR INSURANCE", "seo.h1": "— insurance claims in Panama", "pay.go": "Pay online", "pay.title": "Pay your policy online", "cs.pay": "Pay your policy", "support.title": "Contact your insurance company", "support.legend": "Phone / WhatsApp", "cs.review": "Leave a Review", "nav.home": "HOME",
                 "nav.products": "PLANS",
                 "nav.about": "ABOUT US",
                 "nav.customerService": "Customer Service",
