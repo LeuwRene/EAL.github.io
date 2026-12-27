@@ -1,26 +1,54 @@
 CÓDIGO PARA ENVIAR LAS SOLICITUDES AL CORREO DE EDUARDO (Google Apps Script)
 =============================================================================
-Se instala UNA sola vez, con la cuenta de Google desde la que se enviarán los correos.
+Se instala UNA sola vez, con la cuenta notificaciones@ealseguros.com (Google Workspace).
+Es importante usar ESA cuenta: la Política de Privacidad dice que los correos salen
+desde notificaciones@ealseguros.com.
 
-1. Entra a https://script.google.com con esa cuenta y crea un "Proyecto nuevo".
+1. Entra a https://script.google.com con notificaciones@ealseguros.com y crea un "Proyecto nuevo".
 2. Borra lo que aparece y pega TODO el código de abajo. Guarda.
-3. Arriba a la derecha: Implementar > Nueva implementación > Tipo: "Aplicación web".
-     - Ejecutar como: Yo
+3. (Opcional) Para archivar cada PDF en Google Drive: crea una carpeta en el Drive
+   corporativo, ábrela y copia el código que aparece al final de la dirección
+   (https://drive.google.com/drive/folders/ESTE_CODIGO). Pégalo en CARPETA_DRIVE.
+   Si lo dejas vacío, solo se envía el correo.
+4. Arriba a la derecha: Implementar > Nueva implementación > Tipo: "Aplicación web".
+     - Ejecutar como: Yo (notificaciones@ealseguros.com)
      - Quién tiene acceso: Cualquier usuario
    Pulsa Implementar y autoriza los permisos.
-4. Copia la "URL de la aplicación web" (termina en /exec) y pásamela.
-   Yo la pongo en el formulario (ENVIO_URL) y desde ese momento cada solicitud llega
-   por correo con el PDF adjunto.
+5. Copia la "URL de la aplicación web" (termina en /exec) y pásamela.
+   Yo la pongo en el formulario (ENVIO_URL). El formulario solo muestra
+   "¡Solicitud enviada!" cuando este script confirma que procesó la solicitud.
+
+Qué hace con cada solicitud:
+  - Registra la fecha y hora de RECEPCIÓN en el servidor (hora de Panamá), como
+    evidencia adicional a la que trae el PDF desde el navegador.
+  - Envía el correo a Eduardo con el PDF adjunto y el registro de consentimiento.
+  - Si hay CARPETA_DRIVE, guarda el PDF y un archivo de texto con la evidencia.
+  - Responde al formulario {ok:true} solo si todo salió bien.
 
 ----------------------------- CÓDIGO -----------------------------
 
 const CORREO_EDUARDO = 'eduardo.lemos@ealseguros.com';
+const CARPETA_DRIVE = '';   // opcional: código de la carpeta de Google Drive
 
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
-    const pdf = Utilities.newBlob(Utilities.base64Decode(d.pdf), 'application/pdf', d.archivo || 'Solicitud.pdf');
-    const asunto = 'Nueva solicitud: ' + (d.tipo || 'Seguro') + ' · ' + (d.aseguradora || '') + ' · ' + (d.nombre || '');
+    if (!d.pdf) throw new Error('La solicitud no trae el PDF');
+    const recibido = Utilities.formatDate(new Date(), 'America/Panama', "dd/MM/yyyy HH:mm:ss '(hora de Panamá, UTC-05:00)'");
+    const archivo = d.archivo || 'Solicitud.pdf';
+    const pdf = Utilities.newBlob(Utilities.base64Decode(d.pdf), 'application/pdf', archivo);
+
+    const evidencia =
+      'REGISTRO DE CONSENTIMIENTO INFORMADO\n' +
+      'Identificador de la solicitud: ' + (d.id || '') + '\n' +
+      'Solicitante: ' + (d.nombre || '') + '\n' +
+      'Consentimientos confirmados en el navegador: ' + (d.consentimiento || '') + '\n' +
+      'Declaración de veracidad confirmada: ' + (d.veracidad || '') + '\n' +
+      'Idioma utilizado: ' + (d.idioma === 'en' ? 'Inglés' : 'Español') + '\n' +
+      'Versión de las políticas: ' + (d.politicas || '') + '\n' +
+      'Recibida en el servidor (Google Apps Script): ' + recibido + '\n';
+
+    const asunto = 'Nueva solicitud ' + (d.id || '') + ': ' + (d.tipo || 'Seguro') + ' · ' + (d.aseguradora || '') + ' · ' + (d.nombre || '');
     const cuerpo =
       'Hola Eduardo,\n\nLlegó una nueva solicitud desde www.ealseguros.com.\n\n' +
       'Tipo de seguro: ' + (d.tipo || '') + '\n' +
@@ -28,9 +56,17 @@ function doPost(e) {
       'Cliente: ' + (d.nombre || '') + '\n' +
       'Correo: ' + (d.correo || '') + '\n' +
       'Celular: ' + (d.telefono || '') + '\n\n' +
-      'Adjunto encontrarás el PDF con toda la información.';
+      evidencia + '\n' +
+      'Adjunto encontrarás el PDF con toda la información (incluye el registro completo de consentimiento).';
+
+    if (CARPETA_DRIVE) {
+      const carpeta = DriveApp.getFolderById(CARPETA_DRIVE);
+      carpeta.createFile(pdf.copyBlob());
+      carpeta.createFile((d.id || archivo) + '_evidencia.txt', evidencia, MimeType.PLAIN_TEXT);
+    }
+
     MailApp.sendEmail({ to: CORREO_EDUARDO, subject: asunto, body: cuerpo, attachments: [pdf], replyTo: d.correo || CORREO_EDUARDO, name: 'EAL Seguros - Formulario web' });
-    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, id: d.id || '', recibido: recibido })).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
   }
