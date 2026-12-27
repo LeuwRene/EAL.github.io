@@ -899,15 +899,9 @@
         ['k1', 'Términos y privacidad', 'Terms and privacy',
          'Confirmo que he leído la Política de Privacidad y Protección de Datos Personales y acepto los Términos y Condiciones de Uso.',
          'I confirm that I have read the Privacy and Personal Data Protection Policy and accept the Terms and Conditions of Use.'],
-        ['k2', 'Tratamiento de datos personales', 'Processing of personal data',
-         'Autorizo expresamente a EAL Corredor de Seguros a recopilar, procesar y conservar mis datos personales para brindarme asesoría, preparar y gestionar mi solicitud de seguro, conforme a su Política de Privacidad.',
-         'I expressly authorize EAL Insurance Broker to collect, process and retain my personal data for the purposes of providing insurance advice, preparing and managing my insurance application, in accordance with its Privacy Policy.'],
-        ['k3', 'Tratamiento de datos sensibles de salud', 'Processing of sensitive health data',
-         'Autorizo expresamente a EAL Corredor de Seguros a recopilar, procesar y conservar mis datos médicos y antecedentes de salud para brindarme asesoría y preparar mi solicitud de seguro.',
-         'I expressly authorize EAL Insurance Broker to collect, process and retain my medical information and health history for the purposes of providing insurance advice and preparing my insurance application.'],
-        ['k4', 'Procesamiento y transferencia de datos', 'Data processing and transfer',
-         'Autorizo el procesamiento y la transmisión de los datos personales y médicos que proporcione mediante los servicios tecnológicos de Google utilizados por EAL Corredor de Seguros, exclusivamente para las finalidades informadas.',
-         'I authorize the processing and transmission of the personal and medical information I provide through the Google technology services used by EAL Insurance Broker, solely for the stated purposes.']
+        ['k2', 'Tratamiento y transmisión de datos personales y de salud', 'Processing and transmission of personal and health data',
+         'Autorizo expresamente a EAL Corredor de Seguros a recopilar, procesar, conservar y transmitir mis datos personales, incluidos mis datos sensibles de salud y antecedentes médicos, mediante los servicios tecnológicos de Google utilizados por EAL Corredor de Seguros, exclusivamente para brindarme asesoría, preparar y gestionar mi solicitud de seguro, conforme a su Política de Privacidad.',
+         'I expressly authorize EAL Insurance Broker to collect, process, retain, and transmit my personal data, including sensitive health data and medical history, through the Google technology services used by EAL Insurance Broker, solely for the purposes of providing insurance advice, preparing and managing my insurance application, in accordance with its Privacy Policy.']
     ];
     const VERAZ = ['Declaro que la información proporcionada es verdadera y completa según mi leal saber y entender.', 'I declare that the information provided is true and complete to the best of my knowledge and belief.'];
     const LNK = (href, es, en) => `<a href="${href}" target="_blank" rel="noopener" ${t2(es, en)}>${esc(es)}</a>`;
@@ -919,19 +913,18 @@
     const fmtPanama = (d, lang) => { const o = panamaNow(d); return `${o.day}/${o.month}/${o.year} ${o.hour}:${o.minute}:${o.second} (${lang === 'en' ? 'Panama time, UTC-05:00' : 'hora de Panamá, UTC-05:00'})`; };
     const APP_ID = (() => { const o = panamaNow(); const r = (crypto && crypto.getRandomValues ? [...crypto.getRandomValues(new Uint8Array(3))].map(b => b.toString(16).padStart(2, '0')).join('') : Math.random().toString(16).slice(2, 8)).toUpperCase(); return `EAL-SAL-${o.year}${o.month}${o.day}-${o.hour}${o.minute}${o.second}-${r}`; })();
     let consentAt = null, consentLang = null, verazAt = null;
-    const consentOk = () => !!val('cons_nombre') && CONS.every(([k]) => $('#f_' + k) && $('#f_' + k).checked);
+    const consentOk = () => !!val('cons_nombres') && !!val('cons_apellidos') && CONS.every(([k]) => $('#f_' + k) && $('#f_' + k).checked);
 
     const STEPS = [
-        { id: 'consent', ic: 'fa-shield-halved', es: 'Consentimiento', en: 'Consent',
-          html: () => `<h3 class="font-serif text-xl sm:text-2xl font-bold text-eal-navy -mt-2 mb-5" ${t2('Consentimiento informado y protección de datos personales', 'Informed Consent and Personal Data Protection')}>Consentimiento informado y protección de datos personales</h3>
-          <div class="sf-notice">
-            <p ${t2('Este formulario tiene como finalidad recopilar la información necesaria para que EAL Corredor de Seguros pueda brindarle asesoría y preparar su solicitud de seguro.', 'This form is intended to collect the information necessary for EAL Insurance Broker to provide insurance advice and prepare your insurance application.')}>Este formulario tiene como finalidad recopilar la información necesaria para que EAL Corredor de Seguros pueda brindarle asesoría y preparar su solicitud de seguro.</p>
-            <p ${t2('La información será procesada mediante nuestros servicios tecnológicos de Google, enviada a nuestro correo corporativo y conservada conforme a nuestra Política de Privacidad y Protección de Datos Personales.', 'Your information will be processed through our Google technology services, sent to our corporate email address and retained in accordance with our Privacy and Personal Data Protection Policy.')}>La información será procesada mediante nuestros servicios tecnológicos de Google, enviada a nuestro correo corporativo y conservada conforme a nuestra Política de Privacidad y Protección de Datos Personales.</p>
-            <p ${t2('Completar este formulario no constituye la contratación de una póliza ni garantiza la aceptación del riesgo o el inicio de cobertura. Posteriormente, deberá revisar y firmar el formulario oficial de la aseguradora.', 'Completing this form does not constitute the purchase of an insurance policy or guarantee acceptance, approval or the commencement of coverage. You will subsequently be required to review and sign the insurer\u2019s official application form.')}>Completar este formulario no constituye la contratación de una póliza ni garantiza la aceptación del riesgo o el inicio de cobertura. Posteriormente, deberá revisar y firmar el formulario oficial de la aseguradora.</p>
+        { id: 'consent', ic: 'fa-shield-halved', es: 'Consentimiento', en: 'Consent', hEs: 'Consentimiento informado y protección de datos personales', hEn: 'Informed Consent and Personal Data Protection',
+          html: () => `<div class="sf-notice">
+            <p ${t2('Este formulario permite a EAL Corredor de Seguros brindarle asesoría y preparar su solicitud de seguro. Sus datos serán tratados conforme a nuestra Política de Privacidad.', 'This form allows EAL Insurance Broker to provide insurance advice and prepare your insurance application. Your data will be processed in accordance with our Privacy Policy.')}>Este formulario permite a EAL Corredor de Seguros brindarle asesoría y preparar su solicitud de seguro. Sus datos serán tratados conforme a nuestra Política de Privacidad.</p>
+            <p ${t2('Completar este formulario no implica la contratación de una póliza ni garantiza su aprobación o cobertura. Posteriormente, deberá revisar y firmar el formulario oficial de la aseguradora.', 'Completing this form does not constitute the purchase of an insurance policy or guarantee approval or coverage. You will subsequently be required to review and sign the insurer\u2019s official application form.')}>Completar este formulario no implica la contratación de una póliza ni garantiza su aprobación o cobertura. Posteriormente, deberá revisar y firmar el formulario oficial de la aseguradora.</p>
           </div>
           <div class="sf-grid mt-6">
-            ${fText('cons_nombre', 'Nombre completo del solicitante', 'Applicant\u2019s full name', 'Ej.: María José Pérez González', 'e.g. Mary Jane Smith Johnson', { extra: 'autocomplete="name"' })}
-            <div class="sf-f"><label class="l"><span ${t2('Fecha y hora', 'Date and time')}>Fecha y hora</span></label><div class="sf-clock" aria-live="off"><i class="fa-regular fa-clock"></i><span id="sfClock"></span></div></div>
+            ${fText('cons_nombres', 'Nombre(s) del solicitante', 'Applicant\u2019s given name(s)', 'Ej.: María José', 'e.g. Mary Jane', { extra: 'autocomplete="given-name"' })}
+            ${fText('cons_apellidos', 'Apellido(s) del solicitante', 'Applicant\u2019s last name(s)', 'Ej.: Pérez González', 'e.g. Smith Johnson', { extra: 'autocomplete="family-name"' })}
+            <div class="sf-f full"><label class="l"><span ${t2('Fecha y hora', 'Date and time')}>Fecha y hora</span></label><div class="sf-clock" aria-live="off"><i class="fa-regular fa-clock"></i><span id="sfClock"></span></div></div>
           </div>
           <div class="mt-6">
             ${CONS.map(c => `<label class="sf-chk" data-chk="${c[0]}"><input type="checkbox" id="f_${c[0]}"><span>${consLabel(c)}</span></label>`).join('')}
@@ -1027,7 +1020,7 @@
 
     /* ---------- construir pasos ---------- */
     const form = $('#sfForm');
-    form.innerHTML = STEPS.map((s, i) => `<div class="sf-step" data-step="${i}" data-id="${s.id}"><div class="sf-h"><div class="ic"><i class="fa-solid ${s.ic}"></i></div><h2 ${t2(s.es, s.en)}>${esc(s.es)}</h2></div><div class="mt-6"></div>${s.html()}</div>`).join('') +
+    form.innerHTML = STEPS.map((s, i) => `<div class="sf-step" data-step="${i}" data-id="${s.id}"><div class="sf-h"><div class="ic"><i class="fa-solid ${s.ic}"></i></div><h2 ${t2(s.hEs || s.es, s.hEn || s.en)}>${esc(s.hEs || s.es)}</h2></div><div class="mt-6"></div>${s.html()}</div>`).join('') +
         `<div class="sf-nav" id="sfNav"><button type="button" class="sf-btn sec" id="sfPrev"><i class="fa-solid fa-arrow-left"></i> <span ${t2('Atrás', 'Back')}>Atrás</span></button><span class="sf-cnt hidden sm:inline" id="sfCnt"></span><button type="button" class="sf-btn pri" id="sfNext"><span id="sfNextTxt" ${t2('Continuar', 'Continue')}>Continuar</span> <i class="fa-solid fa-arrow-right" id="sfNextIc"></i></button></div>` +
         `<div class="sf-step" data-step="done" id="sfDone"><div class="sf-done"><div class="big"><i class="fa-solid fa-check"></i></div><h2 class="font-serif text-3xl font-bold text-eal-navy" ${t2('¡Solicitud enviada!', 'Application sent!')}>¡Solicitud enviada!</h2><p class="text-slate-600 mt-3 max-w-lg mx-auto" ${t2('Gracias por confiar en nosotros. Eduardo revisará tu información y te contactará muy pronto para continuar con tu solicitud.', 'Thank you for trusting us. Eduardo will review your information and contact you very soon to continue with your application.')}>Gracias por confiar en nosotros. Eduardo revisará tu información y te contactará muy pronto para continuar con tu solicitud.</p><div class="flex flex-wrap justify-center gap-3 mt-7"><button type="button" class="sf-btn sec" id="sfDl"><i class="fa-solid fa-file-pdf"></i> <span ${t2('Descargar mi copia (PDF)', 'Download my copy (PDF)')}>Descargar mi copia (PDF)</span></button><a class="sf-btn pri" href="https://wa.me/50767920669" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp text-lg"></i> <span ${t2('Escribir a Eduardo', 'Message Eduardo')}>Escribir a Eduardo</span></a></div><div class="sf-test" id="sfTest2"></div></div></div>`;
     $('#sfDots').innerHTML = STEPS.map((s, i) => `<div class="sf-dot" data-dot="${i}" ${s.only && ![].concat(s.only).includes(insKey) ? 'style="display:none"' : ''}><i class="fa-solid ${s.ic}"></i><span ${t2(s.es, s.en)}>${esc(s.es)}</span></div>`).join('');
@@ -1219,16 +1212,9 @@
         const id = STEPS[cur] && STEPS[cur].id;
         $('#sfNext').disabled = id === 'consent' ? !consentOk() : id === 'enviar' ? !$('#f_ok1').checked : false;
     }
-    function splitName(full) {
-        const w = full.trim().split(/\s+/).filter(Boolean);
-        if (w.length < 2) return [w.join(' '), ''];
-        const n = w.length >= 4 ? 2 : 1;
-        return [w.slice(0, n).join(' '), w.slice(n).join(' ')];
-    }
     let autoNames = ['', ''];
     function autofillNames() {
-        const [n, a] = splitName(val('cons_nombre'));
-        [['nombres', n, 0], ['apellidos', a, 1]].forEach(([k, v, i]) => { const el = $('#f_' + k); if (el && (!el.value || el.value === autoNames[i])) { el.value = v; autoNames[i] = v; } });
+        [['nombres', val('cons_nombres'), 0], ['apellidos', val('cons_apellidos'), 1]].forEach(([k, v, i]) => { const el = $('#f_' + k); if (el && (!el.value || el.value === autoNames[i])) { el.value = v; autoNames[i] = v; } });
     }
     const tick = () => { const c = $('#sfClock'); if (c) c.textContent = fmtPanama(new Date(), L); };
     tick(); setInterval(tick, 1000);
@@ -1451,7 +1437,7 @@
         kv([['Texto aceptado', VERAZ[consentLang === 'en' ? 1 : 0]], ['Casilla marcada', 'Sí'], ['Fecha y hora', fmtPanama(verazAt || now, 'es')]]);
         section('Registro de consentimiento informado / Informed Consent Record');
         const cl = consentLang || L, E2 = cl === 'en';
-        kv([['Identificador único de la solicitud', APP_ID], ['Nombre completo del solicitante', val('cons_nombre')], ['Fecha y hora de los consentimientos', fmtPanama(consentAt || now, 'es')],
+        kv([['Identificador único de la solicitud', APP_ID], ['Nombre completo del solicitante', (val('cons_nombres') + ' ' + val('cons_apellidos')).trim()], ['Fecha y hora de los consentimientos', fmtPanama(consentAt || now, 'es')],
             ['Idioma utilizado', E2 ? 'Inglés (English)' : 'Español'], ['Versión de las políticas aceptadas', E2 ? POL_VER_EN : POL_VER],
             ['Aviso introductorio', E2 ? 'Mostrado en inglés antes de las casillas' : 'Mostrado en español antes de las casillas']]);
         CONS.forEach(([k, tes, ten, es, en], i) => kv([[`Casilla ${i + 1}: ${tes}`, (E2 ? en : es)], ['Confirmación', $('#f_' + k).checked ? 'Marcada por el solicitante (Sí)' : 'No marcada']]));
@@ -1475,7 +1461,7 @@
             lastPdf = await makePdf();
             if (ENVIO_URL) {
                 const r = await fetch(ENVIO_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
-                    tipo: 'Seguro de Salud', aseguradora: INS.name, id: APP_ID, nombre: val('cons_nombre') || (val('nombres') + ' ' + val('apellidos')).trim(), correo: val('email'), telefono: `${$('#f_tel_cod').value} ${val('tel')}`,
+                    tipo: 'Seguro de Salud', aseguradora: INS.name, id: APP_ID, nombre: (val('cons_nombres') + ' ' + val('cons_apellidos')).trim(), correo: val('email'), telefono: `${$('#f_tel_cod').value} ${val('tel')}`,
                     idioma: consentLang || L, consentimiento: consentAt ? fmtPanama(consentAt, 'es') : '', veracidad: verazAt ? fmtPanama(verazAt, 'es') : '', politicas: POL_VER,
                     archivo: fileName(), pdf: b64(lastPdf) }) });
                 const res = await r.json().catch(() => ({}));
@@ -1507,7 +1493,7 @@
         const ans = (k, v) => { const q = $(`[data-q="${k}"]`); if (q) setYN(q, v); };
         const sel = (el, v) => { if (!el) return; el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
         const fillMore = (k, vals) => { const q = $(`[data-q="${k}"]`); if (!q) return; setYN(q, q.dataset.trigger); $$('input, textarea, select', $('.sf-more', q)).filter(x => shown(x)).forEach((x, i) => { if (vals[i] == null) return; if (x.tagName === 'SELECT') sel(x, vals[i]); else { x.value = vals[i]; } }); };
-        setV('cons_nombre', 'María José Pérez González'); CONS.forEach(([k]) => { $('#f_' + k).checked = true; }); consentAt = new Date(); consentLang = L; autofillNames();
+        setV('cons_nombres', 'María José'); setV('cons_apellidos', 'Pérez González'); CONS.forEach(([k]) => { $('#f_' + k).checked = true; }); consentAt = new Date(); consentLang = L; autofillNames();
         $('#f_ok1').checked = true; verazAt = new Date();
         if (insKey === 'vumi') { tile('plan', 'access'); tile('deducible', '2000'); }
         if (insKey === 'palig') { tile('plan', 'healthtrust'); tile('deducible', '700'); fillMore('p_nacs', ['Estadounidense']); }
@@ -1586,7 +1572,7 @@
     if (typeof window.applyLanguage === 'function') { const o = window.applyLanguage; window.applyLanguage = function (l) { const r = o.apply(this, arguments); setLang(l); return r; }; }
     setLang(L);
     show(STEPS.findIndex((_, k) => active(k)));
-    window.addEventListener('beforeunload', e => { if (!$('#sfDone').classList.contains('on') && (val('nombres') || val('apellidos') || val('cons_nombre'))) { e.preventDefault(); e.returnValue = ''; } });
+    window.addEventListener('beforeunload', e => { if (!$('#sfDone').classList.contains('on') && (val('nombres') || val('apellidos') || val('cons_nombres') || val('cons_apellidos'))) { e.preventDefault(); e.returnValue = ''; } });
     })();
     </script>
 
