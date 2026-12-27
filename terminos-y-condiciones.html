@@ -224,6 +224,74 @@
         .pp .pp-upd{display:inline-block;background:#FBF3DF;color:#A98A42;font-weight:700;font-size:.8rem;padding:.35rem .9rem;border-radius:999px;margin:0 0 .5rem;text-align:left}
         .pp .pp-note{margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.82rem;color:#64748b;text-align:left}
     </style>
+    <style id="eal-mobile">
+        /* ===== Ajustes para celular (pantallas de hasta 639 px) ===== */
+        @media (max-width: 639px) {
+            /* secciones: sin altura de pantalla completa y con menos espacio arriba/abajo */
+            section[class*="min-h-[calc(100vh"], section.min-h-screen { min-height: 0 !important; }
+            section.py-12 { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+            section.py-14, section.py-16, section.py-20, section.py-24 { padding-top: 2.25rem !important; padding-bottom: 2.25rem !important; }
+            section.pt-16, section.pt-20, section.pt-24 { padding-top: 2.25rem !important; }
+            section.pb-16, section.pb-20, section.pb-24 { padding-bottom: 2.25rem !important; }
+            /* títulos */
+            h1.text-4xl, h1.text-5xl, h1.text-6xl { font-size: 2rem !important; line-height: 1.15 !important; }
+            h2.text-4xl, h2.text-5xl { font-size: 1.75rem !important; line-height: 1.2 !important; }
+            h2.text-3xl, h3.text-3xl, h4.text-3xl { font-size: 1.55rem !important; line-height: 1.2 !important; }
+            h2.text-2xl, h3.text-2xl, h4.text-2xl { font-size: 1.3rem !important; line-height: 1.25 !important; }
+            h3.text-xl, h4.text-xl { font-size: 1.1rem !important; }
+            /* márgenes, separaciones y rellenos grandes */
+            section .mb-16, section .mb-12 { margin-bottom: 1.75rem !important; }
+            section .mb-10 { margin-bottom: 1.5rem !important; }
+            section .mt-16, section .mt-12 { margin-top: 1.75rem !important; }
+            section .mt-10 { margin-top: 1.5rem !important; }
+            section .gap-12, section .gap-10, section .gap-8 { gap: 1rem !important; }
+            section .gap-6 { gap: .875rem !important; }
+            section .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem !important; }
+            section .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem !important; }
+            section .p-10, section .p-8 { padding: 1.25rem !important; }
+            section .p-6 { padding: 1rem !important; }
+            section .px-8.py-4 { padding: .85rem 1.25rem !important; }
+            /* "Ventajas de asegurar con EAL": 2 por fila */
+            section.border-y .grid.grid-cols-1.sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .75rem !important; }
+            section.border-y .grid.grid-cols-1.sm\:grid-cols-2 > div { padding: .9rem .6rem !important; }
+            section.border-y .grid.grid-cols-1.sm\:grid-cols-2 > div > div:first-child { width: 2.5rem !important; height: 2.5rem !important; margin-bottom: .6rem !important; font-size: 1rem !important; }
+            /* tarjetas "¿Por qué elegir EAL?" (inicio) */
+            #nosotros article { height: auto !important; min-height: 0 !important; }
+            #nosotros article > div.absolute.bottom-0 { position: relative !important; padding: 4.5rem 1.1rem 1.25rem !important; }
+            #nosotros article > span.absolute { top: .9rem !important; }
+            #nosotros article > span.absolute.left-5 { left: .9rem !important; width: 2.5rem !important; height: 2.5rem !important; font-size: 1.05rem !important; }
+            #nosotros article > span.absolute.right-5 { right: .9rem !important; width: 2.25rem !important; height: 2.25rem !important; }
+            #nosotros article p { margin-top: .5rem !important; }
+            /* tarjetas con foto decorativa (reclamos) y botones grandes (redes) */
+            section .group.relative.overflow-hidden.h-72 { height: 9.5rem !important; }
+            section button.group.relative.h-80 { height: 10rem !important; }
+            /* logos de aseguradoras (paga tu póliza, condiciones, aplica): 2 por fila */
+            section .flex.flex-wrap.justify-center.gap-5 { gap: .75rem !important; }
+            section .flex.flex-wrap.justify-center > button.w-full, section .flex.flex-wrap.justify-center > a.w-full { width: calc(50% - .375rem) !important; height: 7.5rem !important; padding: .75rem !important; gap: .5rem !important; }
+            section .flex.flex-wrap.justify-center > button.w-full img, section .flex.flex-wrap.justify-center > a.w-full img { max-height: 3rem !important; max-width: 100% !important; }
+            /* centro de reclamos: 2 por fila con foto más baja */
+            #tipos-reclamo .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .75rem !important; }
+            #tipos-reclamo .grid > a .h-44 { height: 6rem !important; }
+            #tipos-reclamo .grid > a .p-5 { padding: .75rem !important; }
+            #tipos-reclamo .grid > a h3 { font-size: .95rem !important; margin-bottom: .25rem !important; }
+            #tipos-reclamo .grid > a p { font-size: 12px !important; }
+            /* aplica a tu seguro: fotos más bajas */
+            #aplica .h-52 { height: 8rem !important; }
+            /* sobre nosotros: foto de Eduardo más chica */
+            #conoce .max-w-md { max-width: 15rem !important; }
+            /* pie de página más compacto */
+            footer#contacto { padding-top: 2rem !important; padding-bottom: 1.5rem !important; }
+            footer#contacto > div > .grid { gap: 1.5rem !important; margin-bottom: 1.5rem !important; }
+            footer#contacto img.h-16 { height: 3rem !important; }
+            footer#contacto .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: .6rem !important; }
+            footer#contacto nav.grid { gap: 1rem !important; }
+            footer#contacto .rounded-xl.p-3\.5 { display: flex !important; align-items: center !important; gap: .75rem !important; text-align: left !important; padding: .6rem !important; }
+            footer#contacto .rounded-xl.p-3\.5 > a { flex: none !important; margin: 0 !important; padding: .35rem !important; }
+            footer#contacto .rounded-xl.p-3\.5 img { height: 2.75rem !important; }
+            footer#contacto .rounded-xl.p-3\.5 p { margin: 0 !important; font-size: 11px !important; }
+            footer#contacto > div > div.pt-6 { padding-top: 1rem !important; }
+        }
+    </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-eal-gold selection:text-white flex flex-col min-h-screen">
 
@@ -522,8 +590,11 @@
 <h2>4. Cotizaciones, comparativos y contenido</h2>
 <p>Las cotizaciones, precios, tablas, videos, guías y descripciones son informativos y pueden depender de edad, ubicación, condiciones de salud, características del riesgo y tarifas vigentes. Las ofertas están sujetas a confirmación, plazo de validez y evaluación por la aseguradora. Ningún ejemplo, cálculo o resumen sustituye las condiciones oficiales de la póliza. Antes de contratar, el usuario debe revisar coberturas, exclusiones, deducibles, copagos, períodos de espera, requisitos y demás condiciones aplicables.</p>
 <h2>5. Solicitudes de seguro y aceptación</h2>
-<p>El envío de un formulario no garantiza aceptación, emisión, cobertura ni fecha de vigencia. El formulario web y su PDF son herramientas preliminares de recopilación de información; no sustituyen la solicitud oficial de la aseguradora ni se envían automáticamente a ella. EAL Seguros revisa la documentación, solicita aclaraciones cuando corresponda y transcribe manualmente la información al formulario oficial impreso de la aseguradora seleccionada. El solicitante debe revisar, confirmar y firmar físicamente dicho formulario antes de que EAL Seguros lo presente a la aseguradora, conforme a los consentimientos y requisitos correspondientes. La aseguradora podrá requerir información o exámenes adicionales y decidir la aceptación, rechazo, exclusiones, extraprimas u otras condiciones. El cliente tendrá oportunidad de revisar las condiciones ofrecidas antes de formalizar la contratación por los canales correspondientes. La cobertura dependerá del contrato, la confirmación y los requisitos de vigencia de la aseguradora.</p>
-<p>Al completar el formulario, se genera un PDF directamente en el navegador; cuando la función de envío esté habilitada, se transmite mediante Google Apps Script al correo corporativo de EAL Seguros. La recepción del PDF no equivale a aprobación de la aseguradora. Si no recibe confirmación de recepción o el envío falla, comuníquese con nosotros antes de asumir que su solicitud fue recibida. La fase de prueba solo descarga el PDF y no lo envía.</p>
+<p>El envío de un formulario no garantiza aceptación, emisión, cobertura ni fecha de vigencia. El formulario web y su PDF son herramientas preliminares de recopilación de información; no sustituyen la solicitud oficial de la aseguradora ni se transmiten automáticamente a ella.</p>
+<p>Al completar la solicitud, se genera un PDF directamente en el navegador del usuario, que se transmite mediante una conexión segura HTTPS a Google Apps Script, para su envío al correo corporativo de EAL Seguros. El usuario podrá descargar una copia del documento para su propio registro. El tratamiento y la conservación de la información se realizan conforme a la <a href="politica-de-privacidad.html">Política de Privacidad y Protección de Datos Personales</a>.</p>
+<p>EAL Seguros recibe y revisa las solicitudes, solicita aclaraciones cuando corresponda y transcribe manualmente la información al formulario oficial impreso de la aseguradora seleccionada. El solicitante debe revisar, confirmar y firmar físicamente dicho formulario antes de que EAL Seguros lo presente a la aseguradora con las autorizaciones y requisitos correspondientes.</p>
+<p>La aseguradora podrá requerir información o exámenes adicionales y decidir la aceptación, rechazo, exclusiones, extraprimas u otras condiciones. El cliente tendrá oportunidad de revisar las condiciones ofrecidas antes de formalizar la contratación por los canales correspondientes.</p>
+<p>La cobertura dependerá del contrato, la confirmación y los requisitos de vigencia de la aseguradora.</p>
 <h2>6. Deberes del usuario</h2>
 <p>El usuario deberá proporcionar información veraz, completa y actualizada, corregir errores que detecte y aportar documentos auténticos. Si actúa por otra persona, deberá contar con facultades y autorizaciones suficientes. No podrá introducir datos de terceros sin fundamento legal, usar el sitio para fines ilícitos, intentar acceder a sistemas restringidos, interferir con su funcionamiento o cargar contenido malicioso. Las omisiones o inexactitudes pueden afectar la evaluación y, según la ley y el contrato, la cobertura.</p>
 <h2>7. Datos personales y autorizaciones</h2>
@@ -551,8 +622,11 @@
 <h2>4. Quotes, comparisons and content</h2>
 <p>Quotes, prices, tables, videos, guides and descriptions are informational and may depend on age, location, health conditions, risk characteristics and current rates. Offers are subject to insurer confirmation, validity periods and evaluation. No example, calculation or summary replaces the official policy terms. Before purchasing insurance, users should review coverage, exclusions, deductibles, copayments, waiting periods, requirements and other applicable terms.</p>
 <h2>5. Insurance applications and acceptance</h2>
-<p>Submitting a form does not guarantee acceptance, issuance, coverage or an effective date. The website form and its PDF are preliminary information collection tools; they do not replace the insurer’s official application and are not automatically sent to the insurer. EAL Seguros reviews documents, requests clarification when appropriate and manually transcribes the information into the selected insurer’s official printed application form. The applicant must review, confirm and physically sign that form before EAL Seguros submits it to the insurer, subject to the relevant consent and requirements. Insurers may request additional information or examinations and decide on acceptance, rejection, exclusions, premium surcharges or other terms. Clients will have an opportunity to review the offered terms before completing the insurance contract through the appropriate channels. Coverage depends on the contract, insurer confirmation and effective-date requirements.</p>
-<p>Upon completion, a PDF is generated directly in the browser; when submission is enabled, it is transmitted through Google Apps Script to EAL Seguros’ corporate email. Receipt of the PDF does not constitute insurer approval. If receipt is not confirmed or the submission fails, contact us before assuming that your application was received. Test mode only downloads the PDF and does not send it.</p>
+<p>Submitting a form does not guarantee acceptance, policy issuance, coverage, or an effective date. The online form and its PDF are preliminary information-gathering tools; they do not replace the insurance company's official application form and are not automatically transmitted to the insurance company.</p>
+<p>Upon completion of the application, a PDF is generated directly in the user's browser and transmitted through a secure HTTPS connection to Google Apps Script for delivery to EAL Insurance Broker's corporate email account. The user may download a copy of the document for their own records. Information is processed and retained in accordance with the <a href="politica-de-privacidad.html">Privacy and Personal Data Protection Policy</a>.</p>
+<p>EAL Insurance Broker receives and reviews applications, requests clarification when appropriate, and manually transfers the information to the selected insurance company's official printed application form. The applicant must review, confirm, and physically sign that form before EAL Insurance Broker submits it to the insurance company with the applicable authorizations and requirements.</p>
+<p>The insurance company may request additional information or medical examinations and determine whether to accept or decline the application, impose exclusions, apply premium surcharges, or establish other conditions. The client will have the opportunity to review the offered terms before formalizing the insurance contract through the appropriate channels.</p>
+<p>Coverage is subject to the insurance contract, the insurance company's confirmation, and its requirements for coverage to become effective.</p>
 <h2>6. User responsibilities</h2>
 <p>Users must provide truthful, complete and current information, correct identified errors and submit genuine documents. Anyone acting for another person must have sufficient authority and authorization. Users may not provide third-party data without a lawful basis, use the site unlawfully, attempt to access restricted systems, interfere with operations or upload malicious content. Omissions or inaccuracies may affect evaluation and, under applicable law and the contract, coverage.</p>
 <h2>7. Personal data and authorizations</h2>

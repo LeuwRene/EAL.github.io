@@ -228,6 +228,74 @@
         /* Menú compacto en pantallas medianas (1024-1279 px) */
         @media (min-width:1024px) and (max-width:1279px){nav[class*="lg:flex"]{letter-spacing:.03em}nav[class*="lg:flex"]>a,nav[class*="lg:flex"]>div>a{padding-left:.5rem;padding-right:.5rem;white-space:nowrap}#topbar-book-text{display:none}}
     </style>
+    <style id="eal-mobile">
+        /* ===== Ajustes para celular (pantallas de hasta 639 px) ===== */
+        @media (max-width: 639px) {
+            /* secciones: sin altura de pantalla completa y con menos espacio arriba/abajo */
+            section[class*="min-h-[calc(100vh"], section.min-h-screen { min-height: 0 !important; }
+            section.py-12 { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+            section.py-14, section.py-16, section.py-20, section.py-24 { padding-top: 2.25rem !important; padding-bottom: 2.25rem !important; }
+            section.pt-16, section.pt-20, section.pt-24 { padding-top: 2.25rem !important; }
+            section.pb-16, section.pb-20, section.pb-24 { padding-bottom: 2.25rem !important; }
+            /* títulos */
+            h1.text-4xl, h1.text-5xl, h1.text-6xl { font-size: 2rem !important; line-height: 1.15 !important; }
+            h2.text-4xl, h2.text-5xl { font-size: 1.75rem !important; line-height: 1.2 !important; }
+            h2.text-3xl, h3.text-3xl, h4.text-3xl { font-size: 1.55rem !important; line-height: 1.2 !important; }
+            h2.text-2xl, h3.text-2xl, h4.text-2xl { font-size: 1.3rem !important; line-height: 1.25 !important; }
+            h3.text-xl, h4.text-xl { font-size: 1.1rem !important; }
+            /* márgenes, separaciones y rellenos grandes */
+            section .mb-16, section .mb-12 { margin-bottom: 1.75rem !important; }
+            section .mb-10 { margin-bottom: 1.5rem !important; }
+            section .mt-16, section .mt-12 { margin-top: 1.75rem !important; }
+            section .mt-10 { margin-top: 1.5rem !important; }
+            section .gap-12, section .gap-10, section .gap-8 { gap: 1rem !important; }
+            section .gap-6 { gap: .875rem !important; }
+            section .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem !important; }
+            section .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem !important; }
+            section .p-10, section .p-8 { padding: 1.25rem !important; }
+            section .p-6 { padding: 1rem !important; }
+            section .px-8.py-4 { padding: .85rem 1.25rem !important; }
+            /* "Ventajas de asegurar con EAL": 2 por fila */
+            section.border-y .grid.grid-cols-1.sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .75rem !important; }
+            section.border-y .grid.grid-cols-1.sm\:grid-cols-2 > div { padding: .9rem .6rem !important; }
+            section.border-y .grid.grid-cols-1.sm\:grid-cols-2 > div > div:first-child { width: 2.5rem !important; height: 2.5rem !important; margin-bottom: .6rem !important; font-size: 1rem !important; }
+            /* tarjetas "¿Por qué elegir EAL?" (inicio) */
+            #nosotros article { height: auto !important; min-height: 0 !important; }
+            #nosotros article > div.absolute.bottom-0 { position: relative !important; padding: 4.5rem 1.1rem 1.25rem !important; }
+            #nosotros article > span.absolute { top: .9rem !important; }
+            #nosotros article > span.absolute.left-5 { left: .9rem !important; width: 2.5rem !important; height: 2.5rem !important; font-size: 1.05rem !important; }
+            #nosotros article > span.absolute.right-5 { right: .9rem !important; width: 2.25rem !important; height: 2.25rem !important; }
+            #nosotros article p { margin-top: .5rem !important; }
+            /* tarjetas con foto decorativa (reclamos) y botones grandes (redes) */
+            section .group.relative.overflow-hidden.h-72 { height: 9.5rem !important; }
+            section button.group.relative.h-80 { height: 10rem !important; }
+            /* logos de aseguradoras (paga tu póliza, condiciones, aplica): 2 por fila */
+            section .flex.flex-wrap.justify-center.gap-5 { gap: .75rem !important; }
+            section .flex.flex-wrap.justify-center > button.w-full, section .flex.flex-wrap.justify-center > a.w-full { width: calc(50% - .375rem) !important; height: 7.5rem !important; padding: .75rem !important; gap: .5rem !important; }
+            section .flex.flex-wrap.justify-center > button.w-full img, section .flex.flex-wrap.justify-center > a.w-full img { max-height: 3rem !important; max-width: 100% !important; }
+            /* centro de reclamos: 2 por fila con foto más baja */
+            #tipos-reclamo .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .75rem !important; }
+            #tipos-reclamo .grid > a .h-44 { height: 6rem !important; }
+            #tipos-reclamo .grid > a .p-5 { padding: .75rem !important; }
+            #tipos-reclamo .grid > a h3 { font-size: .95rem !important; margin-bottom: .25rem !important; }
+            #tipos-reclamo .grid > a p { font-size: 12px !important; }
+            /* aplica a tu seguro: fotos más bajas */
+            #aplica .h-52 { height: 8rem !important; }
+            /* sobre nosotros: foto de Eduardo más chica */
+            #conoce .max-w-md { max-width: 15rem !important; }
+            /* pie de página más compacto */
+            footer#contacto { padding-top: 2rem !important; padding-bottom: 1.5rem !important; }
+            footer#contacto > div > .grid { gap: 1.5rem !important; margin-bottom: 1.5rem !important; }
+            footer#contacto img.h-16 { height: 3rem !important; }
+            footer#contacto .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: .6rem !important; }
+            footer#contacto nav.grid { gap: 1rem !important; }
+            footer#contacto .rounded-xl.p-3\.5 { display: flex !important; align-items: center !important; gap: .75rem !important; text-align: left !important; padding: .6rem !important; }
+            footer#contacto .rounded-xl.p-3\.5 > a { flex: none !important; margin: 0 !important; padding: .35rem !important; }
+            footer#contacto .rounded-xl.p-3\.5 img { height: 2.75rem !important; }
+            footer#contacto .rounded-xl.p-3\.5 p { margin: 0 !important; font-size: 11px !important; }
+            footer#contacto > div > div.pt-6 { padding-top: 1rem !important; }
+        }
+    </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-eal-gold selection:text-white flex flex-col min-h-screen">
 
@@ -666,7 +734,7 @@
        Eduardo. Mientras esté vacía, el formulario funciona en MODO DE PRUEBA:
        no envía nada y descarga el PDF para revisarlo.
        ====================================================================== */
-    const ENVIO_URL = '';
+    const ENVIO_URL = 'https://script.google.com/macros/s/AKfycbyEF2fQCu1zVaGCZMmzMWW3BH9bC0sxTANrSC3pUIvEZcN1iIw7ulyiDweaUIf7ufv6ZA/exec';
     const INSURERS = {
         palig:     { name: 'Pan-American Life (PALIG)', logo: 'Imagenes/palig.png' },
         worldwide: { name: 'Worldwide Medical',         logo: 'Imagenes/world.png' },
@@ -913,6 +981,8 @@
     const fmtPanama = (d, lang) => { const o = panamaNow(d); return `${o.day}/${o.month}/${o.year} ${o.hour}:${o.minute}:${o.second} (${lang === 'en' ? 'Panama time, UTC-05:00' : 'hora de Panamá, UTC-05:00'})`; };
     const APP_ID = (() => { const o = panamaNow(); const r = (crypto && crypto.getRandomValues ? [...crypto.getRandomValues(new Uint8Array(3))].map(b => b.toString(16).padStart(2, '0')).join('') : Math.random().toString(16).slice(2, 8)).toUpperCase(); return `EAL-SAL-${o.year}${o.month}${o.day}-${o.hour}${o.minute}${o.second}-${r}`; })();
     let consentAt = null, consentLang = null, verazAt = null;
+    const T0 = Date.now();
+    let demoUsed = false;
     const consentOk = () => !!val('cons_nombres') && !!val('cons_apellidos') && CONS.every(([k]) => $('#f_' + k) && $('#f_' + k).checked);
 
     const STEPS = [
@@ -1023,6 +1093,7 @@
     form.innerHTML = STEPS.map((s, i) => `<div class="sf-step" data-step="${i}" data-id="${s.id}"><div class="sf-h"><div class="ic"><i class="fa-solid ${s.ic}"></i></div><h2 ${t2(s.hEs || s.es, s.hEn || s.en)}>${esc(s.hEs || s.es)}</h2></div><div class="mt-6"></div>${s.html()}</div>`).join('') +
         `<div class="sf-nav" id="sfNav"><button type="button" class="sf-btn sec" id="sfPrev"><i class="fa-solid fa-arrow-left"></i> <span ${t2('Atrás', 'Back')}>Atrás</span></button><span class="sf-cnt hidden sm:inline" id="sfCnt"></span><button type="button" class="sf-btn pri" id="sfNext"><span id="sfNextTxt" ${t2('Continuar', 'Continue')}>Continuar</span> <i class="fa-solid fa-arrow-right" id="sfNextIc"></i></button></div>` +
         `<div class="sf-step" data-step="done" id="sfDone"><div class="sf-done"><div class="big"><i class="fa-solid fa-check"></i></div><h2 class="font-serif text-3xl font-bold text-eal-navy" ${t2('¡Solicitud enviada!', 'Application sent!')}>¡Solicitud enviada!</h2><p class="text-slate-600 mt-3 max-w-lg mx-auto" ${t2('Gracias por confiar en nosotros. Eduardo revisará tu información y te contactará muy pronto para continuar con tu solicitud.', 'Thank you for trusting us. Eduardo will review your information and contact you very soon to continue with your application.')}>Gracias por confiar en nosotros. Eduardo revisará tu información y te contactará muy pronto para continuar con tu solicitud.</p><div class="flex flex-wrap justify-center gap-3 mt-7"><button type="button" class="sf-btn sec" id="sfDl"><i class="fa-solid fa-file-pdf"></i> <span ${t2('Descargar mi copia (PDF)', 'Download my copy (PDF)')}>Descargar mi copia (PDF)</span></button><a class="sf-btn pri" href="https://wa.me/50767920669" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp text-lg"></i> <span ${t2('Escribir a Eduardo', 'Message Eduardo')}>Escribir a Eduardo</span></a></div><div class="sf-test" id="sfTest2"></div></div></div>`;
+    form.insertAdjacentHTML('beforeend', '<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label for="f_sitio_web">Sitio web</label><input type="text" id="f_sitio_web" name="sitio_web" tabindex="-1" autocomplete="off"></div>');
     $('#sfDots').innerHTML = STEPS.map((s, i) => `<div class="sf-dot" data-dot="${i}" ${s.only && ![].concat(s.only).includes(insKey) ? 'style="display:none"' : ''}><i class="fa-solid ${s.ic}"></i><span ${t2(s.es, s.en)}>${esc(s.es)}</span></div>`).join('');
 
     /* ---------- estado ---------- */
@@ -1336,12 +1407,14 @@
     }
 
     /* ---------- PDF (pdf-lib) ---------- */
-    async function makePdf() {
+    async function makePdf(lang = 'es') {
         if (!window.PDFLib) throw new Error('pdf-lib no cargó');
         const { PDFDocument, StandardFonts, rgb } = PDFLib;
-        const D = collect('es');
+        const EN = lang === 'en', X = (es, en) => EN ? en : es;
+        const D = collect(lang);
         const doc = await PDFDocument.create();
-        doc.setTitle('Solicitud de Seguro de Salud - ' + val('nombres') + ' ' + val('apellidos'));
+        doc.setTitle(X('Solicitud preliminar de Seguro de Salud - ', 'Preliminary Health Insurance Application - ') + val('nombres') + ' ' + val('apellidos'));
+        doc.setLanguage(EN ? 'en-US' : 'es-PA');
         doc.setAuthor('EAL Corredor de Seguros');
         const F = await doc.embedFont(StandardFonts.Helvetica), B = await doc.embedFont(StandardFonts.HelveticaBold);
         const NAVY = rgb(0, 0.13, 0.34), GOLD = rgb(0.776, 0.639, 0.325), GRAY = rgb(0.39, 0.45, 0.55), INK = rgb(0.1, 0.12, 0.16), LINE = rgb(0.89, 0.91, 0.94), SOFT = rgb(0.97, 0.98, 0.99);
@@ -1368,12 +1441,13 @@
             p.drawRectangle({ x: 0, y: H - 74, width: W, height: 4, color: GOLD });
             if (logo) { const s = 34 / logo.height; p.drawRectangle({ x: M - 6, y: H - 58, width: logo.width * s + 12, height: 46, color: rgb(1, 1, 1) }); p.drawImage(logo, { x: M, y: H - 54, width: logo.width * s, height: 34 }); }
             else p.drawText('EAL Corredor de Seguros', { x: M, y: H - 44, size: 16, font: B, color: rgb(1, 1, 1) });
-            p.drawText('SOLICITUD DE SEGURO DE SALUD', { x: W - M - B.widthOfTextAtSize('SOLICITUD DE SEGURO DE SALUD', 11), y: H - 36, size: 11, font: B, color: GOLD });
-            const sub = 'Aseguradora: ' + INS.name;
+            const ttl = X('SOLICITUD PRELIMINAR DE SEGURO DE SALUD', 'PRELIMINARY HEALTH INSURANCE APPLICATION');
+            p.drawText(ttl, { x: W - M - B.widthOfTextAtSize(ttl, 11), y: H - 36, size: 11, font: B, color: GOLD });
+            const sub = X('Aseguradora: ', 'Insurer: ') + INS.name;
             p.drawText(sub, { x: W - M - F.widthOfTextAtSize(sub, 9), y: H - 51, size: 9, font: F, color: rgb(1, 1, 1) });
             y = H - 96;
         }
-        const need = h => { if (y - h < 50) newPage(); };
+        const need = h => { if (y - h < 74) newPage(); };
         function section(title) {
             need(40);
             y -= 6;
@@ -1398,7 +1472,7 @@
         function qrows(rows) {
             const qw = W - 2 * M - 80;
             rows.forEach(([q, a, d, alert]) => {
-                const ql = wrap(q, F, 9, qw), dl = d ? wrap('Detalle: ' + d, F, 9, qw - 10) : [];
+                const ql = wrap(q, F, 9, qw), dl = d ? wrap(X('Detalle: ', 'Details: ') + d, F, 9, qw - 10) : [];
                 const h = ql.length * 11.5 + (dl.length ? dl.length * 11.5 + 4 : 0) + 6;
                 need(h);
                 ql.forEach((t, i) => p.drawText(t, { x: M + 4, y: y - i * 11.5, size: 9, font: F, color: INK }));
@@ -1418,37 +1492,48 @@
         const nm = (val('nombres') + ' ' + val('apellidos')).trim();
         p.drawText(clean(nm), { x: M, y: y, size: 18, font: B, color: NAVY });
         y -= 16;
-        p.drawText(clean(`Generada el ${fmtPanama(now, 'es')} · Idioma usado: ${L === 'en' ? 'inglés' : 'español'}`), { x: M, y: y, size: 9, font: F, color: GRAY });
+        const cl = consentLang || L, E2 = cl === 'en';
+        const SL = submitLang || L, ES2 = SL === 'en';
+        p.drawText(clean(X(`Generada el ${fmtPanama(now, 'es')} · Idioma del cliente al enviar: ${ES2 ? 'inglés' : 'español'}`, `Generated on ${fmtPanama(now, 'en')} · Client\u2019s language when submitting: ${ES2 ? 'English' : 'Spanish'}`)), { x: M, y: y, size: 9, font: F, color: GRAY });
         y -= 12;
-        p.drawText(clean(`Solicitud N.º ${APP_ID}`), { x: M, y: y, size: 9, font: B, color: GOLD });
+        p.drawText(clean(X('Solicitud N.º ', 'Application No. ') + APP_ID), { x: M, y: y, size: 9, font: B, color: GOLD });
         if (insLogo) { const s = Math.min(30 / insLogo.height, 110 / insLogo.width); p.drawImage(insLogo, { x: W - M - insLogo.width * s, y: y - 2, width: insLogo.width * s, height: insLogo.height * s }); }
         y -= 22;
-        if (D.plan.length) { section('Plan seleccionado'); kv(D.plan); }
-        section('1. Datos personales'); kv(D.per);
-        section('2. Contacto y residencia'); kv(D.con);
-        section('3. Perfil, otros seguros, ingresos y PEP'); kv(D.prof);
-        section('4. Historial familiar');
+        if (D.plan.length) { section(X('Plan seleccionado', 'Selected plan')); kv(D.plan); }
+        section(X('1. Datos personales', '1. Personal details')); kv(D.per);
+        section(X('2. Contacto y residencia', '2. Contact and residence')); kv(D.con);
+        section(X('3. Perfil, otros seguros, ingresos y PEP', '3. Profile, other insurance, income and PEP')); kv(D.prof);
+        section(X('4. Historial familiar', '4. Family history'));
         kv(D.fam);
         let sn = 5;
-        if (D.ben.length) { section((sn++) + '. Beneficiarios'); kv(D.ben); }
-        D.med.forEach(m => { section((sn++) + '. ' + ({ salud1: 'Declaración de salud', salud2: 'Padece(n) o ha(n) padecido alguna vez de', p_hab: 'Salud y hábitos', p_med1: 'Cuestionario médico (1/2)', p_med2: 'Cuestionario médico (2/2)', w_a1: 'Sección A - Antecedentes médicos (1/2)', w_a2: 'Sección A (2/2) y Sección B' }[m.id] || m.title)); qrows(m.rows); });
-        if (D.det.length) { section((sn++) + '. Detalle de antecedentes'); D.det.forEach((r, i) => { need(30); p.drawText('Diagnóstico #' + (i + 1), { x: M + 4, y: y, size: 9.5, font: B, color: rgb(0.55, 0.42, 0.13) }); y -= 16; kv(r); }); }
-        section('Declaración de veracidad');
-        kv([['Texto aceptado', VERAZ[consentLang === 'en' ? 1 : 0]], ['Casilla marcada', 'Sí'], ['Fecha y hora', fmtPanama(verazAt || now, 'es')]]);
+        const MT = { salud1: ['Declaración de salud', 'Health statement'], salud2: ['Padece(n) o ha(n) padecido alguna vez de', 'Do you have or have you ever had'], p_hab: ['Salud y hábitos', 'Health and habits'], p_med1: ['Cuestionario médico (1/2)', 'Medical questionnaire (1/2)'], p_med2: ['Cuestionario médico (2/2)', 'Medical questionnaire (2/2)'], w_a1: ['Sección A - Antecedentes médicos (1/2)', 'Section A - Medical history (1/2)'], w_a2: ['Sección A (2/2) y Sección B', 'Section A (2/2) and Section B'] };
+        if (D.ben.length) { section((sn++) + X('. Beneficiarios', '. Beneficiaries')); kv(D.ben); }
+        D.med.forEach(m => { section((sn++) + '. ' + (MT[m.id] ? MT[m.id][EN ? 1 : 0] : m.title)); qrows(m.rows); });
+        if (D.det.length) { section((sn++) + X('. Detalle de antecedentes', '. Medical history details')); D.det.forEach((r, i) => { need(30); p.drawText(X('Diagnóstico #', 'Diagnosis #') + (i + 1), { x: M + 4, y: y, size: 9.5, font: B, color: rgb(0.55, 0.42, 0.13) }); y -= 16; kv(r); }); }
+        section(X('Declaración de veracidad', 'Truthfulness statement'));
+        kv([[X('Texto aceptado', 'Accepted text'), VERAZ[E2 ? 1 : 0]], [X('Casilla marcada', 'Box checked'), X('Sí', 'Yes')], [X('Fecha y hora', 'Date and time'), fmtPanama(verazAt || now, lang)]]);
         section('Registro de consentimiento informado / Informed Consent Record');
-        const cl = consentLang || L, E2 = cl === 'en';
-        kv([['Identificador único de la solicitud', APP_ID], ['Nombre completo del solicitante', (val('cons_nombres') + ' ' + val('cons_apellidos')).trim()], ['Fecha y hora de los consentimientos', fmtPanama(consentAt || now, 'es')],
-            ['Idioma utilizado', E2 ? 'Inglés (English)' : 'Español'], ['Versión de las políticas aceptadas', E2 ? POL_VER_EN : POL_VER],
-            ['Aviso introductorio', E2 ? 'Mostrado en inglés antes de las casillas' : 'Mostrado en español antes de las casillas']]);
-        CONS.forEach(([k, tes, ten, es, en], i) => kv([[`Casilla ${i + 1}: ${tes}`, (E2 ? en : es)], ['Confirmación', $('#f_' + k).checked ? 'Marcada por el solicitante (Sí)' : 'No marcada']]));
-        pages.forEach((pg, i) => { const ft = `EAL Corredor de Seguros · www.ealseguros.com · Página ${i + 1} de ${pages.length}`; pg.drawText(ft, { x: W / 2 - F.widthOfTextAtSize(ft, 8) / 2, y: 26, size: 8, font: F, color: GRAY }); });
+        kv([[X('Identificador único de la solicitud', 'Unique application ID'), APP_ID], [X('Nombre completo del solicitante', 'Applicant\u2019s full name'), (val('cons_nombres') + ' ' + val('cons_apellidos')).trim()], [X('Fecha y hora de los consentimientos', 'Date and time of consent'), fmtPanama(consentAt || now, lang)],
+            [X('Idioma en que aceptó los consentimientos', 'Language in which consent was given'), E2 ? X('Inglés (English)', 'English') : X('Español', 'Spanish (Español)')], [X('Versión de las políticas aceptadas', 'Version of the accepted policies'), E2 ? POL_VER_EN : POL_VER],
+            [X('Aviso introductorio', 'Introductory notice'), E2 ? X('Mostrado en inglés antes de las casillas', 'Shown in English before the checkboxes') : X('Mostrado en español antes de las casillas', 'Shown in Spanish before the checkboxes')]]);
+        if (EN !== E2) kv([[X('Nota', 'Note'), X('Los textos de las casillas se muestran en el idioma en que el solicitante los aceptó.', 'The checkbox texts are shown in the language in which the applicant accepted them.')]]);
+        CONS.forEach(([k, tes, ten, es, en], i) => kv([[`${X('Casilla', 'Checkbox')} ${i + 1}: ${X(tes, ten)}`, (E2 ? en : es)], [X('Confirmación', 'Confirmation'), $('#f_' + k).checked ? X('Marcada por el solicitante (Sí)', 'Checked by the applicant (Yes)') : X('No marcada', 'Not checked')]]));
+        pages.forEach((pg, i) => {
+            const cf = X('DOCUMENTO CONFIDENCIAL \u2013 CONTIENE DATOS PERSONALES Y SENSIBLES', 'CONFIDENTIAL DOCUMENT \u2013 CONTAINS PERSONAL AND SENSITIVE DATA');
+            const rg = X('Regulado y supervisado por la Superintendencia de Seguros y Reaseguros de Panamá.', 'Regulated and supervised by the Superintendence of Insurance and Reinsurance of Panama.');
+            const ft = `EAL Corredor de Seguros · www.ealseguros.com · ${X('Página', 'Page')} ${i + 1} ${X('de', 'of')} ${pages.length}`;
+            pg.drawLine({ start: { x: M, y: 60 }, end: { x: W - M, y: 60 }, thickness: 0.5, color: LINE });
+            pg.drawText(cf, { x: W / 2 - B.widthOfTextAtSize(cf, 8) / 2, y: 48, size: 8, font: B, color: NAVY });
+            pg.drawText(clean(rg), { x: W / 2 - F.widthOfTextAtSize(clean(rg), 7.5) / 2, y: 37, size: 7.5, font: F, color: GRAY });
+            pg.drawText(ft, { x: W / 2 - F.widthOfTextAtSize(ft, 7.5) / 2, y: 26, size: 7.5, font: F, color: GRAY });
+        });
         return await doc.save();
     }
-    const fileName = () => ('Solicitud_Salud_' + INS.name.split(' ')[0] + '_' + val('apellidos') + '_' + val('nombres')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w-]+/g, '_').replace(/_+/g, '_') + '.pdf';
-    let lastPdf = null;
-    function download(bytes) {
+    const fileName = (lang = 'es') => ((lang === 'en' ? 'Health_Application_' : 'Solicitud_Salud_') + INS.name.split(' ')[0] + '_' + val('apellidos') + '_' + val('nombres')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w-]+/g, '_').replace(/_+/g, '_') + '.pdf';
+    let lastPdf = null, pdfs = {}, submitLang = null;
+    function download(bytes, lang = 'es') {
         const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-        const a = document.createElement('a'); a.href = url; a.download = fileName(); document.body.appendChild(a); a.click(); a.remove();
+        const a = document.createElement('a'); a.href = url; a.download = fileName(lang); document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
     const b64 = bytes => { let s = ''; const ch = 0x8000; for (let i = 0; i < bytes.length; i += ch) s += String.fromCharCode.apply(null, bytes.subarray(i, i + ch)); return btoa(s); };
@@ -1458,18 +1543,20 @@
         const nt = $('#sfNextTxt'), ic = $('#sfNextIc');
         nt.textContent = T('Enviando…', 'Sending…'); ic.className = 'sf-spin';
         try {
-            lastPdf = await makePdf();
+            submitLang = L;
+            pdfs = { es: await makePdf('es'), en: await makePdf('en') }; lastPdf = pdfs.es;
             if (ENVIO_URL) {
                 const r = await fetch(ENVIO_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
                     tipo: 'Seguro de Salud', aseguradora: INS.name, id: APP_ID, nombre: (val('cons_nombres') + ' ' + val('cons_apellidos')).trim(), correo: val('email'), telefono: `${$('#f_tel_cod').value} ${val('tel')}`,
                     idioma: consentLang || L, consentimiento: consentAt ? fmtPanama(consentAt, 'es') : '', veracidad: verazAt ? fmtPanama(verazAt, 'es') : '', politicas: POL_VER,
-                    archivo: fileName(), pdf: b64(lastPdf) }) });
+                    hp: $('#f_sitio_web').value, seg: demoUsed ? 999 : Math.round((Date.now() - T0) / 1000),
+                    archivo: fileName('es'), pdf: b64(pdfs.es), archivo_en: fileName('en'), pdf_en: b64(pdfs.en) }) });
                 const res = await r.json().catch(() => ({}));
                 if (!r.ok || !res.ok) throw new Error('El servidor no confirmó el envío: ' + (res.error || r.status));
             } else {
                 const msg = '<i class="fa-solid fa-flask"></i> ' + T('Modo de prueba: todavía no se envía ningún correo. Se descargó el PDF para que veas cómo le llegaría a Eduardo.', 'Test mode: no email is sent yet. The PDF was downloaded so you can see how Eduardo would receive it.');
                 $('#sfTest2').innerHTML = msg; $('#sfTest2').style.display = 'block';
-                download(lastPdf);
+                download(pdfs[L], L);
             }
             $('#sfNav').style.display = 'none'; $('#sfProgress').style.display = 'none';
             window.dispatchEvent(new Event('sfDone'));
@@ -1483,11 +1570,12 @@
             btn.disabled = false; nt.textContent = T(nt.dataset.es, nt.dataset.en); ic.className = 'fa-solid fa-paper-plane';
         }
     }
-    $('#sfDl').onclick = () => { if (lastPdf) download(lastPdf); };
+    $('#sfDl').onclick = () => { if (pdfs[L]) download(pdfs[L], L); };
 
 
     /* ---------- DEMO: llenar con datos de ejemplo (solo en modo de prueba o con ?demo=1) ---------- */
     function fillDemo() {
+        demoUsed = true;
         const setV = (k, v) => { const el = $('#f_' + k); if (el) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); } };
         const tile = (k, v) => { const b = $(`[data-tiles="${k}"] .sf-tile[data-v="${v}"]`); if (b) b.click(); };
         const ans = (k, v) => { const q = $(`[data-q="${k}"]`); if (q) setYN(q, v); };
@@ -1545,7 +1633,7 @@
         maxReached = STEPS.length - 1;
         show(STEPS.length - 1);
     }
-    if (!ENVIO_URL || qs.get('demo') === '1') {
+    if (!ENVIO_URL) { /* solo en modo de prueba (sin ENVIO_URL); en producción no existe */
         const b = document.createElement('button');
         b.type = 'button';
         b.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:60';
