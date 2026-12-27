@@ -1569,7 +1569,8 @@
         $$('.sf option[data-es]').forEach(o => o.textContent = o.dataset[L]);
         const h = $('#f_estatura'); if (h) h.placeholder = st.units.estatura === 'm' ? T('Ej.: 1.70', 'e.g. 1.70') : T('Ej.: 5\' 4"', 'e.g. 5\' 4"');
     }
-    if (typeof window.applyLanguage === 'function') { const o = window.applyLanguage; window.applyLanguage = function (l) { const r = o.apply(this, arguments); setLang(l); return r; }; }
+    /* el selector de idioma del menú cambia <html lang>; el formulario escucha ese cambio */
+    new MutationObserver(() => { const l = document.documentElement.lang === 'en' ? 'en' : 'es'; if (l !== L) setLang(l); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     setLang(L);
     show(STEPS.findIndex((_, k) => active(k)));
     window.addEventListener('beforeunload', e => { if (!$('#sfDone').classList.contains('on') && (val('nombres') || val('apellidos') || val('cons_nombres') || val('cons_apellidos'))) { e.preventDefault(); e.returnValue = ''; } });
