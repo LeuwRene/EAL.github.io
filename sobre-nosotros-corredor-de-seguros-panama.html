@@ -295,6 +295,35 @@
             #aplica .h-52 { height: 8rem !important; }
             /* sobre nosotros: foto de Eduardo más chica */
             #conoce .max-w-md { max-width: 15rem !important; }
+            /* INICIO: portada solo con el título centrado y la tarjeta de Eduardo */
+            #inicio [data-i18n="hero.badge"], #inicio [data-i18n="hero.subtitle"], #inicio .delay-4 { display: none !important; }
+            #inicio h1 { text-align: center !important; }
+            #inicio .max-w-2xl { margin-left: auto !important; margin-right: auto !important; }
+            /* Nuestras coberturas: sin la descripción que aparece al tocar */
+            .card-hover-group > div.absolute.inset-x-0.bottom-0 { display: none !important; }
+            .card-hover-group .group-hover\:opacity-0 { opacity: 1 !important; }
+            /* ¿Por qué elegir EAL?: solo el título en cada tarjeta */
+            #nosotros article p { display: none !important; }
+            /* Reseñas: encabezado centrado sin el título grande, botones chicos lado a lado */
+            .rvw { padding: 1.75rem 0 1.25rem !important; }
+            .rvw-head { flex-direction: column !important; align-items: center !important; text-align: center !important; gap: .75rem !important; margin-bottom: 1rem !important; }
+            .rvw h2 { display: none !important; }
+            .rvw-ctas { flex-wrap: nowrap !important; gap: .5rem !important; margin-top: 1rem !important; }
+            .rvw-btn { padding: .55rem .8rem !important; font-size: 10.5px !important; min-height: 2.4rem !important; gap: .4rem !important; letter-spacing: .02em !important; white-space: nowrap !important; }
+            .mob-order > #productos { padding-top: 1.25rem !important; }
+            /* Seguro de Salud: videos justo después de la portada, título centrado y corto */
+            .mob-order-vd { display: flex; flex-direction: column; }
+            .mob-order-vd > #videos { order: -1; }
+            .mob-order-vd > #videos { padding: 1.75rem 0 1.5rem !important; }
+            .vd-title { text-align: center !important; font-size: 1.2rem !important; line-height: 1.3 !important; max-width: 20rem !important; margin-left: auto !important; margin-right: auto !important; }
+            .mob-hide { display: none !important; }
+            /* Reseñas: el cuadro de Google 5.0 centrado */
+            .rvw-score { margin: 0 auto !important; }
+            /* Páginas de planes: portada solo con el título centrado */
+            .prod-hero .delay-4, .prod-hero .animate-fade-left { display: none !important; }
+            .prod-hero h1 { text-align: center !important; }
+            .prod-hero .text-left { text-align: center !important; }
+            section.prod-hero { padding-top: 2.75rem !important; padding-bottom: 2.75rem !important; }
             /* pie de página más compacto */
             footer#contacto { padding-top: 2rem !important; padding-bottom: 1.5rem !important; }
             footer#contacto > div > .grid { gap: 1.5rem !important; margin-bottom: 1.5rem !important; }
@@ -306,6 +335,14 @@
             footer#contacto .rounded-xl.p-3\.5 img { height: 2.75rem !important; }
             footer#contacto .rounded-xl.p-3\.5 p { margin: 0 !important; font-size: 11px !important; }
             footer#contacto > div > div.pt-6 { padding-top: 1rem !important; }
+            /* pie de página ordenado y centrado */
+            footer#contacto { text-align: center !important; }
+            footer#contacto > div > .grid > div:first-child a { display: block !important; }
+            footer#contacto img.h-16 { margin: 0 auto !important; }
+            footer#contacto nav.grid { text-align: center !important; justify-items: center !important; }
+            footer#contacto li.flex { justify-content: center !important; }
+            footer#contacto h4 { text-align: center !important; }
+            footer#contacto .rounded-xl.p-3\.5 { justify-content: center !important; max-width: 22rem !important; margin: 0 auto !important; }
         }
     </style>
 </head>
