@@ -337,6 +337,11 @@
             .mob-hide { display: none !important; }
             /* Reseñas: el cuadro de Google 5.0 centrado */
             .rvw-score { margin: 0 auto !important; }
+            /* Planes: sin botón "Cotiza tu seguro" y títulos centrados */
+            .border-t.border-white\/10.justify-end.mt-auto { display: none !important; }
+            .bg-eal-navy.rounded-3xl h3.font-serif.text-white { text-align: center !important; }
+            /* Nuestras coberturas (inicio): títulos centrados */
+            .card-hover-group > div.relative.z-10 { width: 100% !important; text-align: center !important; }
             /* Páginas de planes: portada solo con el título centrado */
             .prod-hero .delay-4, .prod-hero .animate-fade-left { display: none !important; }
             .prod-hero h1 { text-align: center !important; }
@@ -361,6 +366,8 @@
             footer#contacto li.flex { justify-content: center !important; }
             footer#contacto h4 { text-align: center !important; }
             footer#contacto .rounded-xl.p-3\.5 { justify-content: center !important; max-width: 22rem !important; margin: 0 auto !important; }
+            footer#contacto nav[aria-label="Enlaces del sitio"] { grid-template-columns: 1fr !important; }
+            footer#contacto nav[aria-label="Enlaces del sitio"] > div { display: none !important; }
         }
     </style>
 </head>
@@ -641,7 +648,7 @@
 </div>
 </header>
     <!-- HERO SECTION -->
-    <section class="prod-hero relative min-h-[calc(100vh-80px)] flex items-center overflow-hidden bg-eal-navy py-12">
+    <section class="prod-hero relative flex items-center overflow-hidden bg-eal-navy py-10 lg:py-14">
         <div class="absolute inset-0 z-0 overflow-hidden">
             <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1920&auto=format&fit=crop"
                  alt="Seguro de Hogar y Contenido EAL"
@@ -653,24 +660,19 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
                 <!-- COLUMNA IZQUIERDA -->
-                <div class="lg:col-span-6 space-y-6 text-left">
+                <div class="lg:col-span-7 text-left">
 
-                    <h1 class="animate-fade-up delay-2 text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-serif">
-                        <span class="block" data-i18n="p.2">Seguro de</span>
-                        <span class="block text-eal-gold italic font-normal" data-i18n="p.3">Hogar y Contenido</span>
+                    <h1 class="animate-fade-up delay-2 text-4xl sm:text-6xl lg:text-5xl xl:text-[3.4rem] lg:whitespace-nowrap font-extrabold text-white tracking-tight leading-tight font-serif">
+                        <span class="block lg:inline" data-i18n="p.2">Seguro de</span>
+                        <span class="block lg:inline text-eal-gold italic font-normal" data-i18n="p.3">Hogar y Contenido</span>
                         <span class="sr-only" data-i18n="seo.h1">en Panamá</span>
                     </h1>
 
 
-                    <div class="animate-fade-up delay-4 pt-2">
-                        <a href="#cotizar" class="bg-eal-gold hover:bg-eal-goldHover text-eal-navy px-8 py-4 rounded-xl font-extrabold text-xs tracking-wide uppercase shadow-2xl transition-all hover:scale-105 inline-flex items-center gap-2">
-                            <span data-i18n="p.5">Solicitar Cotización</span> <i class="fa-solid fa-arrow-down"></i>
-                        </a>
-                    </div>
                 </div>
 
                 <!-- COLUMNA DERECHA: TARJETA DESTACADA -->
-                <div class="lg:col-span-6 animate-fade-left delay-3">
+                <div class="lg:col-span-5 animate-fade-left delay-3">
                     <div class="bg-eal-navy/90 border border-eal-gold/50 backdrop-blur-md rounded-3xl overflow-hidden shadow-2xl">
 
                         <div class="p-6 sm:p-8 space-y-4">
@@ -683,92 +685,6 @@
                                 <span data-i18n="p.8">. Ideal tanto para propietarios como para personas que viven alquiladas.</span>
                             </p>
                         </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- PLANES DE COBERTURA -->
-    <section class="py-16 bg-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <h2 class="text-3xl font-extrabold text-eal-navy font-serif" data-i18n="p.27">Coberturas Diseñadas para tu Hogar</h2>
-                <p class="text-slate-600 text-sm mt-2" data-i18n="p.28">Protege la estructura de tu vivienda, tus pertenencias o ambas.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-
-                <!-- PLAN 1 -->
-                <div class="bg-eal-navy text-white rounded-3xl p-6 sm:p-8 border border-eal-gold/30 shadow-xl flex flex-col justify-between relative overflow-hidden">
-                    <div>
-                        <div class="flex items-center justify-between gap-3 mb-4">
-                            <div class="w-12 h-12 shrink-0 rounded-2xl bg-eal-gold/20 border border-eal-gold flex items-center justify-center text-eal-gold text-xl">
-                                <i class="fa-solid fa-house-chimney"></i>
-                            </div>
-                            <span class="bg-eal-gold text-eal-navy text-[10px] font-extrabold uppercase px-3 py-1 rounded-full text-right" data-i18n="p.13">Protege tu patrimonio</span>
-                        </div>
-
-                        <h3 class="text-2xl font-bold font-serif text-white mb-2" data-i18n="p.14">Seguro de Hogar</h3>
-                        <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-6">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
-                                <span data-i18n="p.10" data-i18n-html>Protege la estructura de tu casa o apartamento.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
-                                <span data-i18n="p.11" data-i18n-html>Cobertura ante incendio, terremoto, caída de árboles, daños por humo, inundaciones, daños por agua y otros riesgos.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
-                                <span data-i18n="p.12" data-i18n-html>Puedes endosar tu póliza a favor del banco para respaldar tu hipoteca.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-4 border-t border-white/10 flex items-center justify-end mt-auto">
-                        <a href="#cotizar" onclick="selectPlanInForm('Seguro de Hogar')" class="bg-eal-gold hover:bg-eal-goldHover text-eal-navy font-bold text-xs uppercase px-5 py-2.5 rounded-xl transition" data-i18n="p.17">
-                            Cotiza tu seguro
-                        </a>
-                    </div>
-                </div>
-                <!-- PLAN 2 -->
-                <div class="bg-eal-navy text-white rounded-3xl p-6 sm:p-8 border border-eal-gold/40 shadow-xl flex flex-col justify-between relative overflow-hidden">
-                    <div>
-                        <div class="flex items-center justify-between gap-3 mb-4">
-                            <div class="w-12 h-12 shrink-0 rounded-2xl bg-eal-gold/20 border border-eal-gold flex items-center justify-center text-eal-gold text-xl">
-                                <i class="fa-solid fa-couch"></i>
-                            </div>
-                            <span class="bg-eal-gold text-eal-navy text-[10px] font-extrabold uppercase px-3 py-1 rounded-full text-right" data-i18n="p.22">Desde $50 / año</span>
-                        </div>
-
-                        <h3 class="text-2xl font-bold font-serif text-white mb-2" data-i18n="p.23">Seguro de Contenido</h3>
-                        <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-6">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
-                                <span data-i18n="p.18" data-i18n-html>Protege tus pertenencias personales, incluyendo muebles, electrodomésticos, equipos electrónicos, ropa y otros bienes.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
-                                <span data-i18n="p.19" data-i18n-html>Cobertura ante incendio, rayo, daños por agua, robo, inundaciones y otros riesgos.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
-                                <span data-i18n="p.20" data-i18n-html>Incluye responsabilidad civil frente a terceros con una <strong class="text-eal-gold">suma asegurada de $100,000</strong>. Por ejemplo, si una filtración de agua de tu apartamento ocasiona daños a un vecino.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
-                                <span data-i18n="p.21" data-i18n-html>Ideal tanto para propietarios como para personas que viven alquiladas.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-4 border-t border-white/10 flex items-center justify-end mt-auto">
-                        <a href="#cotizar" onclick="selectPlanInForm('Seguro de Contenido')" class="bg-eal-gold hover:bg-eal-goldHover text-eal-navy font-bold text-xs uppercase px-5 py-2.5 rounded-xl transition" data-i18n="p.26">
-                            Cotiza tu seguro
-                        </a>
                     </div>
                 </div>
 
@@ -880,35 +796,6 @@
     })();
     </script>
 
-    <!-- COBERTURAS DE TU PÓLIZA -->
-    <section class="py-12 bg-white border-y border-slate-200">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h4 class="text-2xl sm:text-3xl font-bold font-serif text-eal-navy text-center mb-8" data-i18n="cov.title">Coberturas de tu póliza:</h4>
-            <div class="bg-eal-navy rounded-3xl border border-eal-gold/50 shadow-xl px-4 py-6 grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-y-6">
-                <div class="flex flex-col items-center justify-center gap-2 px-6 sm:px-8 py-2 ">
-                    <i class="fa-solid fa-fire text-3xl sm:text-4xl text-eal-gold"></i>
-                    <span class="font-bold text-sm sm:text-base text-white" data-i18n="cov.1">Incendio</span>
-                </div>
-                <div class="flex flex-col items-center justify-center gap-2 px-6 sm:px-8 py-2 sm:border-l-2 sm:border-eal-gold/60">
-                    <i class="fa-solid fa-house-crack text-3xl sm:text-4xl text-eal-gold"></i>
-                    <span class="font-bold text-sm sm:text-base text-white" data-i18n="cov.2">Terremoto</span>
-                </div>
-                <div class="flex flex-col items-center justify-center gap-2 px-6 sm:px-8 py-2 sm:border-l-2 sm:border-eal-gold/60">
-                    <i class="fa-solid fa-droplet text-3xl sm:text-4xl text-eal-gold"></i>
-                    <span class="font-bold text-sm sm:text-base text-white" data-i18n="cov.3">Daños por agua</span>
-                </div>
-                <div class="flex flex-col items-center justify-center gap-2 px-6 sm:px-8 py-2 sm:border-l-2 sm:border-eal-gold/60">
-                    <i class="fa-solid fa-user-ninja text-3xl sm:text-4xl text-eal-gold"></i>
-                    <span class="font-bold text-sm sm:text-base text-white" data-i18n="cov.4">Robo</span>
-                </div>
-                <div class="flex flex-col items-center justify-center gap-2 px-6 sm:px-8 py-2 sm:border-l-2 sm:border-eal-gold/60">
-                    <i class="fa-solid fa-cloud-showers-heavy text-3xl sm:text-4xl text-eal-gold"></i>
-                    <span class="font-bold text-sm sm:text-base text-white" data-i18n="cov.5">Inundación</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- PREGUNTAS FRECUENTES -->
     <section class="py-20 bg-slate-100">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -980,6 +867,462 @@
             </div>
         </div>
     </section>
+
+    <!-- PLANES DE COBERTURA -->
+    <section class="py-16 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-extrabold text-eal-navy font-serif" data-i18n="p.27">Coberturas Diseñadas para tu Hogar</h2>
+                <p class="text-slate-600 text-sm mt-2" data-i18n="p.28">Protege la estructura de tu vivienda, tus pertenencias o ambas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+
+                <!-- PLAN 1 -->
+                <div class="bg-eal-navy text-white rounded-3xl p-6 sm:p-8 border border-eal-gold/30 shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 shrink-0 rounded-2xl bg-eal-gold/20 border border-eal-gold flex items-center justify-center text-eal-gold text-xl">
+                                <i class="fa-solid fa-house-chimney"></i>
+                            </div>
+                            <span class="bg-eal-gold text-eal-navy text-[10px] font-extrabold uppercase px-3 py-1 rounded-full text-right" data-i18n="p.13">Protege tu patrimonio</span>
+                        </div>
+
+                        <h3 class="text-2xl font-bold font-serif text-white mb-2" data-i18n="p.14">Seguro de Hogar</h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
+                                <span data-i18n="p.10" data-i18n-html>Protege la estructura de tu casa o apartamento.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
+                                <span data-i18n="p.11" data-i18n-html>Cobertura ante incendio, terremoto, caída de árboles, daños por humo, inundaciones, daños por agua y otros riesgos.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
+                                <span data-i18n="p.12" data-i18n-html>Puedes endosar tu póliza a favor del banco para respaldar tu hipoteca.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+                <!-- PLAN 2 -->
+                <div class="bg-eal-navy text-white rounded-3xl p-6 sm:p-8 border border-eal-gold/40 shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 shrink-0 rounded-2xl bg-eal-gold/20 border border-eal-gold flex items-center justify-center text-eal-gold text-xl">
+                                <i class="fa-solid fa-couch"></i>
+                            </div>
+                            <span class="bg-eal-gold text-eal-navy text-[10px] font-extrabold uppercase px-3 py-1 rounded-full text-right" data-i18n="p.22">Desde $50 / año</span>
+                        </div>
+
+                        <h3 class="text-2xl font-bold font-serif text-white mb-2" data-i18n="p.23">Seguro de Contenido</h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
+                                <span data-i18n="p.18" data-i18n-html>Protege tus pertenencias personales, incluyendo muebles, electrodomésticos, equipos electrónicos, ropa y otros bienes.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
+                                <span data-i18n="p.19" data-i18n-html>Cobertura ante incendio, rayo, daños por agua, robo, inundaciones y otros riesgos.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
+                                <span data-i18n="p.20" data-i18n-html>Incluye responsabilidad civil frente a terceros con una <strong class="text-eal-gold">suma asegurada de $100,000</strong>. Por ejemplo, si una filtración de agua de tu apartamento ocasiona daños a un vecino.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-eal-gold mt-1"></i>
+                                <span data-i18n="p.21" data-i18n-html>Ideal tanto para propietarios como para personas que viven alquiladas.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- COBERTURAS DE TU PÓLIZA -->
+    <section class="py-12 bg-white border-y border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h4 class="text-2xl sm:text-3xl font-bold font-serif text-eal-navy text-center mb-8" data-i18n="cov.title">Coberturas de tu póliza:</h4>
+            <div class="bg-eal-navy rounded-3xl border border-eal-gold/50 shadow-xl px-4 py-6 grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-y-6">
+                <div class="flex flex-col items-center justify-center gap-2 px-6 sm:px-8 py-2 ">
+                    <i class="fa-solid fa-fire text-3xl sm:text-4xl text-eal-gold"></i>
+                    <span class="font-bold text-sm sm:text-base text-white" data-i18n="cov.1">Incendio</span>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 px-6 sm:px-8 py-2 sm:border-l-2 sm:border-eal-gold/60">
+                    <i class="fa-solid fa-house-crack text-3xl sm:text-4xl text-eal-gold"></i>
+                    <span class="font-bold text-sm sm:text-base text-white" data-i18n="cov.2">Terremoto</span>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 px-6 sm:px-8 py-2 sm:border-l-2 sm:border-eal-gold/60">
+                    <i class="fa-solid fa-droplet text-3xl sm:text-4xl text-eal-gold"></i>
+                    <span class="font-bold text-sm sm:text-base text-white" data-i18n="cov.3">Daños por agua</span>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 px-6 sm:px-8 py-2 sm:border-l-2 sm:border-eal-gold/60">
+                    <i class="fa-solid fa-user-ninja text-3xl sm:text-4xl text-eal-gold"></i>
+                    <span class="font-bold text-sm sm:text-base text-white" data-i18n="cov.4">Robo</span>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 px-6 sm:px-8 py-2 sm:border-l-2 sm:border-eal-gold/60">
+                    <i class="fa-solid fa-cloud-showers-heavy text-3xl sm:text-4xl text-eal-gold"></i>
+                    <span class="font-bold text-sm sm:text-base text-white" data-i18n="cov.5">Inundación</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: RESEÑAS DE GOOGLE -->
+    <style>
+    .rvw{background:#f1f5f9;padding:48px 0 48px}
+    .rvw-in{max-width:80rem;margin:0 auto;padding:0 1rem}
+    .rvw-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:26px}
+    .rvw-kick{color:#A98A42;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .rvw h2{font-family:"Playfair Display",Georgia,serif;font-weight:800;color:#002157;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:6px 0 0}
+    .rvw h2 em{color:#C6A353}
+    .rvw-score{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:12px 18px;box-shadow:0 6px 18px rgba(0,33,87,.06)}
+    .rvw-score .rvw-g{width:36px;height:36px}
+    .rvw-score b{font:800 28px/1 "Playfair Display",serif;color:#002157}
+    .rvw-score .rvw-st{font-size:15px}
+    .rvw-score small{display:block;color:#64748b;font-size:12.5px}
+    .rvw-wrap{position:relative;padding:0 40px}
+    .rvw-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 4px 20px;scrollbar-width:none}
+    .rvw-track::-webkit-scrollbar{display:none}
+    .rvw-card{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(0,33,87,.08);transition:transform .25s,box-shadow .25s,border-color .25s;min-height:250px;font:inherit;color:#1e293b}
+    .rvw-card:hover,.rvw-card:focus-visible{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,33,87,.16);border-color:#C6A353;outline:none}
+    .rvw-who{display:flex;align-items:center;gap:12px}
+    .rvw-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+    .rvw-who b{display:block;color:#002157;font-size:15px;line-height:1.2}
+    .rvw-who small{color:#64748b;font-size:12.5px}
+    .rvw-who .rvw-g{margin-left:auto;width:22px;height:22px;flex:none}
+    .rvw-st{color:#FBBC04;font-size:14px;letter-spacing:1px}
+    .rvw-txt{white-space:pre-line;color:#334155;font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+    .rvw-note{font-size:12px;color:#94a3b8;font-style:italic;margin-top:-4px}
+    .rvw-note:empty{display:none}
+    .rvw-more{margin-top:auto;color:#A98A42;font-weight:800;font-size:13px}
+    .rvw-arr{position:absolute;top:50%;transform:translateY(-60%);width:50px;height:50px;border-radius:50%;border:0;background:#C6A353;color:#002157;font-size:17px;cursor:pointer;box-shadow:0 8px 20px rgba(0,33,87,.25);z-index:2;transition:background .2s}
+    .rvw-arr:hover{background:#A98A42;color:#fff}
+    .rvw-arr.l{left:-14px}.rvw-arr.r{right:-14px}
+    .rvw-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+    .rvw-dots button{width:10px;height:10px;border-radius:99px;border:0;background:#cbd5e1;cursor:pointer;padding:0;transition:.3s}
+    .rvw-dots button.on{width:28px;background:#C6A353}
+    .rvw-pause{display:block;margin:8px auto 0;background:none;border:0;color:#64748b;font-size:13px;font-weight:700;cursor:pointer}
+    .rvw-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+    .rvw-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:14px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;min-height:48px;transition:.2s}
+    .rvw-btn.g{background:#C6A353;color:#002157;box-shadow:0 8px 20px rgba(198,163,83,.35)}
+    .rvw-btn.g:hover{background:#A98A42;color:#fff}
+    .rvw-btn.o{border:1.5px solid #002157;color:#002157}
+    .rvw-btn.o:hover{background:#002157;color:#fff}
+    @media(max-width:980px){.rvw-card{flex-basis:calc((100% - 20px)/2)}}
+    @media(max-width:640px){.rvw-card{flex-basis:100%}.rvw-wrap{padding:0 26px}.rvw-arr{width:42px;height:42px;font-size:15px}.rvw-arr.l{left:-4px}.rvw-arr.r{right:-4px}}
+    .rvw-md{position:fixed;inset:0;background:rgba(0,16,45,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999}
+    .rvw-md.on{display:flex;animation:rvwF .25s ease}
+    @keyframes rvwF{from{opacity:0}to{opacity:1}}
+    .rvw-mc{background:#fff;border-radius:24px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:30px 28px 24px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:rvwP .3s ease}
+    @keyframes rvwP{from{transform:scale(.93) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+    .rvw-x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#eef2f8;color:#002157;font-size:17px;cursor:pointer}
+    .rvw-mc .rvw-who{padding-right:44px;margin-bottom:12px}
+    .rvw-mc .rvw-st{font-size:18px}
+    .rvw-q{font:700 60px/1 "Playfair Display",serif;color:#C6A353;display:block;height:30px;margin-top:10px}
+    .rvw-full{white-space:pre-line;font-size:17px;line-height:1.65;color:#1e293b;margin:0 0 18px}
+    .rvw-src{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding-top:14px;font-size:13px;color:#64748b}
+    .rvw-src a{color:#002157;font-weight:800}
+    .rvw-nv{display:flex;gap:8px}
+    .rvw-nv button{width:42px;height:42px;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;color:#002157;cursor:pointer}
+    @media (prefers-reduced-motion:reduce){.rvw *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+    </style>
+    <section id="resenas" class="rvw scroll-mt-24" aria-label="Opiniones de Google">
+        <div class="rvw-in">
+            <div class="rvw-head">
+                <div>
+                    <div class="rvw-kick" data-i18n="rv.kick">Lo que dicen nuestros clientes</div>
+                </div>
+                <div class="rvw-score"><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><div><b>5.0</b> <span class="rvw-st">★★★★★</span><small data-i18n="rv.count">Más de 50 opiniones en Google</small></div></div>
+            </div>
+            <div class="rvw-wrap">
+                <button type="button" class="rvw-arr l" id="rvwPrev" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="rvw-track" id="rvwTrack">
+                <button type="button" class="rvw-card" data-i="0" aria-label="Mariela Sanson">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#002157">MS</span><span><b>Mariela Sanson</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Eduardo Lemos es un profesional excepcional. Me ha ayudado muchísimo con mi seguro de salud, gestionando mis preautorizaciones, que recibo prácticamente al día siguiente, y tramitando mis reclamos de salud de manera rápida y eficiente.
+
+Además, me ha conseguido excelentes seguros para mi apartamento y mi carro nuevo. Siempre está pendiente, brinda una atención de primera y demuestra un gran compromiso con sus clientes.
+
+¡Es lo máximo! Estoy encantada con su servicio y profesionalismo. Lo recomiendo 100%. ¡Excelente persona y excelente profesional!</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="1" aria-label="Cheryl Gaines">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#A98A42">CG</span><span><b>Cheryl Gaines</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Caring, honest and knowledgeable: these are the characteristics that describe Eduardo Lemos. He genuinely cares about helping people secure the best health insurance. He reviews the policies that best suit your needs, your health status and your budget. Eduardo is honest about what to expect from the various health insurance options. He discusses pre-existing conditions, waiting periods and exclusions.
+Eduardo is knowledgeable about the insurance industry in Panama. He has worked on the corporate side of the insurance industry: health, life, auto etc. and he is using his knowledge to help his clients navigate the health insurance process in Panama. Eduardo is more than my broker. He is a friend that I trust will assist me when I need to access healthcare in Panama.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="2" aria-label="Taylor McCormick">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#1f6f8b">TM</span><span><b>Taylor McCormick</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">I met with Eduardo, and he explained all of my options in a way that was so easy to understand. After applying for my insurance, I received my policy within a week! He was incredibly helpful throughout the entire process.
+
+Just the other day, I had an urgent question regarding my coverage while dealing with a medical situation. I called him unexpectedly, and he answered right away and got me an answer within an hour! His responsiveness, knowledge, and willingness to help truly exceeded my expectations. I highly, highly recommend Eduardo!</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="3" aria-label="Marci Camenisch">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#7a4d9c">MC</span><span><b>Marci Camenisch</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Eduardo Lemos and his team have served us so well, from health insurance to home and contents insurance. You know you are dealing with honest people of good character with this group. Being bilingual was a tremendous bonus for us. Highly recommend for all insurance inquiries and needs.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="4" aria-label="Carmen Vásquez">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#2e7d5b">CV</span><span><b>Carmen Vásquez</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Quedé muy satisfecha con la atención recibida. Se nota que el Licenciado Eduardo Lemos conoce bien su trabajo: me escuchó, resolvió todas mis dudas y me orientó hacia la mejor opción. Un trato cercano y profesional que da mucha confianza. ¡Lo recomiendo al 100%</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="5" aria-label="Caroline F">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#b5523b">CF</span><span><b>Caroline F</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">I highly recommend working with Eduardo Lemos at EAL Seguros. He listened to my concerns and priorities. He compared my prior coverage to my new options. I made my choice and now have better coverage for less money with a convenient monthly payment plan. Eduardo kept me in the loop through the underwriting process, the delivery of my membership card, and the billing process. Exceeded my expectations.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="6" aria-label="Al Panico">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#002157">AP</span><span><b>Al Panico</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">I've had great service from EAL Seguros. They helped me find a good insurance plan that fit my budget and continue to look for better plans when I request it. With my current plan they even help me make appointments with specialists when I request it. This is a great help when you do not speak Spanish fluently.
+
+I found Eduardo to be very responsive. He always replied to my WhatsApp or email requests very quickly. I really appreciate their service.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="7" aria-label="Lelis Gutiérrez">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#A98A42">LG</span><span><b>Lelis Gutiérrez</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Excelente atención. Es un profesional muy competente y amable, que me asesoró con paciencia y claridad para elegir las mejores opciones según mis necesidades. Sin duda lo recomiendo.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="8" aria-label="Trudy-Ann Armand">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#1f6f8b">TA</span><span><b>Trudy-Ann Armand</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Eduardo provides excellent service. He came to my residence and patiently explained my options for health care. He helped me fill out the paperwork and I was approved in a few days. Finalizing my coverage was such a relief. If you need help with insurance in Panama, reach out to Eduardo.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="9" aria-label="Sonia Johnson">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#7a4d9c">SJ</span><span><b>Sonia Johnson</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">I contacted Mr. Eduardo Lemos when I wanted to find better private health insurance and found him to be very professional, knowledgeable and extremely informative. He is very reliable and helpful. He has excellent communication skills as well. I know I can depend on him to answer any questions I may have and highly recommend him for any of your insurance needs.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="10" aria-label="Mia Gonzales">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#2e7d5b">MG</span><span><b>Mia Gonzales</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">I had a wonderful experience with the customer service I received for my car insurance. Eduardo was extremely friendly, professional, and pleasant to work with. He provided a lot of helpful information and took the time to explain everything clearly, making sure I understood all the details.
+
+What I appreciated most was how welcoming, knowledgeable, and helpful. I feel confident knowing that I can reach out whenever I have questions or need assistance and receive the information I need.
+
+Excellent customer service from beginning to end! I truly appreciate the positive experience and would definitely recommend their service to others.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="11" aria-label="Harriott Johnson">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#b5523b">HJ</span><span><b>Harriott Johnson</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Eduardo Lemos is EAL Insurance Broker and he is exceptional! Eduardo is thorough, concise, very personable and honest. First I heard about Eduardo through word of mouth. Within days of hearing his name from one friend who purchased medical and auto insurance from him I heard about him through another friend who had just sat down with him for her insurance needs. I am from the USA and I used his services for medical insurance coverage in Panama. He took his time with me and reviewed my current policy from the USA as it pertained to overseas coverage. The questions that we came across when reading the policy together he followed up and got answers. In the end, he informed me that I had excellent medical insurance for hospital stays and for doctor appointments. He didn't just go by what the documentation of my coverage said he gave me easy inexpensive ways to test my coverage and he followed up. Then he informed me that I did not need to purchase medical insurance coverage in Panama. I have never had this type of personable and informative service in the USA. In the USA an insurance representative will try to sell you some type of service to cover the time that they spent working with you. Not only did I talk one on one with Eduardo but I also attended his workshops on insurance. He knows the insurance business well and he will not sell you coverage is you do not need it. Lastly, before actually meeting Eduardo, my friends were so impressed with him and with his services I volunteered to assist him with the workshops he held in my building. Eduardo is absolutely a top quality person and I strongly suggest that you give him a call and set up an appointment for any of your insurance needs.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="12" aria-label="John Reno Veillon">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#002157">JR</span><span><b>John Reno Veillon</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">As clients of EAL, my wife and I highly recommend Eduardo and EAL Corredor de Seguros. Eduardo consistently responds to our inquires in a timely manner, demonstrates exceptional attention to detail, and genuinely cares about the needs of his clients. He is trustworthy, knowledgeable, and attentive insurance professional.
+
+We also appreciate EAL's user-friendly bilingual website, which is thoughtfully organized by insurance category, including auto, health, and travel insurance, making it particularly helpful for both English and Spanish speaking clients.
+
+We wholeheartedly recommend Eduardo and the insurance products and services he offers. His professionalism and commitment to personalized customer service are truly commendable.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="13" aria-label="Vanessa Cook">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#A98A42">VC</span><span><b>Vanessa Cook</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Eduardo has been a tremendous assist to both my husband and I in dealing with our insurance coverage. His patient, caring and professional approach is much appreciated in dealing with these sometimes confusing and complicated policies. We have referred him to our circle of friends.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="14" aria-label="Monica Readus">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#1f6f8b">MR</span><span><b>Monica Readus</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">I met Eduardo last spring at a seminar where he was presenting. He was thorough and extremely knowledgeable about the industry overall, as well as specific institutions in the area. I subsequently made an appointment to further discuss my coverage needs and suitable providers.
+Eduardo and his team were extremely efficient, accessible, and I was insured in a little more than 2 weeks time. It was a great experience.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="15" aria-label="Nate Hogan">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#7a4d9c">NH</span><span><b>Nate Hogan</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Eduardo is knowledgeable, personable and genuinely cares about his clients! We leverage EAL for home and auto insurance and were considering him for health insurance until we decided to move from Panamá.
+
+We highly recommend EAL for all of your insurance needs. He's responsive and knows the products intimately.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="16" aria-label="Rolando Ayala">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#2e7d5b">RA</span><span><b>Rolando Ayala</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Exceptional service from EAL Corredor de Seguros! Eduardo demonstrated outstanding professionalism, knowledge, patience, and dedication throughout the process of securing my car, homeowner’s, and apartment liability insurance. He took the time to understand my needs, clearly explained the options, and ensured I made informed decisions. His responsiveness, attention to detail, and genuine commitment made the entire experience smooth and stress-free. I highly recommend Eduardo and EAL Corredor de Seguros without hesitation!</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="17" aria-label="Juan Carlos de Sedas Ortega">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#b5523b">JC</span><span><b>Juan Carlos de Sedas Ortega</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Quiero destacar la excelente labor que realiza Eduardo Lemos como corredor de seguros. Su amplia experiencia en este campo, su profesionalismo y su dedicación hacen que cada asesoría sea una experiencia de confianza y tranquilidad.
+
+Eduardo no se limita únicamente a ofrecer o vender un seguro, sino que se preocupa genuinamente por acompañar a sus clientes durante todo el proceso, brindando orientación, seguimiento y apoyo en cada trámite que sea necesario.
+
+Pero lo que realmente lo distingue es su gran calidad humana. Es una persona noble, servicial, respetuosa y siempre dispuesta a tender una mano, compartir sus conocimientos y colaborar desinteresadamente cuando alguien necesita ayuda.
+
+Mi reconocimiento y agradecimiento para Eduardo Lemos, un profesional ejemplar y, sobre todo, un excelente ser humano.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="18" aria-label="Linett Salerno">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#002157">LS</span><span><b>Linett Salerno</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Cuento con más de 25 años de experiencia trabajando con corredores de seguros, tanto en el ámbito personal como corporativo. A lo largo de mi trayectoria, he aprendido que la excelencia se demuestra en tres aspectos fundamentales: la rapidez de respuesta, la capacidad de ofrecer soluciones efectivas y la calidad del servicio al cliente.
+
+Hoy puedo decir que he encontrado esas cualidades en EAL. Su profesionalismo, compromiso y atención marcan la diferencia. Sin duda, los recomiendo ampliamente.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="19" aria-label="Gun Tanoto">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#A98A42">GT</span><span><b>Gun Tanoto</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">If you plan to live or retire in Panama and need any types of insurance, from health to property insurance, Eduardo is the person you would definitely want to talk to. He would guide you through the process, including the pros and cons of all the different insurance products, and his recommendation. I have got my insurance though him and his company.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="20" aria-label="The Lady At 60 (Ageless Beauty)">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#1f6f8b">TL</span><span><b>The Lady At 60 (Ageless Beauty)</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Thank goodness I attended a medical meeting where I met Eduardo and scheduled with him to go over my health care needs. I have been looking for international emergency insurance that would cover me living abroad with pre-existing conditions. Eduardo found me the right coverage that gave me piece of mind and affordable monthly premiums. Now I can live my retirement life without worrying about what may happen if I have another emergency health issue. He went above and beyond to get me the coverage I need.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="21" aria-label="Sabrina Rogers">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#7a4d9c">SR</span><span><b>Sabrina Rogers</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Working with Eduardo has been an absolute pleasure. He is incredibly knowledgeable, patient, and genuinely invested in finding the best healthcare coverage for your needs rather than just chasing a commission. Even after the policy was finalized, he has consistently followed up and remained super responsive to all my ongoing questions. If you want a broker who truly puts your best interests first, I can't recommend Eduardo enough!</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="22" aria-label="Ramon Harris">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#2e7d5b">RH</span><span><b>Ramon Harris</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Yes, Mr. Lemos provides Exceptional Service. Not only does he know the product offering, but he also understands the meaning of service. He follows up a very timely manner, open to questions and explanations, and in the final analysis he gets the job done a lot of hassle. His English is very good as well as his Spanish. So, if you’re an Expat, he makes it easy to navigate the insurance offerings.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="rvw-card" data-i="23" aria-label="City Life 0825">
+                    <span class="rvw-who"><span class="rvw-av" style="background:#b5523b">CL</span><span><b>City Life 0825</b><small class="rvw-date">Diciembre 2026</small></span><svg class="rvw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+                    <span class="rvw-st" aria-label="5/5">★★★★★</span>
+                    <span class="rvw-txt">Eduardo came to my rescue when I needed help most. I had my first car accident in Panama and was unfamiliar with the insurance claims process. Frustrated by how long the insurance company was taking just to get things started, I turned to Eduardo for help. He immediately stepped in, contacted the insurance company, and got everything moving. I was so impressed by his persistence, dedication, and follow-through that I've trusted him as my insurance broker ever since.</span>
+                    <span class="rvw-note"></span>
+                    <span class="rvw-more"><span data-i18n="rv.read">Leer reseña completa</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                </div>
+                <button type="button" class="rvw-arr r" id="rvwNext" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="rvw-dots" id="rvwDots"></div>
+            <button type="button" class="rvw-pause" id="rvwPause"><i class="fa-solid fa-pause"></i> <span data-i18n="rv.pause">Pausar</span></button>
+            <div class="rvw-ctas">
+                <a class="rvw-btn g" href="https://g.page/r/Ce0nyzQf6PquEBM/review" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> <span data-i18n="rv.leave">Deja tu reseña</span></a>
+                <a class="rvw-btn o" href="https://www.google.com/search?q=EAL+Corredor+de+Seguros#lrd=0xa58cef482cc9a92f:0xaefae81f34cb27ed,1,,,," target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="rv.all">Ver todas en Google</span></a>
+            </div>
+        </div>
+    </section>
+    <div class="rvw-md" id="rvwMd" role="dialog" aria-modal="true" aria-labelledby="rvwMName">
+        <div class="rvw-mc">
+            <button type="button" class="rvw-x" id="rvwClose" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            <div class="rvw-who"><span class="rvw-av" id="rvwMAv"></span><div><b id="rvwMName"></b><small id="rvwMDate"></small></div></div>
+            <div class="rvw-st" id="rvwMStars"></div>
+            <span class="rvw-q">“</span>
+            <p class="rvw-full" id="rvwMText"></p>
+            <p class="rvw-note" id="rvwMNote" style="margin:-8px 0 14px"></p>
+            <div class="rvw-src">
+                <span><i class="fa-brands fa-google"></i> <span data-i18n="rv.pub">Publicada en Google</span> · <a href="https://www.google.com/search?q=EAL+Corredor+de+Seguros#lrd=0xa58cef482cc9a92f:0xaefae81f34cb27ed,1,,,," target="_blank" rel="noopener" data-i18n="rv.see">Ver en Google</a></span>
+                <span class="rvw-nv"><button type="button" id="rvwMPrev" aria-label="Anterior"><i class="fa-solid fa-arrow-left"></i></button><button type="button" id="rvwMNext" aria-label="Siguiente"><i class="fa-solid fa-arrow-right"></i></button></span>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function () {
+        const R = [{"n": "Mariela Sanson", "o": "es", "es": "Eduardo Lemos es un profesional excepcional. Me ha ayudado muchísimo con mi seguro de salud, gestionando mis preautorizaciones, que recibo prácticamente al día siguiente, y tramitando mis reclamos de salud de manera rápida y eficiente.\n\nAdemás, me ha conseguido excelentes seguros para mi apartamento y mi carro nuevo. Siempre está pendiente, brinda una atención de primera y demuestra un gran compromiso con sus clientes.\n\n¡Es lo máximo! Estoy encantada con su servicio y profesionalismo. Lo recomiendo 100%. ¡Excelente persona y excelente profesional!", "en": "Eduardo Lemos es un profesional excepcional. Me ha ayudado muchísimo con mi seguro de salud, gestionando mis preautorizaciones, que recibo prácticamente al día siguiente, y tramitando mis reclamos de salud de manera rápida y eficiente.\n\nAdemás, me ha conseguido excelentes seguros para mi apartamento y mi carro nuevo. Siempre está pendiente, brinda una atención de primera y demuestra un gran compromiso con sus clientes.\n\n¡Es lo máximo! Estoy encantada con su servicio y profesionalismo. Lo recomiendo 100%. ¡Excelente persona y excelente profesional!"}, {"n": "Cheryl Gaines", "o": "en", "es": "Caring, honest and knowledgeable: these are the characteristics that describe Eduardo Lemos. He genuinely cares about helping people secure the best health insurance. He reviews the policies that best suit your needs, your health status and your budget. Eduardo is honest about what to expect from the various health insurance options. He discusses pre-existing conditions, waiting periods and exclusions.\nEduardo is knowledgeable about the insurance industry in Panama. He has worked on the corporate side of the insurance industry: health, life, auto etc. and he is using his knowledge to help his clients navigate the health insurance process in Panama. Eduardo is more than my broker. He is a friend that I trust will assist me when I need to access healthcare in Panama.", "en": "Caring, honest and knowledgeable: these are the characteristics that describe Eduardo Lemos. He genuinely cares about helping people secure the best health insurance. He reviews the policies that best suit your needs, your health status and your budget. Eduardo is honest about what to expect from the various health insurance options. He discusses pre-existing conditions, waiting periods and exclusions.\nEduardo is knowledgeable about the insurance industry in Panama. He has worked on the corporate side of the insurance industry: health, life, auto etc. and he is using his knowledge to help his clients navigate the health insurance process in Panama. Eduardo is more than my broker. He is a friend that I trust will assist me when I need to access healthcare in Panama."}, {"n": "Taylor McCormick", "o": "en", "en": "I met with Eduardo, and he explained all of my options in a way that was so easy to understand. After applying for my insurance, I received my policy within a week! He was incredibly helpful throughout the entire process.\n\nJust the other day, I had an urgent question regarding my coverage while dealing with a medical situation. I called him unexpectedly, and he answered right away and got me an answer within an hour! His responsiveness, knowledge, and willingness to help truly exceeded my expectations. I highly, highly recommend Eduardo!", "es": "I met with Eduardo, and he explained all of my options in a way that was so easy to understand. After applying for my insurance, I received my policy within a week! He was incredibly helpful throughout the entire process.\n\nJust the other day, I had an urgent question regarding my coverage while dealing with a medical situation. I called him unexpectedly, and he answered right away and got me an answer within an hour! His responsiveness, knowledge, and willingness to help truly exceeded my expectations. I highly, highly recommend Eduardo!"}, {"n": "Marci Camenisch", "o": "en", "en": "Eduardo Lemos and his team have served us so well, from health insurance to home and contents insurance. You know you are dealing with honest people of good character with this group. Being bilingual was a tremendous bonus for us. Highly recommend for all insurance inquiries and needs.", "es": "Eduardo Lemos and his team have served us so well, from health insurance to home and contents insurance. You know you are dealing with honest people of good character with this group. Being bilingual was a tremendous bonus for us. Highly recommend for all insurance inquiries and needs."}, {"n": "Carmen Vásquez", "o": "es", "es": "Quedé muy satisfecha con la atención recibida. Se nota que el Licenciado Eduardo Lemos conoce bien su trabajo: me escuchó, resolvió todas mis dudas y me orientó hacia la mejor opción. Un trato cercano y profesional que da mucha confianza. ¡Lo recomiendo al 100%", "en": "Quedé muy satisfecha con la atención recibida. Se nota que el Licenciado Eduardo Lemos conoce bien su trabajo: me escuchó, resolvió todas mis dudas y me orientó hacia la mejor opción. Un trato cercano y profesional que da mucha confianza. ¡Lo recomiendo al 100%"}, {"n": "Caroline F", "o": "en", "en": "I highly recommend working with Eduardo Lemos at EAL Seguros. He listened to my concerns and priorities. He compared my prior coverage to my new options. I made my choice and now have better coverage for less money with a convenient monthly payment plan. Eduardo kept me in the loop through the underwriting process, the delivery of my membership card, and the billing process. Exceeded my expectations.", "es": "I highly recommend working with Eduardo Lemos at EAL Seguros. He listened to my concerns and priorities. He compared my prior coverage to my new options. I made my choice and now have better coverage for less money with a convenient monthly payment plan. Eduardo kept me in the loop through the underwriting process, the delivery of my membership card, and the billing process. Exceeded my expectations."}, {"n": "Al Panico", "o": "en", "en": "I've had great service from EAL Seguros. They helped me find a good insurance plan that fit my budget and continue to look for better plans when I request it. With my current plan they even help me make appointments with specialists when I request it. This is a great help when you do not speak Spanish fluently.\n\nI found Eduardo to be very responsive. He always replied to my WhatsApp or email requests very quickly. I really appreciate their service.", "es": "I've had great service from EAL Seguros. They helped me find a good insurance plan that fit my budget and continue to look for better plans when I request it. With my current plan they even help me make appointments with specialists when I request it. This is a great help when you do not speak Spanish fluently.\n\nI found Eduardo to be very responsive. He always replied to my WhatsApp or email requests very quickly. I really appreciate their service."}, {"n": "Lelis Gutiérrez", "o": "es", "es": "Excelente atención. Es un profesional muy competente y amable, que me asesoró con paciencia y claridad para elegir las mejores opciones según mis necesidades. Sin duda lo recomiendo.", "en": "Excelente atención. Es un profesional muy competente y amable, que me asesoró con paciencia y claridad para elegir las mejores opciones según mis necesidades. Sin duda lo recomiendo."}, {"n": "Trudy-Ann Armand", "o": "en", "en": "Eduardo provides excellent service. He came to my residence and patiently explained my options for health care. He helped me fill out the paperwork and I was approved in a few days. Finalizing my coverage was such a relief. If you need help with insurance in Panama, reach out to Eduardo.", "es": "Eduardo provides excellent service. He came to my residence and patiently explained my options for health care. He helped me fill out the paperwork and I was approved in a few days. Finalizing my coverage was such a relief. If you need help with insurance in Panama, reach out to Eduardo."}, {"n": "Sonia Johnson", "o": "en", "en": "I contacted Mr. Eduardo Lemos when I wanted to find better private health insurance and found him to be very professional, knowledgeable and extremely informative. He is very reliable and helpful. He has excellent communication skills as well. I know I can depend on him to answer any questions I may have and highly recommend him for any of your insurance needs.", "es": "I contacted Mr. Eduardo Lemos when I wanted to find better private health insurance and found him to be very professional, knowledgeable and extremely informative. He is very reliable and helpful. He has excellent communication skills as well. I know I can depend on him to answer any questions I may have and highly recommend him for any of your insurance needs."}, {"n": "Mia Gonzales", "o": "en", "en": "I had a wonderful experience with the customer service I received for my car insurance. Eduardo was extremely friendly, professional, and pleasant to work with. He provided a lot of helpful information and took the time to explain everything clearly, making sure I understood all the details.\n\nWhat I appreciated most was how welcoming, knowledgeable, and helpful. I feel confident knowing that I can reach out whenever I have questions or need assistance and receive the information I need.\n\nExcellent customer service from beginning to end! I truly appreciate the positive experience and would definitely recommend their service to others.", "es": "I had a wonderful experience with the customer service I received for my car insurance. Eduardo was extremely friendly, professional, and pleasant to work with. He provided a lot of helpful information and took the time to explain everything clearly, making sure I understood all the details.\n\nWhat I appreciated most was how welcoming, knowledgeable, and helpful. I feel confident knowing that I can reach out whenever I have questions or need assistance and receive the information I need.\n\nExcellent customer service from beginning to end! I truly appreciate the positive experience and would definitely recommend their service to others."}, {"n": "Harriott Johnson", "o": "en", "en": "Eduardo Lemos is EAL Insurance Broker and he is exceptional! Eduardo is thorough, concise, very personable and honest. First I heard about Eduardo through word of mouth. Within days of hearing his name from one friend who purchased medical and auto insurance from him I heard about him through another friend who had just sat down with him for her insurance needs. I am from the USA and I used his services for medical insurance coverage in Panama. He took his time with me and reviewed my current policy from the USA as it pertained to overseas coverage. The questions that we came across when reading the policy together he followed up and got answers. In the end, he informed me that I had excellent medical insurance for hospital stays and for doctor appointments. He didn't just go by what the documentation of my coverage said he gave me easy inexpensive ways to test my coverage and he followed up. Then he informed me that I did not need to purchase medical insurance coverage in Panama. I have never had this type of personable and informative service in the USA. In the USA an insurance representative will try to sell you some type of service to cover the time that they spent working with you. Not only did I talk one on one with Eduardo but I also attended his workshops on insurance. He knows the insurance business well and he will not sell you coverage is you do not need it. Lastly, before actually meeting Eduardo, my friends were so impressed with him and with his services I volunteered to assist him with the workshops he held in my building. Eduardo is absolutely a top quality person and I strongly suggest that you give him a call and set up an appointment for any of your insurance needs.", "es": "Eduardo Lemos is EAL Insurance Broker and he is exceptional! Eduardo is thorough, concise, very personable and honest. First I heard about Eduardo through word of mouth. Within days of hearing his name from one friend who purchased medical and auto insurance from him I heard about him through another friend who had just sat down with him for her insurance needs. I am from the USA and I used his services for medical insurance coverage in Panama. He took his time with me and reviewed my current policy from the USA as it pertained to overseas coverage. The questions that we came across when reading the policy together he followed up and got answers. In the end, he informed me that I had excellent medical insurance for hospital stays and for doctor appointments. He didn't just go by what the documentation of my coverage said he gave me easy inexpensive ways to test my coverage and he followed up. Then he informed me that I did not need to purchase medical insurance coverage in Panama. I have never had this type of personable and informative service in the USA. In the USA an insurance representative will try to sell you some type of service to cover the time that they spent working with you. Not only did I talk one on one with Eduardo but I also attended his workshops on insurance. He knows the insurance business well and he will not sell you coverage is you do not need it. Lastly, before actually meeting Eduardo, my friends were so impressed with him and with his services I volunteered to assist him with the workshops he held in my building. Eduardo is absolutely a top quality person and I strongly suggest that you give him a call and set up an appointment for any of your insurance needs."}, {"n": "John Reno Veillon", "o": "en", "en": "As clients of EAL, my wife and I highly recommend Eduardo and EAL Corredor de Seguros. Eduardo consistently responds to our inquires in a timely manner, demonstrates exceptional attention to detail, and genuinely cares about the needs of his clients. He is trustworthy, knowledgeable, and attentive insurance professional.\n\nWe also appreciate EAL's user-friendly bilingual website, which is thoughtfully organized by insurance category, including auto, health, and travel insurance, making it particularly helpful for both English and Spanish speaking clients.\n\nWe wholeheartedly recommend Eduardo and the insurance products and services he offers. His professionalism and commitment to personalized customer service are truly commendable.", "es": "As clients of EAL, my wife and I highly recommend Eduardo and EAL Corredor de Seguros. Eduardo consistently responds to our inquires in a timely manner, demonstrates exceptional attention to detail, and genuinely cares about the needs of his clients. He is trustworthy, knowledgeable, and attentive insurance professional.\n\nWe also appreciate EAL's user-friendly bilingual website, which is thoughtfully organized by insurance category, including auto, health, and travel insurance, making it particularly helpful for both English and Spanish speaking clients.\n\nWe wholeheartedly recommend Eduardo and the insurance products and services he offers. His professionalism and commitment to personalized customer service are truly commendable."}, {"n": "Vanessa Cook", "o": "en", "en": "Eduardo has been a tremendous assist to both my husband and I in dealing with our insurance coverage. His patient, caring and professional approach is much appreciated in dealing with these sometimes confusing and complicated policies. We have referred him to our circle of friends.", "es": "Eduardo has been a tremendous assist to both my husband and I in dealing with our insurance coverage. His patient, caring and professional approach is much appreciated in dealing with these sometimes confusing and complicated policies. We have referred him to our circle of friends."}, {"n": "Monica Readus", "o": "en", "en": "I met Eduardo last spring at a seminar where he was presenting. He was thorough and extremely knowledgeable about the industry overall, as well as specific institutions in the area. I subsequently made an appointment to further discuss my coverage needs and suitable providers.\nEduardo and his team were extremely efficient, accessible, and I was insured in a little more than 2 weeks time. It was a great experience.", "es": "I met Eduardo last spring at a seminar where he was presenting. He was thorough and extremely knowledgeable about the industry overall, as well as specific institutions in the area. I subsequently made an appointment to further discuss my coverage needs and suitable providers.\nEduardo and his team were extremely efficient, accessible, and I was insured in a little more than 2 weeks time. It was a great experience."}, {"n": "Nate Hogan", "o": "en", "en": "Eduardo is knowledgeable, personable and genuinely cares about his clients! We leverage EAL for home and auto insurance and were considering him for health insurance until we decided to move from Panamá.\n\nWe highly recommend EAL for all of your insurance needs. He's responsive and knows the products intimately.", "es": "Eduardo is knowledgeable, personable and genuinely cares about his clients! We leverage EAL for home and auto insurance and were considering him for health insurance until we decided to move from Panamá.\n\nWe highly recommend EAL for all of your insurance needs. He's responsive and knows the products intimately."}, {"n": "Rolando Ayala", "o": "en", "es": "Exceptional service from EAL Corredor de Seguros! Eduardo demonstrated outstanding professionalism, knowledge, patience, and dedication throughout the process of securing my car, homeowner’s, and apartment liability insurance. He took the time to understand my needs, clearly explained the options, and ensured I made informed decisions. His responsiveness, attention to detail, and genuine commitment made the entire experience smooth and stress-free. I highly recommend Eduardo and EAL Corredor de Seguros without hesitation!", "en": "Exceptional service from EAL Corredor de Seguros! Eduardo demonstrated outstanding professionalism, knowledge, patience, and dedication throughout the process of securing my car, homeowner’s, and apartment liability insurance. He took the time to understand my needs, clearly explained the options, and ensured I made informed decisions. His responsiveness, attention to detail, and genuine commitment made the entire experience smooth and stress-free. I highly recommend Eduardo and EAL Corredor de Seguros without hesitation!"}, {"n": "Juan Carlos de Sedas Ortega", "o": "es", "es": "Quiero destacar la excelente labor que realiza Eduardo Lemos como corredor de seguros. Su amplia experiencia en este campo, su profesionalismo y su dedicación hacen que cada asesoría sea una experiencia de confianza y tranquilidad.\n\nEduardo no se limita únicamente a ofrecer o vender un seguro, sino que se preocupa genuinamente por acompañar a sus clientes durante todo el proceso, brindando orientación, seguimiento y apoyo en cada trámite que sea necesario.\n\nPero lo que realmente lo distingue es su gran calidad humana. Es una persona noble, servicial, respetuosa y siempre dispuesta a tender una mano, compartir sus conocimientos y colaborar desinteresadamente cuando alguien necesita ayuda.\n\nMi reconocimiento y agradecimiento para Eduardo Lemos, un profesional ejemplar y, sobre todo, un excelente ser humano.", "en": "Quiero destacar la excelente labor que realiza Eduardo Lemos como corredor de seguros. Su amplia experiencia en este campo, su profesionalismo y su dedicación hacen que cada asesoría sea una experiencia de confianza y tranquilidad.\n\nEduardo no se limita únicamente a ofrecer o vender un seguro, sino que se preocupa genuinamente por acompañar a sus clientes durante todo el proceso, brindando orientación, seguimiento y apoyo en cada trámite que sea necesario.\n\nPero lo que realmente lo distingue es su gran calidad humana. Es una persona noble, servicial, respetuosa y siempre dispuesta a tender una mano, compartir sus conocimientos y colaborar desinteresadamente cuando alguien necesita ayuda.\n\nMi reconocimiento y agradecimiento para Eduardo Lemos, un profesional ejemplar y, sobre todo, un excelente ser humano."}, {"n": "Linett Salerno", "o": "es", "es": "Cuento con más de 25 años de experiencia trabajando con corredores de seguros, tanto en el ámbito personal como corporativo. A lo largo de mi trayectoria, he aprendido que la excelencia se demuestra en tres aspectos fundamentales: la rapidez de respuesta, la capacidad de ofrecer soluciones efectivas y la calidad del servicio al cliente.\n\nHoy puedo decir que he encontrado esas cualidades en EAL. Su profesionalismo, compromiso y atención marcan la diferencia. Sin duda, los recomiendo ampliamente.", "en": "Cuento con más de 25 años de experiencia trabajando con corredores de seguros, tanto en el ámbito personal como corporativo. A lo largo de mi trayectoria, he aprendido que la excelencia se demuestra en tres aspectos fundamentales: la rapidez de respuesta, la capacidad de ofrecer soluciones efectivas y la calidad del servicio al cliente.\n\nHoy puedo decir que he encontrado esas cualidades en EAL. Su profesionalismo, compromiso y atención marcan la diferencia. Sin duda, los recomiendo ampliamente."}, {"n": "Gun Tanoto", "o": "en", "es": "If you plan to live or retire in Panama and need any types of insurance, from health to property insurance, Eduardo is the person you would definitely want to talk to. He would guide you through the process, including the pros and cons of all the different insurance products, and his recommendation. I have got my insurance though him and his company.", "en": "If you plan to live or retire in Panama and need any types of insurance, from health to property insurance, Eduardo is the person you would definitely want to talk to. He would guide you through the process, including the pros and cons of all the different insurance products, and his recommendation. I have got my insurance though him and his company."}, {"n": "The Lady At 60 (Ageless Beauty)", "o": "en", "es": "Thank goodness I attended a medical meeting where I met Eduardo and scheduled with him to go over my health care needs. I have been looking for international emergency insurance that would cover me living abroad with pre-existing conditions. Eduardo found me the right coverage that gave me piece of mind and affordable monthly premiums. Now I can live my retirement life without worrying about what may happen if I have another emergency health issue. He went above and beyond to get me the coverage I need.", "en": "Thank goodness I attended a medical meeting where I met Eduardo and scheduled with him to go over my health care needs. I have been looking for international emergency insurance that would cover me living abroad with pre-existing conditions. Eduardo found me the right coverage that gave me piece of mind and affordable monthly premiums. Now I can live my retirement life without worrying about what may happen if I have another emergency health issue. He went above and beyond to get me the coverage I need."}, {"n": "Sabrina Rogers", "o": "en", "es": "Working with Eduardo has been an absolute pleasure. He is incredibly knowledgeable, patient, and genuinely invested in finding the best healthcare coverage for your needs rather than just chasing a commission. Even after the policy was finalized, he has consistently followed up and remained super responsive to all my ongoing questions. If you want a broker who truly puts your best interests first, I can't recommend Eduardo enough!", "en": "Working with Eduardo has been an absolute pleasure. He is incredibly knowledgeable, patient, and genuinely invested in finding the best healthcare coverage for your needs rather than just chasing a commission. Even after the policy was finalized, he has consistently followed up and remained super responsive to all my ongoing questions. If you want a broker who truly puts your best interests first, I can't recommend Eduardo enough!"}, {"n": "Ramon Harris", "o": "en", "es": "Yes, Mr. Lemos provides Exceptional Service. Not only does he know the product offering, but he also understands the meaning of service. He follows up a very timely manner, open to questions and explanations, and in the final analysis he gets the job done a lot of hassle. His English is very good as well as his Spanish. So, if you’re an Expat, he makes it easy to navigate the insurance offerings.", "en": "Yes, Mr. Lemos provides Exceptional Service. Not only does he know the product offering, but he also understands the meaning of service. He follows up a very timely manner, open to questions and explanations, and in the final analysis he gets the job done a lot of hassle. His English is very good as well as his Spanish. So, if you’re an Expat, he makes it easy to navigate the insurance offerings."}, {"n": "City Life 0825", "o": "en", "es": "Eduardo came to my rescue when I needed help most. I had my first car accident in Panama and was unfamiliar with the insurance claims process. Frustrated by how long the insurance company was taking just to get things started, I turned to Eduardo for help. He immediately stepped in, contacted the insurance company, and got everything moving. I was so impressed by his persistence, dedication, and follow-through that I've trusted him as my insurance broker ever since.", "en": "Eduardo came to my rescue when I needed help most. I had my first car accident in Panama and was unfamiliar with the insurance claims process. Frustrated by how long the insurance company was taking just to get things started, I turned to Eduardo for help. He immediately stepped in, contacted the insurance company, and got everything moving. I was so impressed by his persistence, dedication, and follow-through that I've trusted him as my insurance broker ever since."}];
+        const DATE = {"es": "Diciembre 2026", "en": "December 2026"}, NOTE = {"es": {}, "en": {}};
+        const lang = () => { try { return localStorage.getItem('eal_preferred_lang') || 'es'; } catch (e) { return 'es'; } };
+        const COL = ["#002157", "#A98A42", "#1f6f8b", "#7a4d9c", "#2e7d5b", "#b5523b"];
+        const $ = id => document.getElementById(id);
+        const track = $('rvwTrack'), dots = $('rvwDots'), md = $('rvwMd'), cards = [...track.children];
+        const ini = n => n.split(' ').filter(w => /^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0, 2).map(w => w[0]).join('') || n[0];
+        const star = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+        const perView = () => Math.max(1, Math.round(track.clientWidth / cards[0].offsetWidth));
+        const pages = () => Math.max(1, cards.length - perView() + 1);
+        let idx = 0, timer, paused = false, hover = false;
+        function go(i) {
+            idx = (i + pages()) % pages();
+            track.scrollTo({ left: cards[idx].offsetLeft - track.offsetLeft - 4, behavior: 'smooth' });
+            [...dots.children].forEach((d, k) => d.classList.toggle('on', k === idx));
+        }
+        function drawDots() {
+            dots.innerHTML = Array.from({ length: pages() }, (_, k) => `<button type="button" aria-label="${k + 1}"></button>`).join('');
+            [...dots.children].forEach((d, k) => d.onclick = () => { go(k); restart(); });
+            go(Math.min(idx, pages() - 1));
+        }
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function restart() { clearInterval(timer); if (!paused && !reduce) timer = setInterval(() => { if (!hover && !md.classList.contains('on')) go(idx + 1); }, 4500); }
+        $('rvwPrev').onclick = () => { go(idx - 1); restart(); };
+        $('rvwNext').onclick = () => { go(idx + 1); restart(); };
+        const wrap = track.parentElement;
+        wrap.addEventListener('mouseenter', () => hover = true); wrap.addEventListener('mouseleave', () => hover = false);
+        $('rvwPause').onclick = () => { paused = !paused; $('rvwPause').querySelector('i').className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause'; restart(); };
+        let st; track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => {
+            const x = track.scrollLeft; let k = 0, best = 1e9;
+            cards.forEach((c, j) => { const dd = Math.abs(c.offsetLeft - track.offsetLeft - x); if (dd < best) { best = dd; k = j; } });
+            idx = Math.min(k, pages() - 1); [...dots.children].forEach((d, j) => d.classList.toggle('on', j === idx));
+        }, 120); });
+        new ResizeObserver(drawDots).observe(track);
+        restart();
+        let cur = 0, last;
+        function open(i) {
+            cur = (i + R.length) % R.length; const r = R[cur], av = $('rvwMAv');
+            av.textContent = ini(r.n); av.style.background = COL[cur % COL.length];
+            const L = lang() === 'en' ? 'en' : 'es';
+            $('rvwMName').textContent = r.n; $('rvwMDate').textContent = DATE[L]; $('rvwMStars').textContent = star(5); $('rvwMText').textContent = r[L]; $('rvwMNote').textContent = NOTE[L][r.o] || '';
+            if (!md.classList.contains('on')) { last = document.activeElement; md.classList.add('on'); document.body.style.overflow = 'hidden'; $('rvwClose').focus(); }
+        }
+        function close() { md.classList.remove('on'); document.body.style.overflow = ''; if (last) last.focus(); }
+        track.addEventListener('click', e => { const c = e.target.closest('.rvw-card'); if (c) open(+c.dataset.i); });
+        $('rvwClose').onclick = close; md.addEventListener('click', e => { if (e.target === md) close(); });
+        $('rvwMPrev').onclick = () => open(cur - 1); $('rvwMNext').onclick = () => open(cur + 1);
+        function applyRv(l) {
+            const L = l === 'en' ? 'en' : 'es';
+            cards.forEach((c, i) => { c.querySelector('.rvw-txt').textContent = R[i][L]; c.querySelector('.rvw-note').textContent = NOTE[L][R[i].o] || ''; c.querySelector('.rvw-date').textContent = DATE[L]; });
+            if (md.classList.contains('on')) open(cur);
+        }
+        document.addEventListener('DOMContentLoaded', () => { if (typeof window.applyLanguage === 'function') { const orig = window.applyLanguage; window.applyLanguage = function (l, t) { const out = orig.apply(this, arguments); applyRv(l); return out; }; } applyRv(lang()); });
+        applyRv(lang());
+        document.addEventListener('keydown', e => { if (!md.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') open(cur - 1); if (e.key === 'ArrowRight') open(cur + 1); });
+    })();
+    </script>
 
     <!-- FORMULARIO DE COTIZACIÓN ONLINE -->
     <section id="cotizar" class="py-16 bg-eal-navy text-white relative">
@@ -1128,7 +1471,7 @@
         const i18n = {
             "es": {
                 "topbar.book": "RESERVAR REUNIÓN",
-                "nav.subtitle": "Corredor de Seguros", "footer.terms": "Términos y Condiciones", "footer.privacy": "Política de Privacidad y Protección de Datos Personales", "footer.cookies": "Política de Cookies", "nav.apply": "APLICA A TU SEGURO", "vd.title": "Conoce el seguro de hogar y contenido", "seo.h1": "en Panamá", "pay.go": "Pagar en línea", "pay.title": "Paga tu póliza en línea", "cs.pay": "Paga tu póliza", "support.title": "Contacta a tu aseguradora", "support.legend": "Teléfono / WhatsApp", "cov.title": "Coberturas de tu póliza:", "cov.1": "Incendio", "cov.2": "Terremoto", "cov.3": "Daños por agua", "cov.4": "Robo", "cov.5": "Inundación", "cs.review": "Déjanos tu reseña", "nav.home": "INICIO",
+                "nav.subtitle": "Corredor de Seguros", "rv.kick": "Lo que dicen nuestros clientes", "rv.t1": "Confianza que se", "rv.t2": "comprueba", "rv.count": "Más de 50 opiniones en Google", "rv.read": "Leer reseña completa", "rv.pause": "Pausar", "rv.leave": "Deja tu reseña", "rv.all": "Ver todas en Google", "rv.pub": "Publicada en Google", "rv.see": "Ver en Google", "footer.terms": "Términos y Condiciones", "footer.privacy": "Política de Privacidad y Protección de Datos Personales", "footer.cookies": "Política de Cookies", "nav.apply": "APLICA A TU SEGURO", "vd.title": "Conoce el seguro de hogar y contenido", "seo.h1": "en Panamá", "pay.go": "Pagar en línea", "pay.title": "Paga tu póliza en línea", "cs.pay": "Paga tu póliza", "support.title": "Contacta a tu aseguradora", "support.legend": "Teléfono / WhatsApp", "cov.title": "Coberturas de tu póliza:", "cov.1": "Incendio", "cov.2": "Terremoto", "cov.3": "Daños por agua", "cov.4": "Robo", "cov.5": "Inundación", "cs.review": "Déjanos tu reseña", "nav.home": "INICIO",
                 "nav.products": "PLANES",
                 "nav.about": "SOBRE NOSOTROS",
                 "nav.customerService": "Atención al cliente",
@@ -1212,7 +1555,7 @@
             },
             "en": {
                 "topbar.book": "BOOK A MEETING",
-                "nav.subtitle": "Insurance Broker", "footer.terms": "Terms and Conditions", "footer.privacy": "Privacy and Personal Data Protection Policy", "footer.cookies": "Cookie Policy", "nav.apply": "APPLY FOR INSURANCE", "vd.title": "Learn About Home and Contents Insurance", "seo.h1": "in Panama", "pay.go": "Pay online", "pay.title": "Pay your policy online", "cs.pay": "Pay your policy", "support.title": "Contact your insurance company", "support.legend": "Phone / WhatsApp", "cov.title": "Your policy coverage:", "cov.1": "Fire", "cov.2": "Earthquake", "cov.3": "Water Damage", "cov.4": "Theft", "cov.5": "Flooding", "cs.review": "Leave a Review", "nav.home": "HOME",
+                "nav.subtitle": "Insurance Broker", "rv.kick": "What our clients say", "rv.t1": "Trust you can", "rv.t2": "verify", "rv.count": "Over 50 reviews on Google", "rv.read": "Read full review", "rv.pause": "Pause", "rv.leave": "Leave a review", "rv.all": "See all on Google", "rv.pub": "Posted on Google", "rv.see": "See on Google", "footer.terms": "Terms and Conditions", "footer.privacy": "Privacy and Personal Data Protection Policy", "footer.cookies": "Cookie Policy", "nav.apply": "APPLY FOR INSURANCE", "vd.title": "Learn About Home and Contents Insurance", "seo.h1": "in Panama", "pay.go": "Pay online", "pay.title": "Pay your policy online", "cs.pay": "Pay your policy", "support.title": "Contact your insurance company", "support.legend": "Phone / WhatsApp", "cov.title": "Your policy coverage:", "cov.1": "Fire", "cov.2": "Earthquake", "cov.3": "Water Damage", "cov.4": "Theft", "cov.5": "Flooding", "cs.review": "Leave a Review", "nav.home": "HOME",
                 "nav.products": "PLANS",
                 "nav.about": "ABOUT US",
                 "nav.customerService": "Customer Service",

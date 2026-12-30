@@ -319,6 +319,11 @@
             .mob-hide { display: none !important; }
             /* Reseñas: el cuadro de Google 5.0 centrado */
             .rvw-score { margin: 0 auto !important; }
+            /* Planes: sin botón "Cotiza tu seguro" y títulos centrados */
+            .border-t.border-white\/10.justify-end.mt-auto { display: none !important; }
+            .bg-eal-navy.rounded-3xl h3.font-serif.text-white { text-align: center !important; }
+            /* Nuestras coberturas (inicio): títulos centrados */
+            .card-hover-group > div.relative.z-10 { width: 100% !important; text-align: center !important; }
             /* Páginas de planes: portada solo con el título centrado */
             .prod-hero .delay-4, .prod-hero .animate-fade-left { display: none !important; }
             .prod-hero h1 { text-align: center !important; }
@@ -343,6 +348,8 @@
             footer#contacto li.flex { justify-content: center !important; }
             footer#contacto h4 { text-align: center !important; }
             footer#contacto .rounded-xl.p-3\.5 { justify-content: center !important; max-width: 22rem !important; margin: 0 auto !important; }
+            footer#contacto nav[aria-label="Enlaces del sitio"] { grid-template-columns: 1fr !important; }
+            footer#contacto nav[aria-label="Enlaces del sitio"] > div { display: none !important; }
         }
     </style>
 </head>
@@ -623,7 +630,7 @@
 </div>
 </header>
     <!-- HERO SECTION -->
-    <section class="relative min-h-[calc(100vh-80px)] flex items-center overflow-hidden bg-eal-navy py-12">
+    <section class="relative flex items-center overflow-hidden bg-eal-navy py-10 lg:py-12">
         <div class="absolute inset-0 z-0 overflow-hidden">
             <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1920&auto=format&fit=crop"
                  alt="Reclamos EAL"
@@ -643,18 +650,7 @@
                         <span class="sr-only" data-i18n="seo.h1">Eduardo Lemos, corredor de seguros en Panamá</span>
                     </h1>
 
-                    <p class="animate-fade-up delay-3 text-slate-200 text-base sm:text-lg font-medium leading-relaxed max-w-lg" data-i18n="c.10">
-                        Le ayudamos a tomar decisiones informadas sobre sus seguros, con atención personalizada en cada paso.
-                    </p>
 
-                    <div class="animate-fade-up delay-4 flex flex-wrap gap-4 pt-2">
-                        <a href="#conoce" class="bg-eal-gold hover:bg-eal-goldHover text-eal-navy px-8 py-4 rounded-xl font-extrabold text-xs tracking-wide uppercase shadow-2xl transition-all hover:scale-105 inline-flex items-center gap-2">
-                            <span data-i18n="c.1">Conoce a Eduardo</span> <i class="fa-solid fa-arrow-down"></i>
-                        </a>
-                        <a href="https://wa.me/50767920669?text=Hola%20Eduardo%2C%20quisiera%20reservar%20una%20fecha%20con%20usted" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-8 py-4 rounded-xl font-extrabold text-xs tracking-wide uppercase transition-all inline-flex items-center gap-2 backdrop-blur-sm">
-                            <i class="fa-regular fa-calendar-check text-eal-gold"></i> <span data-i18n="topbar.book">Reservar reunión</span>
-                        </a>
-                    </div>
                 </div>
 
                 <!-- COLUMNA DERECHA: TARJETA DESTACADA -->
@@ -682,7 +678,7 @@
     </section>
 
     <!-- PERFIL DE EDUARDO -->
-    <section id="conoce" class="py-16 sm:py-24 bg-slate-100 scroll-mt-24 overflow-hidden">
+    <section id="conoce" class="py-16 sm:pt-12 sm:pb-20 bg-slate-100 scroll-mt-24 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
