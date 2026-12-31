@@ -256,7 +256,6 @@
             #nosotros article p { margin-top: .5rem !important; }
             /* tarjetas con foto decorativa (reclamos) y botones grandes (redes) */
             section .group.relative.overflow-hidden.h-72 { height: 9.5rem !important; }
-            section button.group.relative.h-80 { height: 10rem !important; }
             /* logos de aseguradoras (paga tu póliza, condiciones, aplica): 2 por fila */
             section .flex.flex-wrap.justify-center.gap-5 { gap: .75rem !important; }
             section .flex.flex-wrap.justify-center > button.w-full, section .flex.flex-wrap.justify-center > a.w-full { width: calc(50% - .375rem) !important; height: 7.5rem !important; padding: .75rem !important; gap: .5rem !important; }
@@ -300,6 +299,17 @@
             .bg-eal-navy.rounded-3xl h3.font-serif.text-white { text-align: center !important; }
             /* Nuestras coberturas (inicio): títulos centrados */
             .card-hover-group > div.relative.z-10 { width: 100% !important; text-align: center !important; }
+            /* Inicio: tarjeta de Eduardo con el texto centrado */
+            #inicio aside .min-w-0 { flex: 1 1 auto !important; text-align: center !important; }
+            #inicio aside .min-w-0 > div { justify-content: center !important; }
+            /* Redes de proveedores: las 3 tarjetas en una fila */
+            .redes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: .5rem !important; }
+            .redes-grid > button.h-80 { height: 8.5rem !important; border-radius: 1rem !important; }
+            .redes-grid > button h2 { left: .35rem !important; right: .35rem !important; bottom: .6rem !important; }
+            .redes-grid > button h2 > span:first-child { font-size: .8rem !important; line-height: 1.15 !important; }
+            .redes-grid > button h2 > span:last-child { font-size: .58rem !important; line-height: 1.2 !important; margin-top: .2rem !important; }
+            /* pie: sin el título "Contacto directo" */
+            footer#contacto [data-i18n="footer.contactTitle"] { display: none !important; }
             /* Páginas de planes: portada solo con el título centrado */
             .prod-hero .delay-4, .prod-hero .animate-fade-left { display: none !important; }
             .prod-hero h1 { text-align: center !important; }
